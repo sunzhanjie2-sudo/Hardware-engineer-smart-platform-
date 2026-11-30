@@ -1,0 +1,7 @@
+* Adapter test. Ideal 10 V source and equal resistors give 5 V at OUT.
+Vin in 0 10
+R1 in out 1k
+R2 out 0 1k
+.tran 0 1m 0 5u
+.meas tran Vmid AVG V(out) FROM 0.2m TO 1m
+.end

@@ -1,0 +1,1750 @@
+{
+  "schema": "flyback30.implementation.v1",
+  "revision": "r02",
+  "source_board": "归档路径/Flyback_3OUT_Stage1.kicad_pcb",
+  "components": [
+    {
+      "reference": "J1",
+      "library_id": "Connector_Generic:Conn_01x02",
+      "value": "VIN 20-30V",
+      "footprint": "FlybackLocal:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "pins": {
+        "1": "VIN_RAW",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "Pin_1",
+        "2": "Pin_2"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {},
+      "ratings": {},
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "Phoenix 1715721"
+    },
+    {
+      "reference": "C_IN1",
+      "library_id": "Device:C_Polarized",
+      "value": "330 uF / 63 V",
+      "footprint": "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm",
+      "pins": {
+        "1": "VIN",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 0.00033,
+        "esr_ohm": 0.015,
+        "esl_H": 5e-09
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "calculator:Cin1",
+      "notes": [],
+      "mpn": "EEU-FR1J331"
+    },
+    {
+      "reference": "C_IN2",
+      "library_id": "Device:C_Polarized",
+      "value": "100 uF / 63 V",
+      "footprint": "Capacitor_SMD:CP_Elec_10x10.5",
+      "pins": {
+        "1": "VIN",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 9.999999999999999e-05,
+        "esr_ohm": 0.0001,
+        "esl_H": 5e-09
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "calculator:Cin2",
+      "notes": [],
+      "mpn": "EEH-AZS1J101B"
+    },
+    {
+      "reference": "C_IN3",
+      "library_id": "Device:C",
+      "value": "1 uF / 50 V",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "VIN",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-06
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": [],
+      "mpn": "GRM32ER71H105KA01L"
+    },
+    {
+      "reference": "T1",
+      "library_id": "FlybackLocal:PQ2020_3OUT_OUT1_SPLIT",
+      "value": "PQ20/20 10:(10+10):8",
+      "footprint": "FlybackLocal:PQ2020_14P",
+      "pins": {
+        "1": "VIN",
+        "2": "SW",
+        "6": "AUX_AC",
+        "7": "PGND",
+        "13": "SEC1_AC",
+        "14": "SGND1"
+      },
+      "pin_names": {
+        "1": "P_DOT",
+        "2": "P_SW",
+        "6": "AUX_AC",
+        "7": "AUX_DOT",
+        "12": "S1_JOIN",
+        "13": "SEC1_AC",
+        "14": "S1_DOT"
+      },
+      "no_connect_pins": [
+        "12"
+      ],
+      "parameters": {
+        "reference": "T1",
+        "core": "PQ20-20",
+        "material": "N87",
+        "primary_self_inductance_H": 8e-06,
+        "mean_length_per_turn_m": 0.04,
+        "windings": [
+          {
+            "id": "P",
+            "turns": 6,
+            "bare_diameter_m": 0.0001,
+            "strands": 40,
+            "dc_resistance_ohm": 0.013139832101666879
+          },
+          {
+            "id": "OUT1",
+            "turns": 12,
+            "bare_diameter_m": 0.0001,
+            "strands": 30,
+            "dc_resistance_ohm": 0.035039552271111676
+          },
+          {
+            "id": "OUT2",
+            "turns": 5,
+            "bare_diameter_m": 0.0001,
+            "strands": 10,
+            "dc_resistance_ohm": 0.0437994403388896
+          },
+          {
+            "id": "OUT3",
+            "turns": 2,
+            "bare_diameter_m": 0.0001,
+            "strands": 20,
+            "dc_resistance_ohm": 0.008759888067777919
+          }
+        ],
+        "winding_layout": {
+          "window_width": 0.012,
+          "window_height": 0.0033,
+          "margin_x": 0.00025,
+          "margin_y": 0.0001,
+          "diameter_allowance": 2.9999999999999997e-05,
+          "layer_insulation": 5e-05,
+          "interwinding_insulation": 0.00015,
+          "wire_gap": 0.0,
+          "order": [],
+          "overrides": {
+            "P": {
+              "outer_diameter": 0.0,
+              "strand_columns": 0,
+              "wire_type": "litz",
+              "parallel_bundles": 1,
+              "packing_factor": 0.75,
+              "bundle_diameter": 0.0,
+              "flatten_ratio": 1.5,
+              "winding_style": "sparse",
+              "turns_per_layer": 0
+            },
+            "OUT1": {
+              "outer_diameter": 0.0,
+              "strand_columns": 0,
+              "wire_type": "auto",
+              "parallel_bundles": 1,
+              "packing_factor": 0.75,
+              "bundle_diameter": 0.0,
+              "flatten_ratio": 1.5,
+              "winding_style": "sparse",
+              "turns_per_layer": 0
+            },
+            "OUT2": {
+              "outer_diameter": 0.0,
+              "strand_columns": 0,
+              "wire_type": "auto",
+              "parallel_bundles": 1,
+              "packing_factor": 0.75,
+              "bundle_diameter": 0.0,
+              "flatten_ratio": 1.5,
+              "winding_style": "sparse",
+              "turns_per_layer": 0
+            },
+            "OUT3": {
+              "outer_diameter": 0.0,
+              "strand_columns": 0,
+              "wire_type": "auto",
+              "parallel_bundles": 1,
+              "packing_factor": 0.75,
+              "bundle_diameter": 0.0,
+              "flatten_ratio": 1.5,
+              "winding_style": "sparse",
+              "turns_per_layer": 0
+            }
+          },
+          "layer_plan": [
+            {
+              "winding_id": "OUT1",
+              "turns": 6,
+              "winding_style": "sparse"
+            },
+            {
+              "winding_id": "P",
+              "turns": 6,
+              "winding_style": "sparse"
+            },
+            {
+              "winding_id": "OUT2",
+              "turns": 5,
+              "winding_style": "sparse"
+            },
+            {
+              "winding_id": "OUT3",
+              "turns": 2,
+              "winding_style": "sparse"
+            },
+            {
+              "winding_id": "OUT1",
+              "turns": 6,
+              "winding_style": "sparse"
+            }
+          ]
+        },
+        "coupling": {
+          "enabled": true,
+          "k_matrix": [
+            [
+              1.0,
+              0.995,
+              0.995,
+              0.995
+            ],
+            [
+              0.995,
+              1.0,
+              0.995,
+              0.995
+            ],
+            [
+              0.995,
+              0.995,
+              1.0,
+              0.995
+            ],
+            [
+              0.995,
+              0.995,
+              0.995,
+              1.0
+            ]
+          ],
+          "source": "configuration-assumption"
+        },
+        "physical_pin_map": [
+          {
+            "winding": "P",
+            "dot_pin": "1",
+            "other_pin": "2",
+            "dot_net": "VIN",
+            "other_net": "SW"
+          },
+          {
+            "winding": "OUT1",
+            "dot_pin": "14",
+            "other_pin": "13",
+            "dot_net": "SGND1",
+            "other_net": "SEC1_AC",
+            "connection": "series-aiding",
+            "tap_pin": "12",
+            "external_tap_connection": "none",
+            "sections": [
+              {
+                "id": "OUT1_A",
+                "turns": 6,
+                "dot_pin": "14",
+                "other_pin": "12",
+                "layer_index": 1
+              },
+              {
+                "id": "OUT1_B",
+                "turns": 6,
+                "dot_pin": "12",
+                "other_pin": "13",
+                "layer_index": 5
+              }
+            ]
+          },
+          {
+            "winding": "OUT2",
+            "dot_pin": "11",
+            "other_pin": "10",
+            "dot_net": "SGND2",
+            "other_net": "SEC2_AC"
+          },
+          {
+            "winding": "OUT3",
+            "dot_pin": "9",
+            "other_pin": "8",
+            "dot_net": "SGND3",
+            "other_net": "SEC3_AC"
+          }
+        ]
+      },
+      "identity": {},
+      "ratings": {},
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [
+        "OUT1 is one 12-turn winding: 14--6T--12--6T--13. Both section ends join on pin 12; PCB pin 12 has no external connection.",
+        "Custom bobbin pin assignment, to be confirmed against the winding drawing and physical bobbin."
+      ],
+      "mpn": "定制 PQ20/20 DMR44 反激变压器"
+    },
+    {
+      "reference": "Q1",
+      "library_id": "FlybackLocal:BSC500N20NS3_G",
+      "value": "BSC160N15NS5",
+      "footprint": "FlybackLocal:Infineon_PG-TDSON-8_6.15x5.15mm",
+      "pins": {
+        "1": "MOS_SOURCE",
+        "2": "MOS_SOURCE",
+        "3": "MOS_SOURCE",
+        "4": "GATE",
+        "5": "SW"
+      },
+      "pin_names": {
+        "4": "G",
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "5": "D"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "Infineon",
+        "model": "BSC500N20NS3-G",
+        "package": "PG-TDSON-8",
+        "voltage_V": 200,
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsc500n20ns3-g-datasheet-en.pdf",
+        "pin_evidence": "Rev2.1 p1: S=1,2,3; G=4; D=5,6,7,8; PCB merged drain pad=5"
+      },
+      "ratings": {
+        "voltage_V": 200
+      },
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [
+        "Physical drain pins 5-8 map to merged footprint pad 5; source pads 1-3, gate pad 4."
+      ],
+      "mpn": "BSC160N15NS5ATMA1"
+    },
+    {
+      "reference": "R_SENSE",
+      "library_id": "Device:R",
+      "value": "15 mΩ / 2 W",
+      "footprint": "FlybackLocal:R_2512_6332Metric",
+      "pins": {
+        "1": "MOS_SOURCE",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 0.015
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 2
+      },
+      "dnp": false,
+      "source": "calculator:Rs",
+      "notes": [
+        "Kelvin source/return; repetitive pulse rating is a separate check."
+      ],
+      "mpn": "低电感分流 15 mΩ ±1%"
+    },
+    {
+      "reference": "D_CLAMP",
+      "library_id": "Device:D",
+      "value": "STPS10200SF",
+      "footprint": "Package_TO_SOT_SMD:TO-277A",
+      "pins": {
+        "1": "SW",
+        "2": "SW",
+        "3": "CLAMP"
+      },
+      "pin_names": {
+        "1": "K",
+        "2": "A"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "Vishay",
+        "model": "ES3D",
+        "package": "SMC / DO-214AB",
+        "voltage_V": 200,
+        "source": "https://www.vishay.com/docs/88589/es3.pdf",
+        "pin_evidence": "p1: band=cathode; Device:D pin1=K, pin2=A"
+      },
+      "ratings": {
+        "voltage_V": 200
+      },
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "STPS10200SF"
+    },
+    {
+      "reference": "C_CLAMP",
+      "library_id": "Device:C",
+      "value": "56 nF / 100 V",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "CLAMP",
+        "2": "VIN"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 6.008111570926745e-08
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 100
+      },
+      "dnp": false,
+      "source": "calculator:Vinmin.C_snub",
+      "notes": [],
+      "mpn": "C0G 100 V，校核脉冲与实装容量"
+    },
+    {
+      "reference": "R_CL1",
+      "library_id": "Device:R",
+      "value": "1100 Ω / 5 W",
+      "footprint": "FlybackLocal:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm",
+      "pins": {
+        "1": "CLAMP",
+        "2": "CLAMP_MID"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 332.8832989184157
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 5
+      },
+      "dnp": false,
+      "source": "calculator:Vinmin.R_snub/2",
+      "notes": [
+        "Candidate axial body/pitch requires procurement confirmation."
+      ],
+      "mpn": "1.1 kΩ 5 W 脉冲型轴向电阻"
+    },
+    {
+      "reference": "R_CL2",
+      "library_id": "Device:R",
+      "value": "1100 Ω / 5 W",
+      "footprint": "FlybackLocal:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm",
+      "pins": {
+        "1": "CLAMP_MID",
+        "2": "VIN"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 332.8832989184157
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 5
+      },
+      "dnp": false,
+      "source": "calculator:Vinmin.R_snub/2",
+      "notes": [],
+      "mpn": "1.1 kΩ 5 W 脉冲型轴向电阻"
+    },
+    {
+      "reference": "D_O1",
+      "library_id": "Device:D",
+      "value": "STPS10200SF",
+      "footprint": "Package_TO_SOT_SMD:TO-277A",
+      "pins": {
+        "1": "SEC1_AC",
+        "2": "SEC1_AC",
+        "3": "VOUT1_CAP"
+      },
+      "pin_names": {
+        "1": "K",
+        "2": "A"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "Vishay",
+        "model": "ES3D",
+        "package": "SMC / DO-214AB",
+        "voltage_V": 200,
+        "source": "https://www.vishay.com/docs/88589/es3.pdf",
+        "pin_evidence": "p1: band=cathode; Device:D pin1=K, pin2=A"
+      },
+      "ratings": {
+        "voltage_V": 200
+      },
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "STPS10200SF"
+    },
+    {
+      "reference": "C_O1A",
+      "library_id": "Device:C_Polarized",
+      "value": "330u",
+      "footprint": "FlybackLocal:CP_Radial_D10.0mm_P5.00mm",
+      "pins": {
+        "1": "VOUT1_CAP",
+        "2": "SGND1"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 0.00033,
+        "esr_ohm": 0.04,
+        "esl_H": 5e-09
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "calculator:output-capacitor",
+      "notes": [],
+      "mpn": "EEU-FR1H331L"
+    },
+    {
+      "reference": "C_O1B",
+      "library_id": "Device:C",
+      "value": "10u",
+      "footprint": "FlybackLocal:C_1206_3216Metric",
+      "pins": {
+        "1": "VOUT1_CAP",
+        "2": "SGND1"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 9.999999999999999e-06,
+        "esr_ohm": 0.0001,
+        "esl_H": 1.0000000000000002e-10
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "calculator:output-capacitor",
+      "notes": [],
+      "mpn": "10 µF / 63 V，按热态有效容量选型"
+    },
+    {
+      "reference": "J2",
+      "library_id": "Connector_Generic:Conn_01x02",
+      "value": "OUT1 30V / 30W",
+      "footprint": "FlybackLocal:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "pins": {
+        "1": "OUT1",
+        "2": "SGND1"
+      },
+      "pin_names": {
+        "1": "Pin_1",
+        "2": "Pin_2"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {},
+      "ratings": {},
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "Phoenix 1715721"
+    },
+    {
+      "reference": "D_O2",
+      "library_id": "Device:D",
+      "value": "STPS10200SF",
+      "footprint": "Package_TO_SOT_SMD:TO-277A",
+      "pins": {
+        "1": "AUX_AC",
+        "2": "AUX_AC",
+        "3": "AUX_D"
+      },
+      "pin_names": {
+        "1": "K",
+        "2": "A"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "Vishay",
+        "model": "ES3D",
+        "package": "SMC / DO-214AB",
+        "voltage_V": 200,
+        "source": "https://www.vishay.com/docs/88589/es3.pdf",
+        "pin_evidence": "p1: band=cathode; Device:D pin1=K, pin2=A"
+      },
+      "ratings": {
+        "voltage_V": 200
+      },
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "STPS10200SF"
+    },
+    {
+      "reference": "C_O2A",
+      "library_id": "Device:C_Polarized",
+      "value": "47 uF / 25 V",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "pins": {
+        "1": "AUX12",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 0.00022,
+        "esr_ohm": 0.04,
+        "esl_H": 5e-09
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 25
+      },
+      "dnp": false,
+      "source": "calculator:output-capacitor",
+      "notes": [],
+      "mpn": "EEU-FR1E470"
+    },
+    {
+      "reference": "C_O2B",
+      "library_id": "Device:C",
+      "value": "100 nF / 25 V",
+      "footprint": "FlybackLocal:C_1206_3216Metric",
+      "pins": {
+        "1": "AUX12",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 9.999999999999999e-06,
+        "esr_ohm": 0.0001,
+        "esl_H": 1.0000000000000002e-10
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 25
+      },
+      "dnp": false,
+      "source": "calculator:output-capacitor",
+      "notes": [],
+      "mpn": "100 nF X7R 25 V"
+    },
+    {
+      "reference": "D_B2",
+      "library_id": "Device:D",
+      "value": "SS14",
+      "footprint": "Diode_SMD:D_SMA",
+      "pins": {
+        "1": "VCC_D",
+        "2": "AUX12"
+      },
+      "pin_names": {
+        "1": "K",
+        "2": "A"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "Vishay",
+        "model": "ES3D",
+        "package": "SMC / DO-214AB",
+        "voltage_V": 200,
+        "source": "https://www.vishay.com/docs/88589/es3.pdf",
+        "pin_evidence": "p1: band=cathode; Device:D pin1=K, pin2=A"
+      },
+      "ratings": {
+        "voltage_V": 200
+      },
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "SS14-M3/61T"
+    },
+    {
+      "reference": "U1",
+      "library_id": "FlybackLocal:MP6005GK",
+      "value": "MP6005GK-Z",
+      "footprint": "FlybackLocal:MSOP-10_3x3mm_P0.5mm",
+      "pins": {
+        "1": "VCC",
+        "2": "CS_FILTER",
+        "3": "EN",
+        "4": "VIN",
+        "5": "PGND",
+        "6": "COMP",
+        "7": "PGND",
+        "8": "PGND",
+        "10": "GATE_DRV"
+      },
+      "pin_names": {
+        "4": "VIN",
+        "3": "EN",
+        "5": "MODE",
+        "7": "FB",
+        "1": "VCC",
+        "8": "GND",
+        "10": "GATE",
+        "2": "SENSE",
+        "6": "COMP",
+        "9": "SYNC"
+      },
+      "no_connect_pins": [
+        "9"
+      ],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "MPS",
+        "model": "MP6005GK",
+        "package": "MSOP-10",
+        "source": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP6005GK/",
+        "pin_evidence": "Rev1.1 p3 pin functions; p15 MODE; p17 SSR: FB grounded when OVP unused; COMP internal 10k pull-up"
+      },
+      "ratings": {},
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "MP6005GK-Z"
+    },
+    {
+      "reference": "C_VCC",
+      "library_id": "Device:C",
+      "value": "4.7u",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "VCC",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 4.7e-06
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 25
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "C_VCC2",
+      "library_id": "Device:C",
+      "value": "100n",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "VCC",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-07
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 25
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "C_VIN",
+      "library_id": "Device:C",
+      "value": "100n",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "VIN",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-07
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "R_ENH",
+      "library_id": "Device:R",
+      "value": "68k",
+      "footprint": "FlybackLocal:R_1206_3216Metric",
+      "pins": {
+        "1": "VIN",
+        "2": "EN"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 68000
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.25
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "R_ENL",
+      "library_id": "Device:R",
+      "value": "10k",
+      "footprint": "FlybackLocal:R_0805_2012Metric",
+      "pins": {
+        "1": "EN",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 10000
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.125
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "R_GATE",
+      "library_id": "Device:R",
+      "value": "3.3 Ω",
+      "footprint": "FlybackLocal:R_1206_3216Metric",
+      "pins": {
+        "1": "GATE_DRV",
+        "2": "GATE"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 6.8
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.25
+      },
+      "dnp": false,
+      "source": "calculator:Rs_on=Rs_off",
+      "notes": [],
+      "mpn": "3.3 Ω 1206"
+    },
+    {
+      "reference": "R_GS",
+      "library_id": "Device:R",
+      "value": "10k",
+      "footprint": "FlybackLocal:R_0805_2012Metric",
+      "pins": {
+        "1": "GATE",
+        "2": "MOS_SOURCE"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 10000
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.125
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "R_CS",
+      "library_id": "Device:R",
+      "value": "6.8k",
+      "footprint": "FlybackLocal:R_0805_2012Metric",
+      "pins": {
+        "1": "MOS_SOURCE",
+        "2": "CS_FILTER"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 6800
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.125
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "C_CS",
+      "library_id": "Device:C",
+      "value": "22p",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "CS_FILTER",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 2.2e-11
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": []
+    },
+    {
+      "reference": "C_COMP",
+      "library_id": "Device:C",
+      "value": "2.2 nF",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "COMP",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-11
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": true,
+      "source": "implementation-profile",
+      "notes": [],
+      "mpn": "2.2 nF C0G"
+    },
+    {
+      "reference": "U2",
+      "library_id": "Isolator:LTV-817",
+      "value": "VO618A-3",
+      "footprint": "FlybackLocal:DIP-4_W7.62mm",
+      "pins": {
+        "1": "LED_A",
+        "2": "TL_K",
+        "3": "PGND",
+        "4": "COMP"
+      },
+      "pin_names": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {},
+      "ratings": {},
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "VO618A-3"
+    },
+    {
+      "reference": "U3",
+      "library_id": "Reference_Voltage:TL431LP",
+      "value": "TL431BILP",
+      "footprint": "FlybackLocal:TO-92_Inline",
+      "pins": {
+        "1": "TL_REF",
+        "2": "SGND1",
+        "3": "TL_K"
+      },
+      "pin_names": {
+        "1": "REF",
+        "2": "A",
+        "3": "K"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {},
+      "ratings": {},
+      "dnp": false,
+      "source": "reviewed-template-candidate",
+      "notes": [],
+      "mpn": "TL431BILP"
+    },
+    {
+      "reference": "R_FB_H",
+      "library_id": "Device:R",
+      "value": "51.1 kΩ",
+      "footprint": "FlybackLocal:R_1206_3216Metric",
+      "pins": {
+        "1": "VOUT1_CAP",
+        "2": "TL_REF"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 51000.0
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.25
+      },
+      "dnp": false,
+      "source": "calculator:compensation.R1",
+      "notes": [],
+      "mpn": "51.1 kΩ ±0.1%"
+    },
+    {
+      "reference": "R_FB_L",
+      "library_id": "Device:R",
+      "value": "4.64 kΩ",
+      "footprint": "FlybackLocal:R_0805_2012Metric",
+      "pins": {
+        "1": "TL_REF",
+        "2": "REF_RET"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 4511.434142882468
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.125
+      },
+      "dnp": false,
+      "source": "physical-divider:typical-TL431-reference",
+      "notes": [],
+      "mpn": "4.64 kΩ ±0.1%"
+    },
+    {
+      "reference": "R_LED",
+      "library_id": "Device:R",
+      "value": "4.02 kΩ",
+      "footprint": "FlybackLocal:R_2512_6332Metric",
+      "pins": {
+        "1": "VOUT1_CAP",
+        "2": "LED_A"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 2180.1720284698163
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 2
+      },
+      "dnp": false,
+      "source": "calculator:compensation.R_LED",
+      "notes": [],
+      "mpn": "4.02 kΩ ±1%"
+    },
+    {
+      "reference": "R_BIAS",
+      "library_id": "Device:R",
+      "value": "820 Ω",
+      "footprint": "FlybackLocal:R_1206_3216Metric",
+      "pins": {
+        "1": "LED_A",
+        "2": "TL_K"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 1000
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.25
+      },
+      "dnp": false,
+      "source": "implementation-profile",
+      "notes": [],
+      "mpn": "820 Ω ±1%"
+    },
+    {
+      "reference": "C_FB",
+      "library_id": "Device:C",
+      "value": "6.8 nF",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "TL_K",
+        "2": "TL_REF"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 2.1523829911386358e-08
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "calculator:compensation.C1",
+      "notes": [],
+      "mpn": "6.8 nF C0G"
+    },
+    {
+      "reference": "R_ADAMP",
+      "library_id": "Device:R",
+      "value": "2.2 Ω",
+      "footprint": "FlybackLocal:R_1206_3216Metric",
+      "pins": {
+        "1": "AUX_D",
+        "2": "AUX12"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 6.8
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.25
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "2.2 Ω 1206"
+    },
+    {
+      "reference": "R_AVCC",
+      "library_id": "Device:R",
+      "value": "2.2 Ω",
+      "footprint": "FlybackLocal:R_1206_3216Metric",
+      "pins": {
+        "1": "VCC_D",
+        "2": "VCC"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 6.8
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.25
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "2.2 Ω 1206"
+    },
+    {
+      "reference": "R_DUM1",
+      "library_id": "Device:R",
+      "value": "240 Ω / 1 W",
+      "footprint": "FlybackLocal:R_2512_6332Metric",
+      "pins": {
+        "1": "AUX12",
+        "2": "DUMMY_M"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 2180.1720284698163
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 2
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "CRCW2512240RFKEG"
+    },
+    {
+      "reference": "R_DUM2",
+      "library_id": "Device:R",
+      "value": "240 Ω / 1 W",
+      "footprint": "FlybackLocal:R_2512_6332Metric",
+      "pins": {
+        "1": "DUMMY_M",
+        "2": "PGND"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 2180.1720284698163
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 2
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "CRCW2512240RFKEG"
+    },
+    {
+      "reference": "R_FB_T",
+      "library_id": "Device:R",
+      "value": "8.2 Ω",
+      "footprint": "FlybackLocal:R_0805_2012Metric",
+      "pins": {
+        "1": "REF_RET",
+        "2": "SGND1"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 4511.434142882468
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.125
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "8.2 Ω ±1%"
+    },
+    {
+      "reference": "Q_IN",
+      "library_id": "FlybackLocal:BSC500N20NS3_G",
+      "value": "BSC070N10NS5",
+      "footprint": "FlybackLocal:Infineon_PG-TDSON-8_6.15x5.15mm",
+      "pins": {
+        "1": "VIN_RAW",
+        "2": "VIN_RAW",
+        "3": "VIN_RAW",
+        "4": "PRI_OR_GATE",
+        "5": "VIN"
+      },
+      "pin_names": {
+        "4": "G",
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "5": "D"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "Infineon",
+        "model": "BSC500N20NS3-G",
+        "package": "PG-TDSON-8",
+        "voltage_V": 200,
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsc500n20ns3-g-datasheet-en.pdf",
+        "pin_evidence": "Rev2.1 p1: S=1,2,3; G=4; D=5,6,7,8; PCB merged drain pad=5"
+      },
+      "ratings": {
+        "voltage_V": 200
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "BSC070N10NS5ATMA1"
+    },
+    {
+      "reference": "U_IN",
+      "library_id": "FlybackLocal:MP6005GK",
+      "value": "LM74700-Q1",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "PRI_OR_CAP",
+        "2": "PGND",
+        "3": "VIN_RAW",
+        "4": "VIN",
+        "5": "PRI_OR_GATE",
+        "6": "VIN_RAW"
+      },
+      "pin_names": {
+        "4": "VIN",
+        "3": "EN",
+        "5": "MODE",
+        "7": "FB",
+        "1": "VCC",
+        "8": "GND",
+        "10": "GATE",
+        "2": "SENSE",
+        "6": "COMP",
+        "9": "SYNC"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "MPS",
+        "model": "MP6005GK",
+        "package": "MSOP-10",
+        "source": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP6005GK/",
+        "pin_evidence": "Rev1.1 p3 pin functions; p15 MODE; p17 SSR: FB grounded when OVP unused; COMP internal 10k pull-up"
+      },
+      "ratings": {},
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "LM74700QDBVRQ1"
+    },
+    {
+      "reference": "C_IN_CP",
+      "library_id": "Device:C",
+      "value": "100 nF / 25 V",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "PRI_OR_CAP",
+        "2": "VIN_RAW"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-07
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 25
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "GRM21BR71E104KA01L"
+    },
+    {
+      "reference": "Q_OUT",
+      "library_id": "FlybackLocal:BSC500N20NS3_G",
+      "value": "BSC070N10NS5",
+      "footprint": "FlybackLocal:Infineon_PG-TDSON-8_6.15x5.15mm",
+      "pins": {
+        "1": "VOUT1_CAP",
+        "2": "VOUT1_CAP",
+        "3": "VOUT1_CAP",
+        "4": "SEC_OR_GATE",
+        "5": "OUT1"
+      },
+      "pin_names": {
+        "4": "G",
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "5": "D"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "Infineon",
+        "model": "BSC500N20NS3-G",
+        "package": "PG-TDSON-8",
+        "voltage_V": 200,
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsc500n20ns3-g-datasheet-en.pdf",
+        "pin_evidence": "Rev2.1 p1: S=1,2,3; G=4; D=5,6,7,8; PCB merged drain pad=5"
+      },
+      "ratings": {
+        "voltage_V": 200
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "BSC070N10NS5ATMA1"
+    },
+    {
+      "reference": "U_OUT",
+      "library_id": "FlybackLocal:MP6005GK",
+      "value": "LM74700-Q1",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "SEC_OR_CAP",
+        "2": "SGND1",
+        "3": "VOUT1_CAP",
+        "4": "OUT1",
+        "5": "SEC_OR_GATE",
+        "6": "VOUT1_CAP"
+      },
+      "pin_names": {
+        "4": "VIN",
+        "3": "EN",
+        "5": "MODE",
+        "7": "FB",
+        "1": "VCC",
+        "8": "GND",
+        "10": "GATE",
+        "2": "SENSE",
+        "6": "COMP",
+        "9": "SYNC"
+      },
+      "no_connect_pins": [],
+      "parameters": {},
+      "identity": {
+        "manufacturer": "MPS",
+        "model": "MP6005GK",
+        "package": "MSOP-10",
+        "source": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP6005GK/",
+        "pin_evidence": "Rev1.1 p3 pin functions; p15 MODE; p17 SSR: FB grounded when OVP unused; COMP internal 10k pull-up"
+      },
+      "ratings": {},
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "LM74700QDBVRQ1"
+    },
+    {
+      "reference": "C_OUT_CP",
+      "library_id": "Device:C",
+      "value": "100 nF / 25 V",
+      "footprint": "FlybackLocal:C_0805_2012Metric",
+      "pins": {
+        "1": "SEC_OR_CAP",
+        "2": "VOUT1_CAP"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-07
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 25
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "GRM21BR71E104KA01L"
+    },
+    {
+      "reference": "R_PRI_RC",
+      "library_id": "Device:R",
+      "value": "15 Ω / 0.5 W",
+      "footprint": "FlybackLocal:R_1206_3216Metric",
+      "pins": {
+        "1": "SW",
+        "2": "PRI_RING"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 6.8
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 0.25
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "15 Ω 1206 pulse-rated 0.5 W"
+    },
+    {
+      "reference": "C_PRI_RC",
+      "library_id": "Device:C",
+      "value": "220 pF / 200 V",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "PRI_RING",
+        "2": "MOS_SOURCE"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-06
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "220 pF C0G 200 V"
+    },
+    {
+      "reference": "R_SEC_RC",
+      "library_id": "Device:R",
+      "value": "33 Ω / 1 W",
+      "footprint": "FlybackLocal:R_2512_6332Metric",
+      "pins": {
+        "1": "SEC1_AC",
+        "2": "SEC_RING"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "resistance_ohm": 2180.1720284698163
+      },
+      "identity": {},
+      "ratings": {
+        "power_W": 2
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "CRCW251233R0FKEG"
+    },
+    {
+      "reference": "C_SEC_RC",
+      "library_id": "Device:C",
+      "value": "270 pF / 250 V",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "SEC_RING",
+        "2": "VOUT1_CAP"
+      },
+      "pin_names": {
+        "1": "",
+        "2": ""
+      },
+      "no_connect_pins": [],
+      "parameters": {
+        "capacitance_F": 1e-06
+      },
+      "identity": {},
+      "ratings": {
+        "voltage_V": 50
+      },
+      "dnp": false,
+      "source": "本版工程实现",
+      "notes": [],
+      "mpn": "270 pF C0G 250 V"
+    }
+  ],
+  "hardware": {
+    "sense_ohm": 0.015,
+    "gate_ohm": 3.3,
+    "gate_pulldown_ohm": 10000,
+    "sense_series_ohm": 6800,
+    "sense_filter_F": 2.2e-11,
+    "clamp_each_ohm": 1100,
+    "clamp_F": 5.6e-08,
+    "aux_damping_ohm": 2.2,
+    "vcc_series_ohm": 2.2,
+    "dummy_each_ohm": 240,
+    "aux_F": 4.7e-05,
+    "vcc_F": 4.7e-06,
+    "vcc_bypass_F": 1e-07,
+    "en_top_ohm": 68000,
+    "en_bottom_ohm": 10000,
+    "port_mos_ohm_hot": 0.012,
+    "port_regulation_V": 0.02,
+    "port_charge_pump_F": 1e-07,
+    "primary_rc_ohm": 15.0,
+    "primary_rc_F": 2.2e-10,
+    "secondary_rc_ohm": 33.0,
+    "secondary_rc_F": 2.7e-10,
+    "input_local_F_effective": 5.5e-07,
+    "layout_estimate_nH": {
+      "primary": 6.0,
+      "main": 6.0,
+      "clamp": 5.0
+    }
+  },
+  "feedback": {
+    "R1": 51100,
+    "Rlower1": 4640,
+    "Rlower2": 8.2,
+    "R_LED": 4020,
+    "R_bias": 820,
+    "C1": 6.8e-09,
+    "C2": 2.2e-09,
+    "Rpullup": 10000,
+    "Copto": 1e-10,
+    "CTR": 1.0,
+    "Vref": 2.495,
+    "Iref_typ_A": 2e-06
+  },
+  "transformer": [
+    {
+      "port": "P",
+      "turns": 10,
+      "dot_pin": "1",
+      "other_pin": "2",
+      "net_dot": "VIN",
+      "net_other": "SW"
+    },
+    {
+      "port": "OUT1",
+      "turns": 20,
+      "dot_pin": "14",
+      "other_pin": "13",
+      "net_dot": "SGND1",
+      "net_other": "SEC1_AC",
+      "midpoint": "12"
+    },
+    {
+      "port": "OUT2",
+      "turns": 8,
+      "dot_pin": "7",
+      "other_pin": "6",
+      "net_dot": "PGND",
+      "net_other": "AUX_AC"
+    }
+  ],
+  "net_reference": {
+    "primary": "PGND",
+    "secondary": "SGND1",
+    "vcc": "VCC",
+    "aux_raw": "AUX12",
+    "regulated": "VOUT1_CAP",
+    "out": "OUT1"
+  }
+}

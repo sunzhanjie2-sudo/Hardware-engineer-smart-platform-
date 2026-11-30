@@ -1,0 +1,133 @@
+(footprint "PQ2020_14P"
+  (version 20240108)
+  (generator "konnect")
+  (layer "F.Cu")
+  (descr "PQ20/20 14-pin, 2.5mm pitch, 20.3mm rows; Ferroxcube handbook p724. Pin numbers are project-defined winding convention; verify actual bobbin.")
+  (attr through_hole)
+  (pad "1" thru_hole rect
+    (at -10.15 -7.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "2" thru_hole circle
+    (at -10.15 -5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "3" thru_hole circle
+    (at -10.15 -2.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "4" thru_hole circle
+    (at -10.15 0)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "5" thru_hole circle
+    (at -10.15 2.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "6" thru_hole circle
+    (at -10.15 5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "7" thru_hole circle
+    (at -10.15 7.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "8" thru_hole circle
+    (at 10.15 7.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "9" thru_hole circle
+    (at 10.15 5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "10" thru_hole circle
+    (at 10.15 2.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "11" thru_hole circle
+    (at 10.15 0)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "12" thru_hole circle
+    (at 10.15 -2.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "13" thru_hole circle
+    (at 10.15 -5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (pad "14" thru_hole circle
+    (at 10.15 -7.5)
+    (size 1.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (drill 1))
+  (fp_rect
+    (start -11.8500 -9.2000)
+    (end 11.8500 9.2000)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (fill none)
+    (layer "F.CrtYd"))
+  (fp_rect
+    (start -11.2500 -8.6000)
+    (end 11.2500 8.6000)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (fill none)
+    (layer "F.SilkS"))
+  (fp_poly
+    (pts
+      (xy -11.5750 -10.5750)
+      (xy -10.5750 -11.5750)
+      (xy 11.5750 -11.5750)
+      (xy 11.5750 11.5750)
+      (xy -11.5750 11.5750))
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill none)
+    (layer "F.Fab"))
+  (fp_circle
+    (center -11.6500 -7.5000)
+    (end -11.5000 -7.5000)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill solid)
+    (layer "F.SilkS"))
+  (fp_text reference "REF**"
+    (at 0.0000 -10.2000 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (fp_text value "PQ2020_14P"
+    (at 0.0000 10.2000 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (model "${KIPRJMOD}/3dmodels/PQ2020.wrl"
+    (offset
+      (xyz 0 0 0))
+    (scale
+      (xyz 1 1 1))
+    (rotate
+      (xyz 0 0 0))))

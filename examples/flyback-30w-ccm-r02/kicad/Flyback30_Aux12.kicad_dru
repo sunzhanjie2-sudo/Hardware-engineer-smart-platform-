@@ -1,0 +1,13 @@
+(version 1)
+(rule "Primary-secondary engineering copper corridor"
+  (condition "(A.NetClass == 'PRIMARY' && B.NetClass == 'SECONDARY') || (A.NetClass == 'SECONDARY' && B.NetClass == 'PRIMARY')")
+  (constraint clearance (min 3.0mm)))
+(rule "SW noise spacing to CS_FILTER"
+  (condition "(A.NetName == 'SW' && B.NetName == 'CS_FILTER') || (B.NetName == 'SW' && A.NetName == 'CS_FILTER')")
+  (constraint clearance (min 1.0mm)))
+(rule "SW noise spacing to COMP"
+  (condition "(A.NetName == 'SW' && B.NetName == 'COMP') || (B.NetName == 'SW' && A.NetName == 'COMP')")
+  (constraint clearance (min 1.0mm)))
+(rule "SW noise spacing to TL_REF"
+  (condition "(A.NetName == 'SW' && B.NetName == 'TL_REF') || (B.NetName == 'SW' && A.NetName == 'TL_REF')")
+  (constraint clearance (min 1.0mm)))

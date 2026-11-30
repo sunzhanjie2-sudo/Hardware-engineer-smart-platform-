@@ -1,0 +1,43 @@
+[
+  {
+    "code": "CAD-ERC",
+    "title": "原理图启用规则下的违规数",
+    "point": "r04 根原理图及其子页",
+    "condition": "KiCad 全严重级别，单列忽略规则和豁免",
+    "unit": "项",
+    "maximum": 0,
+    "source": "01_KiCad/verify_native.py · ERC 零项断言",
+    "method": "erc"
+  },
+  {
+    "code": "CAD-PARITY",
+    "title": "原理图与 PCB 的一致性差异",
+    "point": "同名原理图与 PCB",
+    "condition": "r04，KiCad 原生图板一致性检查",
+    "unit": "项",
+    "maximum": 0,
+    "source": "01_KiCad/verify_native.py · schematic_parity 零项断言",
+    "method": "parity"
+  },
+  {
+    "code": "OUT-DC",
+    "title": "稳态输出电压筛查",
+    "point": "J2 的 +24 V 对 GND",
+    "condition": "48 V DC 输入，额定输出 20 W，稳态",
+    "unit": "V",
+    "minimum": 23.52,
+    "maximum": 24.48,
+    "source": "00_设计计算/specification.json · assessment.dc_output_V_min_screen / dc_output_V_max_screen",
+    "method": "measurement"
+  },
+  {
+    "code": "OUT-RIPPLE",
+    "title": "输出纹波峰峰值筛查",
+    "point": "J2 的 +24 V 对 GND",
+    "condition": "48 V DC 输入，额定输出 20 W，稳态，20 MHz 带宽",
+    "unit": "Vpp",
+    "maximum": 0.12,
+    "source": "00_设计计算/specification.json · assessment.ripple_Vpp_screen / ripple_screen_bandwidth_Hz",
+    "method": "measurement"
+  }
+]

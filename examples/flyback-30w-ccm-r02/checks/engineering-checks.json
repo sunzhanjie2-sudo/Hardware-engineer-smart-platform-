@@ -1,0 +1,1374 @@
+{
+  "board_sha256": "8169077d31991d0601cb0f05c7ec5f6fc3bf11dfb4f4638a49690613389b2a11",
+  "report_sha256": "65e33b129cbd21c29195ac9d307b46fdcadb0fce01d1a6420c7def6a05ab3f7d",
+  "checks": [
+    {
+      "name": "T1 绕组温升预算 / K",
+      "condition": "20 V 额定",
+      "value": 28.014809388765716,
+      "criterion": "≤ 40（100 K/W 热阻假设）",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "T1 截面平均峰值磁密 / T",
+      "condition": "20 V 额定",
+      "value": 0.09857419132523881,
+      "criterion": "≤ 0.30（本算例对照）",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "计算相位裕度 / °",
+      "condition": "20 V 额定",
+      "value": 65.50599345135299,
+      "criterion": "> 45",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "开关 FRA 最小相位裕度 / °",
+      "condition": "20 V 额定",
+      "value": 64.40855969263453,
+      "criterion": "> 45",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "原生软件主端双向阶跃 / V",
+      "condition": "20 V 10% → 90%",
+      "value": [
+        29.79741668701172,
+        30.01709747314453
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "原生集中参数开关模型"
+    },
+    {
+      "name": "原生软件主端双向阶跃 / V",
+      "condition": "20 V 90% → 10%",
+      "value": [
+        29.973840713500977,
+        30.17393684387207
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "原生集中参数开关模型"
+    },
+    {
+      "name": "T1 绕组温升预算 / K",
+      "condition": "30 V 额定",
+      "value": 25.642835600121387,
+      "criterion": "≤ 40（100 K/W 热阻假设）",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "T1 截面平均峰值磁密 / T",
+      "condition": "30 V 额定",
+      "value": 0.09285585269513258,
+      "criterion": "≤ 0.30（本算例对照）",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "计算相位裕度 / °",
+      "condition": "30 V 额定",
+      "value": 66.1941351660856,
+      "criterion": "> 45",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "开关 FRA 最小相位裕度 / °",
+      "condition": "30 V 额定",
+      "value": 64.37244360505335,
+      "criterion": "> 45",
+      "state": "通过",
+      "evidence": "原生联合仿真与同次设计快照"
+    },
+    {
+      "name": "原生软件主端双向阶跃 / V",
+      "condition": "30 V 10% → 90%",
+      "value": [
+        29.806346893310547,
+        30.014842987060547
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "原生集中参数开关模型"
+    },
+    {
+      "name": "原生软件主端双向阶跃 / V",
+      "condition": "30 V 90% → 10%",
+      "value": [
+        29.976551055908203,
+        30.16253662109375
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "原生集中参数开关模型"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": [
+        29.96507551727609,
+        30.01363858304876
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": [
+        11.354524612426758,
+        11.436984062194824
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": [
+        11.194178581237793,
+        11.196919441223145
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": [
+        7.224518299102783,
+        11.196919441223145
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": 125.13492059707642,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": [
+        -0.47496382892131805,
+        12.018063589930534
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": 141.7882595062256,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": 86.41456985473633,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": 0.10773647819070656,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": 0.5219371778895662,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填 · 32 ns",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-fine-board/30-cold/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": [
+        29.93899983579331,
+        30.016369573329484
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": [
+        11.279483795166016,
+        11.430487632751465
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": [
+        11.106623649597168,
+        11.1897554397583
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": [
+        7.21742057800293,
+        11.1897554397583
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": 117.08983182907104,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": [
+        -0.4615184497088194,
+        11.904795497655869
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": 112.43602561950684,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": 69.76886653900146,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": 0.0987563379777654,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": 0.3288099704425324,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "20 V 满载冷启 · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-cold/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": [
+        29.99150215903319,
+        30.01533071534186
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": [
+        11.07217788696289,
+        11.132925033569336
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": [
+        10.896971702575684,
+        10.91528606414795
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": [
+        7.21742057800293,
+        10.926599502563477
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": 117.07049608230591,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": [
+        -0.4600512385368347,
+        11.971248805522919
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": 113.34097480773926,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": 73.64466762542725,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": 0.029695351862305534,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": 0.22918060459458847,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "20 V 2 W 轻载 · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-light/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": [
+        29.791814815017005,
+        30.016305487811906
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": [
+        11.346977233886719,
+        11.42120361328125
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": [
+        11.181086540222168,
+        11.181904792785645
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": [
+        7.21742057800293,
+        11.181904792785645
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": 117.07492256164551,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": [
+        -0.46197623014450073,
+        12.011188954114914
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": 113.3983097076416,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": 72.9793586730957,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": 0.08706944510604714,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": 0.32777093593400036,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "20 V 10% → 90% · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-up/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": [
+        29.97328337950239,
+        30.183371872991643
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": [
+        11.159717559814453,
+        11.20056438446045
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": [
+        10.985051155090332,
+        10.987724304199219
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": [
+        7.21742057800293,
+        11.185556411743164
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": 117.08945679664612,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": [
+        -0.45882242918014526,
+        11.994076251983643
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": 113.34499168395996,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": 70.37685012817383,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": 0.030812805207170918,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": 0.23730878289680102,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "20 V 90% → 10% · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/20-down/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": [
+        29.96503759664347,
+        30.013663154894402
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": [
+        11.354547500610352,
+        11.43698501586914
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": [
+        11.19418716430664,
+        11.196915626525879
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": [
+        7.224518299102783,
+        11.196915626525879
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": 125.11156392097473,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": [
+        -0.47480326145887375,
+        12.02026081085205
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": 141.79056549072266,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": 86.55222415924072,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": 0.10775159455043637,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": 0.5219246636841873,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "30 V 满载冷启 · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-cold/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": [
+        29.99633121055058,
+        30.015074646053563
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": [
+        11.106894493103027,
+        11.14681339263916
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": [
+        10.924277305603027,
+        10.93073558807373
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": [
+        7.224518299102783,
+        10.93073558807373
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": 125.10561180114746,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": [
+        -0.471294142305851,
+        12.031356513500214
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": 142.58179473876953,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": 89.74437046051025,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": 0.021220423442927693,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": 0.16908108186126716,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "30 V 2 W 轻载 · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": [
+        29.794219993607385,
+        30.01413895385872
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": [
+        11.349241256713867,
+        11.427988052368164
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": [
+        11.18915843963623,
+        11.189772605895996
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": [
+        7.224518299102783,
+        11.189772605895996
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": 125.07499837875366,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": [
+        -0.4709344059228897,
+        12.091826260089874
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": 142.55691719055176,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": 89.83519268035889,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": 0.10002128553720671,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": 0.5193247613437239,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "30 V 10% → 90% · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-up/case.json"
+    },
+    {
+      "name": "J2 主端 / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": [
+        29.96924028976946,
+        30.172061008940886
+      ],
+      "criterion": "28.5–31.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "AUX12 末窗 / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": [
+        11.146184921264648,
+        11.192839622497559
+      ],
+      "criterion": "10.8–13.2",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "MP6005 接管后 VCC / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": [
+        10.97812557220459,
+        10.979891777038574
+      ],
+      "criterion": "8.5–16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "MP6005 启动后 VCC / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": [
+        7.224518299102783,
+        11.192595481872559
+      ],
+      "criterion": "> 5.6 且 ≤ 16",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "LDO 末窗电流 / mA",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": 0.0,
+      "criterion": "≤ 0.05",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "Q1 VDS 峰值 / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": 125.16344261169434,
+      "criterion": "≤ 127.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "Q1 VGS 范围 / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": [
+        -0.47240541875362396,
+        12.0728460252285
+      ],
+      "criterion": "−20～20",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "D_O1 反压峰值 / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": 142.23474311828613,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "D_O2 反压峰值 / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": 86.95413494110107,
+      "criterion": "≤ 170",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "R_PRI_RC 末窗平均功率 / W",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": 0.04993464946468438,
+      "criterion": "≤ 0.50",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "R_SEC_RC 末窗平均功率 / W",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": 0.3746128682733062,
+      "criterion": "≤ 1.00",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "仿真保护输出峰值 / V",
+      "condition": "30 V 90% → 10% · PCB 回填",
+      "value": 0.0,
+      "criterion": "< 0.5",
+      "state": "通过",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "name": "ERC、连接校对",
+      "condition": "KiCad",
+      "value": 0,
+      "criterion": "0",
+      "state": "通过",
+      "evidence": "02_KiCad/审查/连接验收.json"
+    },
+    {
+      "name": "DRC、未连、原理图一致性",
+      "condition": "KiCad",
+      "value": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      },
+      "criterion": "均为 0",
+      "state": "通过",
+      "evidence": "02_KiCad/审查/图板状态.json"
+    },
+    {
+      "name": "Q1 估算结温升 / K",
+      "condition": "20 V，h=6",
+      "value": 28.55586829772888,
+      "criterion": "≤ 40",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "R_SEC_RC 估算膜温 / °C",
+      "condition": "20 V，h=6",
+      "value": 72.95247875138071,
+      "criterion": "≤ 155",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O1 估算结温 / °C",
+      "condition": "20 V，h=6",
+      "value": 74.00435230197857,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O2 估算结温 / °C",
+      "condition": "20 V，h=6",
+      "value": 53.56998115133811,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "Q1 估算结温升 / K",
+      "condition": "30 V，h=6",
+      "value": 27.830448938681226,
+      "criterion": "≤ 40",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "R_SEC_RC 估算膜温 / °C",
+      "condition": "30 V，h=6",
+      "value": 89.24835960635164,
+      "criterion": "≤ 155",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O1 估算结温 / °C",
+      "condition": "30 V，h=6",
+      "value": 75.18832283726823,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O2 估算结温 / °C",
+      "condition": "30 V，h=6",
+      "value": 53.087905040105696,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "Q1 估算结温升 / K",
+      "condition": "20 V，h=10",
+      "value": 26.553980020178017,
+      "criterion": "≤ 40",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "R_SEC_RC 估算膜温 / °C",
+      "condition": "20 V，h=10",
+      "value": 71.72728446349201,
+      "criterion": "≤ 155",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O1 估算结温 / °C",
+      "condition": "20 V，h=10",
+      "value": 70.85983038418266,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O2 估算结温 / °C",
+      "condition": "20 V，h=10",
+      "value": 51.0100366689692,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "Q1 估算结温升 / K",
+      "condition": "30 V，h=10",
+      "value": 26.014038186489945,
+      "criterion": "≤ 40",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "R_SEC_RC 估算膜温 / °C",
+      "condition": "30 V，h=10",
+      "value": 87.95898572443343,
+      "criterion": "≤ 155",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O1 估算结温 / °C",
+      "condition": "30 V，h=10",
+      "value": 71.90779060121926,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "D_O2 估算结温 / °C",
+      "condition": "30 V，h=10",
+      "value": 50.66955947298793,
+      "criterion": "≤ 175",
+      "state": "通过",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "name": "有效 CTR 与全温环路",
+      "condition": "r02 样机",
+      "value": null,
+      "criterion": "同版原始实测",
+      "state": "待补",
+      "evidence": "样件验证记录待建"
+    },
+    {
+      "name": "T1 绕组热点与热阻",
+      "condition": "r02 样机",
+      "value": null,
+      "criterion": "同版原始实测",
+      "state": "待补",
+      "evidence": "样件验证记录待建"
+    },
+    {
+      "name": "Q1、主整流管及吸收电阻热点实测",
+      "condition": "r02 样机",
+      "value": null,
+      "criterion": "同版原始实测",
+      "state": "待补",
+      "evidence": "样件验证记录待建"
+    },
+    {
+      "name": "启机、负载和器件应力实测",
+      "condition": "r02 样机",
+      "value": null,
+      "criterion": "同版原始实测",
+      "state": "待补",
+      "evidence": "样件验证记录待建"
+    },
+    {
+      "name": "输入反接、输出反灌、EMC 与安规",
+      "condition": "r02 样机",
+      "value": null,
+      "criterion": "同版原始实测",
+      "state": "待补",
+      "evidence": "样件验证记录待建"
+    }
+  ],
+  "counts": {
+    "passed": 138,
+    "failed": 0,
+    "pending": 5
+  },
+  "physical_release": false,
+  "dispositions": [],
+  "iterations": [
+    {
+      "item": "Q1 漏源峰值",
+      "previous": "r01，30 V 冷启动，PCB 回填 180.61 V",
+      "cause": "r01 加入 PCB R/L 后峰值从 62.21 V 升至 180.61 V。r02 同一 30 V 预跑调大吸收电容后，由 124.47 V 降到 112.36 V。",
+      "change": "漏源增加 15 Ω / 220 pF 串联 RC，重布高频旁路，改用 BSC160N15NS5。",
+      "value": 125.16344261169434,
+      "limit": 127.5,
+      "unit": "V",
+      "evidence": "03_LTspice/偏置验证-final-board/30-down/case.json"
+    },
+    {
+      "item": "D_O1 主整流管反压",
+      "previous": "r01，30 V 冷启动，PCB 回填 175.15 V",
+      "cause": "反压包含换流振铃。同一 30 V 预跑调大吸收电容后，峰值由 198.93 V 降到 130.02 V。",
+      "change": "更换 STPS10200SF 肖特基，并加 33 Ω / 270 pF 串联 RC，重新提取整流回路。",
+      "value": 142.58179473876953,
+      "limit": 170,
+      "unit": "V",
+      "evidence": "03_LTspice/偏置验证-final-board/30-light/case.json"
+    },
+    {
+      "item": "Q1 估算结温升",
+      "previous": "r01，20 V，h = 6 W/(m²·K)，58.82 K",
+      "cause": "r01 同板和同工况只去掉 1.388 W 输入二极管热源，Q1 温升从 58.82 K 变为 50.55 K，剩余热阻仍需降低。",
+      "change": "输入和输出改有源阻断，补 Q1 漏极导热过孔，板底加绝缘导热垫和铝散热件。",
+      "value": 28.55586829772888,
+      "limit": 40.0,
+      "unit": "K",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "item": "T1 绕组热点预算",
+      "previous": "r01，30 V 满载，47.05 K",
+      "cause": "r01 高线铁损 0.339 W，占 T1 总损耗 0.470 W 的约 72%。铁损由磁密摆幅和频率决定。",
+      "change": "绕组改为 10:(10+10):8、主边夹在分段主副边中间，复核实际窗口、气隙及互感。",
+      "value": 28.014809388765716,
+      "limit": 40.0,
+      "unit": "K",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    },
+    {
+      "item": "R_SEC_RC 膜温预算",
+      "previous": "r02 散热试算，30 V 的焊端已达 160.07 °C",
+      "cause": "加大副边吸收后，电阻平均功耗增加。热量集中在 2512 焊端附近，带波形损耗裕量时出现局部过热。",
+      "change": "副边单独增加小型绝缘铝散热件和贴合电阻本体的导热垫，保留已复验的 RC 参数。",
+      "value": 89.24835960635164,
+      "limit": 155.0,
+      "unit": "°C",
+      "evidence": "05_板级寄生与电热/电热筛查.json"
+    }
+  ],
+  "criterion_changes": [
+    {
+      "item": "效率",
+      "previous": "原算例设计目标 ≥ 92%",
+      "current": "记录项",
+      "authority": "项目负责人",
+      "date": "2026-11-30",
+      "reason": "效率目标不用管"
+    }
+  ],
+  "workflow_files": {
+    "workflow/power-supply.json": "4b19ae6a06a23acf71cd8571c29eb1bdad6d5fb426dfb15f2483ba02d21383b2",
+    "workflow/电源工程报告模板.html": "29be08a5453c185d0ea8e2c2aa18fb046cf4aceea2ca1349118dca3ad4bc1510"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "review",
+  "board_sha256": "填写本版 PCB SHA-256",
+  "source_file": "review.pdf",
+  "recorded_at": "填写评审时间",
+  "operator": "填写评审人",
+  "gate": "cad/1",
+  "gate_sha256": "从本次 validation/evidence.json 的对应 gates 条目复制 sha256",
+  "decision": "accepted",
+  "basis": "填写逐项核对的规则、适用条件和报告页码"
+}

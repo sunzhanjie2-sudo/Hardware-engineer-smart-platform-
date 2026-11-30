@@ -1,0 +1,34 @@
+{
+  "candidate": "02_KiCad\\布线过程\\尝试-07\\Flyback30_Aux12.kicad_pcb",
+  "items": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0
+  },
+  "route_failures": [],
+  "router_failed_attempts": [
+    {
+      "net": "PGND",
+      "start": "U_IN.2",
+      "end": "J1.2",
+      "width_mm": 0.2,
+      "visited": 229,
+      "start_free": true,
+      "end_free": true,
+      "routed": false
+    },
+    {
+      "net": "PGND",
+      "start": "U_IN.2",
+      "end": "C_IN2.2",
+      "width_mm": 0.2,
+      "visited": 229,
+      "start_free": true,
+      "end_free": true,
+      "routed": false
+    }
+  ],
+  "tracks": 981,
+  "vias": 68,
+  "drcreturn": 0
+}

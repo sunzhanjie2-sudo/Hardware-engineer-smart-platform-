@@ -1,0 +1,2386 @@
+{
+  "revision": "r08",
+  "board_sha256": "411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06",
+  "report_sha256": "14152e4b5ceda9c3d9f3d00de323cb73b9fa699cbf2c23e017d2721f688e0c69",
+  "counts": {
+    "passed": 287,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "板级 FRA",
+      "name": "有效频带、工作点、半幅复核",
+      "condition": "252 V 额定负载",
+      "value": {
+        "max_db_error": 0.4757025475799672,
+        "max_phase_error_deg": 3.6880608910921637,
+        "amplitude_pass": true,
+        "operating_point_pass": true,
+        "result_valid": true,
+        "phase_margin_pass": true,
+        "bandwidth_pass": true
+      },
+      "criterion": "频带、周期、针脚工作点及半幅均满足",
+      "state": "通过"
+    },
+    {
+      "group": "板级 FRA",
+      "name": "交越频率",
+      "condition": "252 V 额定负载",
+      "value": 926.7821108236111,
+      "criterion": "900–1100 Hz",
+      "state": "通过"
+    },
+    {
+      "group": "板级 FRA",
+      "name": "最小相位裕度",
+      "condition": "252 V 额定负载",
+      "value": 72.27600457288341,
+      "criterion": "> 45°",
+      "state": "通过"
+    },
+    {
+      "group": "板级 FRA",
+      "name": "有效频带、工作点、半幅复核",
+      "condition": "442 V 额定负载",
+      "value": {
+        "max_db_error": 0.33130047328898327,
+        "max_phase_error_deg": 4.165618382917955,
+        "amplitude_pass": true,
+        "operating_point_pass": true,
+        "result_valid": true,
+        "phase_margin_pass": true,
+        "bandwidth_pass": true
+      },
+      "criterion": "频带、周期、针脚工作点及半幅均满足",
+      "state": "通过"
+    },
+    {
+      "group": "板级 FRA",
+      "name": "交越频率",
+      "condition": "442 V 额定负载",
+      "value": 1077.6906366185306,
+      "criterion": "900–1100 Hz",
+      "state": "通过"
+    },
+    {
+      "group": "板级 FRA",
+      "name": "最小相位裕度",
+      "condition": "442 V 额定负载",
+      "value": 71.2390309967606,
+      "criterion": "> 45°",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "Q1 结温升",
+      "condition": "Vinmin_h5",
+      "value": 25.941236153621844,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "T1 绕组热点温升",
+      "condition": "Vinmin_h5",
+      "value": 36.73485787481829,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C1",
+      "condition": "Vinmin_h5",
+      "value": 15.192241000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C1",
+      "condition": "Vinmin_h5",
+      "value": 55.192241,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C10",
+      "condition": "Vinmin_h5",
+      "value": 15.659838,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C10",
+      "condition": "Vinmin_h5",
+      "value": 55.659838,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C2",
+      "condition": "Vinmin_h5",
+      "value": 14.892198,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C2",
+      "condition": "Vinmin_h5",
+      "value": 54.892198,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C4",
+      "condition": "Vinmin_h5",
+      "value": 14.356693,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C4",
+      "condition": "Vinmin_h5",
+      "value": 54.356693,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C5",
+      "condition": "Vinmin_h5",
+      "value": 13.952786000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C5",
+      "condition": "Vinmin_h5",
+      "value": 53.952786,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C6",
+      "condition": "Vinmin_h5",
+      "value": 13.257907000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C6",
+      "condition": "Vinmin_h5",
+      "value": 53.257907,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D1",
+      "condition": "Vinmin_h5",
+      "value": 33.95398736404513,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D1",
+      "condition": "Vinmin_h5",
+      "value": 73.95398736404513,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D2",
+      "condition": "Vinmin_h5",
+      "value": 18.746000000000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D2",
+      "condition": "Vinmin_h5",
+      "value": 58.746,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D3",
+      "condition": "Vinmin_h5",
+      "value": 26.78265023465751,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D3",
+      "condition": "Vinmin_h5",
+      "value": 66.78265023465751,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D4",
+      "condition": "Vinmin_h5",
+      "value": 21.010537363895146,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D4",
+      "condition": "Vinmin_h5",
+      "value": 61.010537363895146,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D5",
+      "condition": "Vinmin_h5",
+      "value": 17.647832868000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D5",
+      "condition": "Vinmin_h5",
+      "value": 57.647832868,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D7",
+      "condition": "Vinmin_h5",
+      "value": 35.308977999999996,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D7",
+      "condition": "Vinmin_h5",
+      "value": 75.308978,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D9",
+      "condition": "Vinmin_h5",
+      "value": 23.413044,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D9",
+      "condition": "Vinmin_h5",
+      "value": 63.413044,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "Q1",
+      "condition": "Vinmin_h5",
+      "value": 65.94123615362184,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R1",
+      "condition": "Vinmin_h5",
+      "value": 22.344459,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R1",
+      "condition": "Vinmin_h5",
+      "value": 62.344459,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R10",
+      "condition": "Vinmin_h5",
+      "value": 17.59259,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R11",
+      "condition": "Vinmin_h5",
+      "value": 18.219168000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R19",
+      "condition": "Vinmin_h5",
+      "value": 15.515815000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R2",
+      "condition": "Vinmin_h5",
+      "value": 22.606468999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R2",
+      "condition": "Vinmin_h5",
+      "value": 62.606469,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R20",
+      "condition": "Vinmin_h5",
+      "value": 16.230032,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R21",
+      "condition": "Vinmin_h5",
+      "value": 16.402704,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R22",
+      "condition": "Vinmin_h5",
+      "value": 16.601166999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R24",
+      "condition": "Vinmin_h5",
+      "value": 22.685454999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R24",
+      "condition": "Vinmin_h5",
+      "value": 62.685455,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R25",
+      "condition": "Vinmin_h5",
+      "value": 22.885447,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R25",
+      "condition": "Vinmin_h5",
+      "value": 62.885447,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R26",
+      "condition": "Vinmin_h5",
+      "value": 23.082284,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R26",
+      "condition": "Vinmin_h5",
+      "value": 63.082284,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R27",
+      "condition": "Vinmin_h5",
+      "value": 23.31447,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R27",
+      "condition": "Vinmin_h5",
+      "value": 63.31447,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R3",
+      "condition": "Vinmin_h5",
+      "value": 22.743336999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R3",
+      "condition": "Vinmin_h5",
+      "value": 62.743337,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R4",
+      "condition": "Vinmin_h5",
+      "value": 22.969594999999998,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R4",
+      "condition": "Vinmin_h5",
+      "value": 62.969595,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R5",
+      "condition": "Vinmin_h5",
+      "value": 27.306203999999994,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R9",
+      "condition": "Vinmin_h5",
+      "value": 19.011986,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "Q1 结温升",
+      "condition": "Vinmax_h5",
+      "value": 35.95464500685786,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "T1 绕组热点温升",
+      "condition": "Vinmax_h5",
+      "value": 33.074079054448006,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C1",
+      "condition": "Vinmax_h5",
+      "value": 16.8557,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C1",
+      "condition": "Vinmax_h5",
+      "value": 56.8557,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C10",
+      "condition": "Vinmax_h5",
+      "value": 18.291902,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C10",
+      "condition": "Vinmax_h5",
+      "value": 58.291902,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C2",
+      "condition": "Vinmax_h5",
+      "value": 16.178773999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C2",
+      "condition": "Vinmax_h5",
+      "value": 56.178774,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C4",
+      "condition": "Vinmax_h5",
+      "value": 13.992581999999999,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C4",
+      "condition": "Vinmax_h5",
+      "value": 53.992582,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C5",
+      "condition": "Vinmax_h5",
+      "value": 13.606938,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C5",
+      "condition": "Vinmax_h5",
+      "value": 53.606938,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C6",
+      "condition": "Vinmax_h5",
+      "value": 12.971552000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C6",
+      "condition": "Vinmax_h5",
+      "value": 52.971552,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D1",
+      "condition": "Vinmax_h5",
+      "value": 26.755856022662954,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D1",
+      "condition": "Vinmax_h5",
+      "value": 66.75585602266295,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D2",
+      "condition": "Vinmax_h5",
+      "value": 21.055045,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D2",
+      "condition": "Vinmax_h5",
+      "value": 61.055045,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D3",
+      "condition": "Vinmax_h5",
+      "value": 25.931028113207233,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D3",
+      "condition": "Vinmax_h5",
+      "value": 65.93102811320723,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D4",
+      "condition": "Vinmax_h5",
+      "value": 24.63018919576737,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D4",
+      "condition": "Vinmax_h5",
+      "value": 64.63018919576737,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D5",
+      "condition": "Vinmax_h5",
+      "value": 17.390525868000005,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D5",
+      "condition": "Vinmax_h5",
+      "value": 57.390525868000005,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D7",
+      "condition": "Vinmax_h5",
+      "value": 35.110175,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D7",
+      "condition": "Vinmax_h5",
+      "value": 75.110175,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D9",
+      "condition": "Vinmax_h5",
+      "value": 26.145498000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D9",
+      "condition": "Vinmax_h5",
+      "value": 66.145498,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "Q1",
+      "condition": "Vinmax_h5",
+      "value": 75.95464500685786,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R1",
+      "condition": "Vinmax_h5",
+      "value": 24.821245000000005,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R1",
+      "condition": "Vinmax_h5",
+      "value": 64.821245,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R10",
+      "condition": "Vinmax_h5",
+      "value": 17.299207000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R11",
+      "condition": "Vinmax_h5",
+      "value": 17.92722,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R19",
+      "condition": "Vinmax_h5",
+      "value": 20.931465000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R2",
+      "condition": "Vinmax_h5",
+      "value": 25.099908999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R2",
+      "condition": "Vinmax_h5",
+      "value": 65.099909,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R20",
+      "condition": "Vinmax_h5",
+      "value": 20.785117,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R21",
+      "condition": "Vinmax_h5",
+      "value": 21.848816999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R22",
+      "condition": "Vinmax_h5",
+      "value": 21.547232,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R24",
+      "condition": "Vinmax_h5",
+      "value": 25.040268999999995,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R24",
+      "condition": "Vinmax_h5",
+      "value": 65.040269,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R25",
+      "condition": "Vinmax_h5",
+      "value": 25.254942,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R25",
+      "condition": "Vinmax_h5",
+      "value": 65.254942,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R26",
+      "condition": "Vinmax_h5",
+      "value": 25.415175000000005,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R26",
+      "condition": "Vinmax_h5",
+      "value": 65.415175,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R27",
+      "condition": "Vinmax_h5",
+      "value": 25.509716999999995,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R27",
+      "condition": "Vinmax_h5",
+      "value": 65.509717,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R3",
+      "condition": "Vinmax_h5",
+      "value": 25.166829000000007,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R3",
+      "condition": "Vinmax_h5",
+      "value": 65.166829,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R4",
+      "condition": "Vinmax_h5",
+      "value": 25.189149999999998,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R4",
+      "condition": "Vinmax_h5",
+      "value": 65.18915,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R5",
+      "condition": "Vinmax_h5",
+      "value": 24.437725,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R9",
+      "condition": "Vinmax_h5",
+      "value": 18.706149000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "Q1 结温升",
+      "condition": "Vinmin_h8",
+      "value": 20.279152153621844,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "T1 绕组热点温升",
+      "condition": "Vinmin_h8",
+      "value": 31.35482487481829,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C1",
+      "condition": "Vinmin_h8",
+      "value": 9.787652000000001,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C1",
+      "condition": "Vinmin_h8",
+      "value": 49.787652,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C10",
+      "condition": "Vinmin_h8",
+      "value": 9.958697999999998,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C10",
+      "condition": "Vinmin_h8",
+      "value": 49.958698,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C2",
+      "condition": "Vinmin_h8",
+      "value": 9.568964000000001,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C2",
+      "condition": "Vinmin_h8",
+      "value": 49.568964,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C4",
+      "condition": "Vinmin_h8",
+      "value": 9.883881000000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C4",
+      "condition": "Vinmin_h8",
+      "value": 49.883881,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C5",
+      "condition": "Vinmin_h8",
+      "value": 9.480964,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C5",
+      "condition": "Vinmin_h8",
+      "value": 49.480964,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C6",
+      "condition": "Vinmin_h8",
+      "value": 8.833747000000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C6",
+      "condition": "Vinmin_h8",
+      "value": 48.833747,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D1",
+      "condition": "Vinmin_h8",
+      "value": 28.507226364045124,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D1",
+      "condition": "Vinmin_h8",
+      "value": 68.50722636404512,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D2",
+      "condition": "Vinmin_h8",
+      "value": 13.378791,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D2",
+      "condition": "Vinmin_h8",
+      "value": 53.378791,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D3",
+      "condition": "Vinmin_h8",
+      "value": 22.265975234657517,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D3",
+      "condition": "Vinmin_h8",
+      "value": 62.26597523465752,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D4",
+      "condition": "Vinmin_h8",
+      "value": 15.165421363895149,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D4",
+      "condition": "Vinmin_h8",
+      "value": 55.16542136389515,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D5",
+      "condition": "Vinmin_h8",
+      "value": 13.253633868000001,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D5",
+      "condition": "Vinmin_h8",
+      "value": 53.253633868,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D7",
+      "condition": "Vinmin_h8",
+      "value": 30.845838,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D7",
+      "condition": "Vinmin_h8",
+      "value": 70.845838,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D9",
+      "condition": "Vinmin_h8",
+      "value": 17.569904,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D9",
+      "condition": "Vinmin_h8",
+      "value": 57.569904,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "Q1",
+      "condition": "Vinmin_h8",
+      "value": 60.279152153621844,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R1",
+      "condition": "Vinmin_h8",
+      "value": 16.652149,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R1",
+      "condition": "Vinmin_h8",
+      "value": 56.652149,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R10",
+      "condition": "Vinmin_h8",
+      "value": 13.158625,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R11",
+      "condition": "Vinmin_h8",
+      "value": 13.781098,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R19",
+      "condition": "Vinmin_h8",
+      "value": 9.965415,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R2",
+      "condition": "Vinmin_h8",
+      "value": 16.915298,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R2",
+      "condition": "Vinmin_h8",
+      "value": 56.915298,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R20",
+      "condition": "Vinmin_h8",
+      "value": 10.621577000000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R21",
+      "condition": "Vinmin_h8",
+      "value": 10.802371999999998,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R22",
+      "condition": "Vinmin_h8",
+      "value": 10.962305,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R24",
+      "condition": "Vinmin_h8",
+      "value": 16.975729,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R24",
+      "condition": "Vinmin_h8",
+      "value": 56.975729,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R25",
+      "condition": "Vinmin_h8",
+      "value": 17.180514000000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R25",
+      "condition": "Vinmin_h8",
+      "value": 57.180514,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R26",
+      "condition": "Vinmin_h8",
+      "value": 17.371885,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R26",
+      "condition": "Vinmin_h8",
+      "value": 57.371885,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R27",
+      "condition": "Vinmin_h8",
+      "value": 17.592094000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R27",
+      "condition": "Vinmin_h8",
+      "value": 57.592094,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R3",
+      "condition": "Vinmin_h8",
+      "value": 17.043867,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R3",
+      "condition": "Vinmin_h8",
+      "value": 57.043867,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R4",
+      "condition": "Vinmin_h8",
+      "value": 17.256514000000003,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R4",
+      "condition": "Vinmin_h8",
+      "value": 57.256514,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R5",
+      "condition": "Vinmin_h8",
+      "value": 21.215575,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R9",
+      "condition": "Vinmin_h8",
+      "value": 14.571345,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "Q1 结温升",
+      "condition": "Vinmax_h8",
+      "value": 29.490422006857855,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "T1 绕组热点温升",
+      "condition": "Vinmax_h8",
+      "value": 27.991092054448007,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C1",
+      "condition": "Vinmax_h8",
+      "value": 10.662495,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C1",
+      "condition": "Vinmax_h8",
+      "value": 50.662495,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C10",
+      "condition": "Vinmax_h8",
+      "value": 11.748125000000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C10",
+      "condition": "Vinmax_h8",
+      "value": 51.748125,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C2",
+      "condition": "Vinmax_h8",
+      "value": 10.138568999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C2",
+      "condition": "Vinmax_h8",
+      "value": 50.138569,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C4",
+      "condition": "Vinmax_h8",
+      "value": 9.605246000000001,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C4",
+      "condition": "Vinmax_h8",
+      "value": 49.605246,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C5",
+      "condition": "Vinmax_h8",
+      "value": 9.220056999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C5",
+      "condition": "Vinmax_h8",
+      "value": 49.220057,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "C6",
+      "condition": "Vinmax_h8",
+      "value": 8.621932000000001,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "C6",
+      "condition": "Vinmax_h8",
+      "value": 48.621932,
+      "criterion": "≤ 105 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D1",
+      "condition": "Vinmax_h8",
+      "value": 20.577621022662953,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D1",
+      "condition": "Vinmax_h8",
+      "value": 60.57762102266295,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D2",
+      "condition": "Vinmax_h8",
+      "value": 14.998959999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D2",
+      "condition": "Vinmax_h8",
+      "value": 54.99896,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D3",
+      "condition": "Vinmax_h8",
+      "value": 21.496397113207237,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D3",
+      "condition": "Vinmax_h8",
+      "value": 61.49639711320724,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D4",
+      "condition": "Vinmax_h8",
+      "value": 17.992431195767367,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D4",
+      "condition": "Vinmax_h8",
+      "value": 57.99243119576737,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D5",
+      "condition": "Vinmax_h8",
+      "value": 13.079912868000001,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D5",
+      "condition": "Vinmax_h8",
+      "value": 53.079912868,
+      "criterion": "≤ 175 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D7",
+      "condition": "Vinmax_h8",
+      "value": 30.709137999999996,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D7",
+      "condition": "Vinmax_h8",
+      "value": 70.709138,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "D9",
+      "condition": "Vinmax_h8",
+      "value": 19.489477,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "D9",
+      "condition": "Vinmax_h8",
+      "value": 59.489477,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "Q1",
+      "condition": "Vinmax_h8",
+      "value": 69.49042200685786,
+      "criterion": "≤ 150 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R1",
+      "condition": "Vinmax_h8",
+      "value": 18.296171,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R1",
+      "condition": "Vinmax_h8",
+      "value": 58.296171,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R10",
+      "condition": "Vinmax_h8",
+      "value": 12.943984,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R11",
+      "condition": "Vinmax_h8",
+      "value": 13.564717000000002,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R19",
+      "condition": "Vinmax_h8",
+      "value": 14.570501,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R2",
+      "condition": "Vinmax_h8",
+      "value": 18.577357,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R2",
+      "condition": "Vinmax_h8",
+      "value": 58.577357,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R20",
+      "condition": "Vinmax_h8",
+      "value": 14.337156,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R21",
+      "condition": "Vinmax_h8",
+      "value": 15.414639000000001,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R22",
+      "condition": "Vinmax_h8",
+      "value": 15.083886,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R24",
+      "condition": "Vinmax_h8",
+      "value": 18.499899,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R24",
+      "condition": "Vinmax_h8",
+      "value": 58.499899,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R25",
+      "condition": "Vinmax_h8",
+      "value": 18.720636,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R25",
+      "condition": "Vinmax_h8",
+      "value": 58.720636,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R26",
+      "condition": "Vinmax_h8",
+      "value": 18.880482999999998,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R26",
+      "condition": "Vinmax_h8",
+      "value": 58.880483,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R27",
+      "condition": "Vinmax_h8",
+      "value": 18.987561999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R27",
+      "condition": "Vinmax_h8",
+      "value": 58.987562,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R3",
+      "condition": "Vinmax_h8",
+      "value": 18.641337,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R3",
+      "condition": "Vinmax_h8",
+      "value": 58.641337,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R4",
+      "condition": "Vinmax_h8",
+      "value": 18.677543999999997,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "绝对温度上界",
+      "name": "R4",
+      "condition": "Vinmax_h8",
+      "value": 58.677544,
+      "criterion": "≤ 155 °C",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R5",
+      "condition": "Vinmax_h8",
+      "value": 17.747177999999998,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "温升上界",
+      "name": "R9",
+      "condition": "Vinmax_h8",
+      "value": 14.346544999999999,
+      "criterion": "≤ 40 K",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VDS_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 482.340087890625,
+      "criterion": "≤ 807.5 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VGS_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 14.255460739135742,
+      "criterion": "≤ 17 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D1_reverse_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 0.03682389855384827,
+      "criterion": "≤ 510 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D2_reverse_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 470.5350646972656,
+      "criterion": "≤ 850 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D3_reverse_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 315.0295715332031,
+      "criterion": "≤ 1020 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D4_reverse_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 64.2929916381836,
+      "criterion": "≤ 170 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D5_reverse_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 0.004803590010851622,
+      "criterion": "≤ 85 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D9_reverse_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 14.322111129760742,
+      "criterion": "≤ 18 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "U1_CS_peak_V",
+      "condition": "252 V 冷启动",
+      "value": 1.429724931716919,
+      "criterion": "≤ 1.85 V",
+      "state": "通过"
+    },
+    {
+      "group": "启动与供电",
+      "name": "UVLO 重启与 OCP",
+      "condition": "252 V 冷启动",
+      "value": [
+        0,
+        false
+      ],
+      "criterion": "零重启，OCP 未锁存",
+      "state": "通过"
+    },
+    {
+      "group": "额定稳态",
+      "name": "J2 峰峰纹波",
+      "condition": "252 V 冷启动",
+      "value": 0.0847320556640625,
+      "criterion": "≤ 0.600 V",
+      "state": "通过"
+    },
+    {
+      "group": "额定稳态",
+      "name": "辅助绕组接管",
+      "condition": "252 V 冷启动",
+      "value": 2.130106811192179,
+      "criterion": "取得辅助供电",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VDS_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 675.23046875,
+      "criterion": "≤ 807.5 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VGS_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 14.308728218078613,
+      "criterion": "≤ 17 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D1_reverse_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 0.03682389855384827,
+      "criterion": "≤ 510 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D2_reverse_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 663.2625122070312,
+      "criterion": "≤ 850 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D3_reverse_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 564.1996459960938,
+      "criterion": "≤ 1020 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D4_reverse_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 104.48123168945312,
+      "criterion": "≤ 170 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D5_reverse_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 0.0071679637767374516,
+      "criterion": "≤ 85 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D9_reverse_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 14.40442943572998,
+      "criterion": "≤ 18 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "U1_CS_peak_V",
+      "condition": "442 V 冷启动",
+      "value": 1.452918291091919,
+      "criterion": "≤ 1.85 V",
+      "state": "通过"
+    },
+    {
+      "group": "启动与供电",
+      "name": "UVLO 重启与 OCP",
+      "condition": "442 V 冷启动",
+      "value": [
+        0,
+        false
+      ],
+      "criterion": "零重启，OCP 未锁存",
+      "state": "通过"
+    },
+    {
+      "group": "额定稳态",
+      "name": "J2 峰峰纹波",
+      "condition": "442 V 冷启动",
+      "value": 0.0710296630859375,
+      "criterion": "≤ 0.600 V",
+      "state": "通过"
+    },
+    {
+      "group": "额定稳态",
+      "name": "辅助绕组接管",
+      "condition": "442 V 冷启动",
+      "value": 1.1292192940150252,
+      "criterion": "取得辅助供电",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VDS_peak_V",
+      "condition": "252 V 加载",
+      "value": 442.23577880859375,
+      "criterion": "≤ 807.5 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VGS_peak_V",
+      "condition": "252 V 加载",
+      "value": 13.833562850952148,
+      "criterion": "≤ 17 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D1_reverse_peak_V",
+      "condition": "252 V 加载",
+      "value": 0,
+      "criterion": "≤ 510 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D2_reverse_peak_V",
+      "condition": "252 V 加载",
+      "value": 433.8893737792969,
+      "criterion": "≤ 850 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D3_reverse_peak_V",
+      "condition": "252 V 加载",
+      "value": 318.8297424316406,
+      "criterion": "≤ 1020 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D4_reverse_peak_V",
+      "condition": "252 V 加载",
+      "value": 58.53199768066406,
+      "criterion": "≤ 170 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D5_reverse_peak_V",
+      "condition": "252 V 加载",
+      "value": 0,
+      "criterion": "≤ 85 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D9_reverse_peak_V",
+      "condition": "252 V 加载",
+      "value": 13.899999618530273,
+      "criterion": "≤ 18 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "U1_CS_peak_V",
+      "condition": "252 V 加载",
+      "value": 1.0534186363220215,
+      "criterion": "≤ 1.85 V",
+      "state": "通过"
+    },
+    {
+      "group": "启动与供电",
+      "name": "UVLO 重启与 OCP",
+      "condition": "252 V 加载",
+      "value": [
+        0,
+        false
+      ],
+      "criterion": "零重启，OCP 未锁存",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VDS_peak_V",
+      "condition": "442 V 加载",
+      "value": 620.9948120117188,
+      "criterion": "≤ 807.5 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VGS_peak_V",
+      "condition": "442 V 加载",
+      "value": 13.807272911071777,
+      "criterion": "≤ 17 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D1_reverse_peak_V",
+      "condition": "442 V 加载",
+      "value": 0,
+      "criterion": "≤ 510 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D2_reverse_peak_V",
+      "condition": "442 V 加载",
+      "value": 614.132080078125,
+      "criterion": "≤ 850 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D3_reverse_peak_V",
+      "condition": "442 V 加载",
+      "value": 536.74951171875,
+      "criterion": "≤ 1020 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D4_reverse_peak_V",
+      "condition": "442 V 加载",
+      "value": 95.03817749023438,
+      "criterion": "≤ 170 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D5_reverse_peak_V",
+      "condition": "442 V 加载",
+      "value": 0,
+      "criterion": "≤ 85 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D9_reverse_peak_V",
+      "condition": "442 V 加载",
+      "value": 13.899999618530273,
+      "criterion": "≤ 18 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "U1_CS_peak_V",
+      "condition": "442 V 加载",
+      "value": 1.0197772979736328,
+      "criterion": "≤ 1.85 V",
+      "state": "通过"
+    },
+    {
+      "group": "启动与供电",
+      "name": "UVLO 重启与 OCP",
+      "condition": "442 V 加载",
+      "value": [
+        0,
+        false
+      ],
+      "criterion": "零重启，OCP 未锁存",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VDS_peak_V",
+      "condition": "252 V 卸载",
+      "value": 473.0052490234375,
+      "criterion": "≤ 807.5 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VGS_peak_V",
+      "condition": "252 V 卸载",
+      "value": 13.834178924560547,
+      "criterion": "≤ 17 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D1_reverse_peak_V",
+      "condition": "252 V 卸载",
+      "value": 0,
+      "criterion": "≤ 510 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D2_reverse_peak_V",
+      "condition": "252 V 卸载",
+      "value": 460.8924560546875,
+      "criterion": "≤ 850 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D3_reverse_peak_V",
+      "condition": "252 V 卸载",
+      "value": 318.4972229003906,
+      "criterion": "≤ 1020 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D4_reverse_peak_V",
+      "condition": "252 V 卸载",
+      "value": 58.64769744873047,
+      "criterion": "≤ 170 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D5_reverse_peak_V",
+      "condition": "252 V 卸载",
+      "value": 0,
+      "criterion": "≤ 85 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D9_reverse_peak_V",
+      "condition": "252 V 卸载",
+      "value": 13.899999618530273,
+      "criterion": "≤ 18 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "U1_CS_peak_V",
+      "condition": "252 V 卸载",
+      "value": 1.4297019243240356,
+      "criterion": "≤ 1.85 V",
+      "state": "通过"
+    },
+    {
+      "group": "启动与供电",
+      "name": "UVLO 重启与 OCP",
+      "condition": "252 V 卸载",
+      "value": [
+        0,
+        false
+      ],
+      "criterion": "零重启，OCP 未锁存",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VDS_peak_V",
+      "condition": "442 V 卸载",
+      "value": 661.741943359375,
+      "criterion": "≤ 807.5 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "Q1_VGS_peak_V",
+      "condition": "442 V 卸载",
+      "value": 13.8074369430542,
+      "criterion": "≤ 17 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D1_reverse_peak_V",
+      "condition": "442 V 卸载",
+      "value": 0,
+      "criterion": "≤ 510 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D2_reverse_peak_V",
+      "condition": "442 V 卸载",
+      "value": 649.4263305664062,
+      "criterion": "≤ 850 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D3_reverse_peak_V",
+      "condition": "442 V 卸载",
+      "value": 535.3681030273438,
+      "criterion": "≤ 1020 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D4_reverse_peak_V",
+      "condition": "442 V 卸载",
+      "value": 94.95452880859375,
+      "criterion": "≤ 170 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D5_reverse_peak_V",
+      "condition": "442 V 卸载",
+      "value": 0,
+      "criterion": "≤ 85 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "D9_reverse_peak_V",
+      "condition": "442 V 卸载",
+      "value": 13.899999618530273,
+      "criterion": "≤ 18 V",
+      "state": "通过"
+    },
+    {
+      "group": "器件应力",
+      "name": "U1_CS_peak_V",
+      "condition": "442 V 卸载",
+      "value": 1.4523820877075195,
+      "criterion": "≤ 1.85 V",
+      "state": "通过"
+    },
+    {
+      "group": "启动与供电",
+      "name": "UVLO 重启与 OCP",
+      "condition": "442 V 卸载",
+      "value": [
+        0,
+        false
+      ],
+      "criterion": "零重启，OCP 未锁存",
+      "state": "通过"
+    },
+    {
+      "group": "KiCad",
+      "name": "ERC",
+      "condition": "全部严重度",
+      "value": 0,
+      "criterion": "= 0",
+      "state": "通过"
+    },
+    {
+      "group": "KiCad",
+      "name": "DRC",
+      "condition": "全部严重度",
+      "value": 0,
+      "criterion": "= 0",
+      "state": "通过"
+    },
+    {
+      "group": "KiCad",
+      "name": "未连接",
+      "condition": "全部严重度",
+      "value": 0,
+      "criterion": "= 0",
+      "state": "通过"
+    },
+    {
+      "group": "KiCad",
+      "name": "图板差异",
+      "condition": "全部严重度",
+      "value": 0,
+      "criterion": "= 0",
+      "state": "通过"
+    },
+    {
+      "group": "KiCad",
+      "name": "忽略项",
+      "condition": "全部严重度",
+      "value": 0,
+      "criterion": "= 0",
+      "state": "通过"
+    }
+  ],
+  "phase_margin_min_deg": 71.2390309967606,
+  "bandwidth_target_Hz": 1000.0,
+  "bandwidth_band_Hz": [
+    900.0,
+    1100.0
+  ],
+  "reused_thermal": true,
+  "highest_temperature_rise_K": 36.73485787481829,
+  "joint_html_receipt": {
+    "figures": 99,
+    "tables": 155,
+    "equations": 26,
+    "sections": 2,
+    "circuit_evidence_available": true,
+    "complete_design_snapshot": true,
+    "design_snapshot_source": "archive",
+    "design_snapshot_issue": null,
+    "acceptance_state": "undefined",
+    "engineering_accepted": false,
+    "incomplete": false,
+    "path": "归档路径/电磁仿真，电路仿真，设计计算联合报告.html",
+    "displayed_case_count": 2,
+    "chart_count": 33,
+    "acceptance_summary": {
+      "state": "undefined",
+      "counts": {
+        "pass": 56,
+        "review": 0,
+        "undefined": 30,
+        "stale": 0,
+        "na": 0
+      },
+      "label": "待补规格或结果",
+      "criteria_count": 43,
+      "failed_criteria": 0,
+      "unresolved_issues": 0,
+      "scope": "判定覆盖器件规格和电源外特性，依据所列工况的有效证据。"
+    }
+  },
+  "joint_status": "complete",
+  "workflow_files": {
+    "workflow/power-supply.json": "4b19ae6a06a23acf71cd8571c29eb1bdad6d5fb426dfb15f2483ba02d21383b2",
+    "workflow/电源工程报告模板.html": "29be08a5453c185d0ea8e2c2aa18fb046cf4aceea2ca1349118dca3ad4bc1510"
+  },
+  "physical_release": false
+}

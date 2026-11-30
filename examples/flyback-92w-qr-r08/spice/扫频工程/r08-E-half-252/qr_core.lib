@@ -1,0 +1,34 @@
+* Datasheet-based L6565 functional model. COMP: ST AN1326 Figure 14. ST DS5080 / AN1326; no silicon macro-model.
+* COMP is the physical pin command. Driver charges from the rectified VCC rail.
+.subckt QR_CORE VCC COMP CS ZCD GD ACTIVE COM params: UVON=13.5 UVOFF=9.5 ICCPRE=70u ICRUN=3.5m CS0=1.4 ZD=200n
+Auvlo VCC COM COM COM COM COM ACTIVE COM SCHMITT Vt={(UVON+UVOFF)/2} Vh={(UVON-UVOFF)/2} Vhigh=1 Vlow=0 Td=10n Trise=10n Tfall=10n
+BICC VCC COM I=if(V(ACTIVE,COM)>.5,{ICRUN},{ICCPRE})*limit(V(VCC,COM),0,1)
+* COMP source approximates data sheet V-I curve rising near 3.5mA sink limit.
+BCOMP VCC COMP I=(limit((5.85-V(COMP,COM))*0.0556,0,0.00278)+limit((5.8-V(COMP,COM))/15000,0,0.00022)+limit((2.5-V(COMP,COM))/4166.6667,0,.6m))*limit(V(VCC,COM),0,1)
+Rcomp comp COM 100Meg
+* Datasheet peak CS control range and gate-timing safety limit.
+Bcommand command COM V=limit((V(COMP,COM)-2.5)*{CS0}/3,0,{CS0})
+Boff offage COM V=idt(1,0,(V(q,COM)>.5)|(V(ACTIVE,COM)<.5))
+Bon onage COM V=idt(1,0,V(q,COM)<.5)
+Bblank blank_time COM V=limit(18u-(18u-3.5u)/.7*(V(COMP,COM)-2.5),3.5u,18u)
+Bzd zd COM V=delay(V(ZCD,COM),{ZD})
+Azcd zd COM COM COM COM falling COM COM SCHMITT Vt=1.85 Vh=.25 Vhigh=1 Vlow=0 Td=10n Trise=5n Tfall=5n
+Barmed armed COM V=if(idt(if(V(zd,COM)>2.1,1,0),0,V(q,COM)>.5)>1n,1,0)
+Bedge edge COM V=max(0,V(falling,COM)-delay(V(falling,COM),50n))
+Btrip trip COM V=if((V(ACTIVE,COM)>.5)&(V(CS,COM)>2),1,0)
+Bclear clear COM V=if(V(ACTIVE,COM)<.5,1,0)
+Afault trip clear COM COM COM COM fault COM SRFLOP Vhigh=1 Vlow=0 Td=20n Trise=5n Tfall=5n
+Breset reset COM V=if((V(ACTIVE,COM)<.5)|(V(fault,COM)>.5)|((V(q,COM)>.5)&((V(onage,COM)>80u)|((V(onage,COM)>120n)&(V(CS,COM)>=V(command,COM))))),1,0)
+Bset set COM V=if((V(ACTIVE,COM)>.5)&(V(fault,COM)<.5)&(V(q,COM)<.5)&(V(reset,COM)<.5)&(V(command,COM)>.01)&((V(offage,COM)>400u)|((V(offage,COM)>V(blank_time,COM))&(V(armed,COM)>.5)&(V(edge,COM)>.5))),1,0)
+Alatch set reset COM COM COM COM q COM SRFLOP Vhigh=1 Vlow=0 Td=200n Trise=5n Tfall=5n
+Bpull pull COM V=V(q,COM)*if(V(ACTIVE,COM)>.5,1,0)
+Bsink sink COM V=1-V(pull,COM)
+* VCC feed current can be measured on external supply; switch gate driver loss is real.
+Sup VCC GD pull COM driverup
+Sdn GD COM sink COM driverdn
+.model driverup SW(Ron=17 Roff=1G Vt=.5 Vh=-.2)
+.model driverdn SW(Ron=9 Roff=1G Vt=.5 Vh=-.2)
+Rzero GD COM 100Meg
+.ends QR_CORE
+
+

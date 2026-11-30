@@ -1,0 +1,14 @@
+/.build/
+/平台数据/
+/.venv*/
+/dist/
+__pycache__/
+*.py[cod]
+*.exe
+*.zip
+*.raw
+*.sqlite3*
+*.kicad_prl
+*.gbr.lck
+*.kicad_sch.lck
+*.kicad_pcb.lck

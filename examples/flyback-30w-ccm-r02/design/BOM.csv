@@ -1,0 +1,53 @@
+﻿位号,标称值,器件或选型条件,封装,装配
+J1,VIN 20-30V,Phoenix 1715721,"FlybackLocal:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",是
+C_IN1,330 uF / 63 V,EEU-FR1J331,Capacitor_THT:CP_Radial_D12.5mm_P5.00mm,是
+C_IN2,100 uF / 63 V,EEH-AZS1J101B,Capacitor_SMD:CP_Elec_10x10.5,是
+C_IN3,1 uF / 50 V,GRM32ER71H105KA01L,Capacitor_SMD:C_1210_3225Metric,是
+T1,PQ20/20 10:(10+10):8,定制 PQ20/20 DMR44 反激变压器,FlybackLocal:PQ2020_14P,是
+Q1,BSC160N15NS5,BSC160N15NS5ATMA1,FlybackLocal:Infineon_PG-TDSON-8_6.15x5.15mm,是
+R_SENSE,15 mΩ / 2 W,低电感分流 15 mΩ ±1%,FlybackLocal:R_2512_6332Metric,是
+D_CLAMP,STPS10200SF,STPS10200SF,Package_TO_SOT_SMD:TO-277A,是
+C_CLAMP,56 nF / 100 V,C0G 100 V，校核脉冲与实装容量,Capacitor_SMD:C_1210_3225Metric,是
+R_CL1,1100 Ω / 5 W,1.1 kΩ 5 W 脉冲型轴向电阻,FlybackLocal:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm,是
+R_CL2,1100 Ω / 5 W,1.1 kΩ 5 W 脉冲型轴向电阻,FlybackLocal:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm,是
+D_O1,STPS10200SF,STPS10200SF,Package_TO_SOT_SMD:TO-277A,是
+C_O1A,330u,EEU-FR1H331L,FlybackLocal:CP_Radial_D10.0mm_P5.00mm,是
+C_O1B,10u,10 µF / 63 V，按热态有效容量选型,FlybackLocal:C_1206_3216Metric,是
+J2,OUT1 30V / 30W,Phoenix 1715721,"FlybackLocal:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",是
+D_O2,STPS10200SF,STPS10200SF,Package_TO_SOT_SMD:TO-277A,是
+C_O2A,47 uF / 25 V,EEU-FR1E470,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,是
+C_O2B,100 nF / 25 V,100 nF X7R 25 V,FlybackLocal:C_1206_3216Metric,是
+D_B2,SS14,SS14-M3/61T,Diode_SMD:D_SMA,是
+U1,MP6005GK-Z,MP6005GK-Z,FlybackLocal:MSOP-10_3x3mm_P0.5mm,是
+C_VCC,4.7u,,FlybackLocal:C_0805_2012Metric,是
+C_VCC2,100n,,FlybackLocal:C_0805_2012Metric,是
+C_VIN,100n,,FlybackLocal:C_0805_2012Metric,是
+R_ENH,68k,,FlybackLocal:R_1206_3216Metric,是
+R_ENL,10k,,FlybackLocal:R_0805_2012Metric,是
+R_GATE,3.3 Ω,3.3 Ω 1206,FlybackLocal:R_1206_3216Metric,是
+R_GS,10k,,FlybackLocal:R_0805_2012Metric,是
+R_CS,6.8k,,FlybackLocal:R_0805_2012Metric,是
+C_CS,22p,,FlybackLocal:C_0805_2012Metric,是
+C_COMP,2.2 nF,2.2 nF C0G,FlybackLocal:C_0805_2012Metric,备选
+U2,VO618A-3,VO618A-3,FlybackLocal:DIP-4_W7.62mm,是
+U3,TL431BILP,TL431BILP,FlybackLocal:TO-92_Inline,是
+R_FB_H,51.1 kΩ,51.1 kΩ ±0.1%,FlybackLocal:R_1206_3216Metric,是
+R_FB_L,4.64 kΩ,4.64 kΩ ±0.1%,FlybackLocal:R_0805_2012Metric,是
+R_LED,4.02 kΩ,4.02 kΩ ±1%,FlybackLocal:R_2512_6332Metric,是
+R_BIAS,820 Ω,820 Ω ±1%,FlybackLocal:R_1206_3216Metric,是
+C_FB,6.8 nF,6.8 nF C0G,FlybackLocal:C_0805_2012Metric,是
+R_ADAMP,2.2 Ω,2.2 Ω 1206,FlybackLocal:R_1206_3216Metric,是
+R_AVCC,2.2 Ω,2.2 Ω 1206,FlybackLocal:R_1206_3216Metric,是
+R_DUM1,240 Ω / 1 W,CRCW2512240RFKEG,FlybackLocal:R_2512_6332Metric,是
+R_DUM2,240 Ω / 1 W,CRCW2512240RFKEG,FlybackLocal:R_2512_6332Metric,是
+R_FB_T,8.2 Ω,8.2 Ω ±1%,FlybackLocal:R_0805_2012Metric,是
+Q_IN,BSC070N10NS5,BSC070N10NS5ATMA1,FlybackLocal:Infineon_PG-TDSON-8_6.15x5.15mm,是
+U_IN,LM74700-Q1,LM74700QDBVRQ1,Package_TO_SOT_SMD:SOT-23-6,是
+C_IN_CP,100 nF / 25 V,GRM21BR71E104KA01L,FlybackLocal:C_0805_2012Metric,是
+Q_OUT,BSC070N10NS5,BSC070N10NS5ATMA1,FlybackLocal:Infineon_PG-TDSON-8_6.15x5.15mm,是
+U_OUT,LM74700-Q1,LM74700QDBVRQ1,Package_TO_SOT_SMD:SOT-23-6,是
+C_OUT_CP,100 nF / 25 V,GRM21BR71E104KA01L,FlybackLocal:C_0805_2012Metric,是
+R_PRI_RC,15 Ω / 0.5 W,15 Ω 1206 pulse-rated 0.5 W,FlybackLocal:R_1206_3216Metric,是
+C_PRI_RC,220 pF / 200 V,220 pF C0G 200 V,Capacitor_SMD:C_1210_3225Metric,是
+R_SEC_RC,33 Ω / 1 W,CRCW251233R0FKEG,FlybackLocal:R_2512_6332Metric,是
+C_SEC_RC,270 pF / 250 V,270 pF C0G 250 V,Capacitor_SMD:C_1210_3225Metric,是

@@ -1,0 +1,61 @@
+﻿ref,source_ref,value,footprint,group,MPN,状态,选型条件,厂家资料,board_sha256
+J1,J1,MKDS 5/2-7.62 (1868076),QR:MKDS5_2P_P7p62,power,1868076,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+D1,D_IN,STTH3R06S,Diode_SMD:D_SMC,power,STTH3R06S,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C1,C_IN1,10u/630V B32774P6106K000,QR:MKP_31p5x22_P27p5,power,B32774P6106K000,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C2,C_IN2,10u/630V B32774P6106K000,QR:MKP_31p5x22_P27p5,power,B32774P6106K000,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+D2,D_SN1,US3M,Diode_SMD:D_SMC,power,US3M-13,工程选型,3 A，1 kV，SMC,https://www.diodes.com/part/view/US3M,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C3,C_SN1,15n/1600V B32652A1153J000,QR:MKP_18x9_P15,power,B32652A1153J000,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R1,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R2,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R3,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R4,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+T1,T1,PQ32-30 60:30:7 / 800uH,QR:PQ32_30_AUX_Primary_Provisional,power,,待确认,定制磁件，骨架引脚、浸渍、导热结构和绝缘需厂家确认,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+Q1,Q1,STB20N95K5,Package_TO_SOT_SMD:TO-263-3_TabPin2,power,STB20N95K5,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R5,R_S1,0.47R LTO030FR4700FTE3,QR:LTO030_P5p08,power,LTO030FR4700FTE3,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+D3,D_O1,STPSC10H12G2Y-TR,QR:D2PAK_HV_Diode_KTab2,power,STPSC10H12G2Y-TR,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+D4,D_O2,US1D-13-F,Diode_SMD:D_SMA,power,US1D-13-F,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+D5,D_B1,STPST10H100SB-TR,Package_TO_SOT_SMD:TO-252-3_TabPin2,power,STPST10H100SB-TR,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C4,C_O1A,220u/100V EEUFS2A221,Capacitor_THT:CP_Radial_D12.5mm_P5.00mm,power,EEUFS2A221,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C5,C_O1B,220u/100V EEUFS2A221,Capacitor_THT:CP_Radial_D12.5mm_P5.00mm,power,EEUFS2A221,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C6,C_O1C,10u/450V B32774D4106K000,Capacitor_THT:C_Rect_L31.5mm_W15.0mm_P27.50mm_MKS4,power,B32774D4106K000,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+J2,J_O1,OUT1 MKDS,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",power,1715721,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+U1,U_CTRL,L6565D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,controller,L6565D,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C10,,100u/25V EEHZA1E101XP,Capacitor_SMD:CP_Elec_6.3x7.7,controller,EEHZA1E101XP,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C11,,100n/50V,Capacitor_SMD:C_0805_2012Metric,controller,GRM21BR71H104KA01L,工程选型,100 nF，50 V，0805，X7R,https://search.murata.co.jp/Ceramy/image/img/A01X/G101/JPN/GRM21BR71H104KA01-01.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R6,,10R,Resistor_SMD:R_0805_2012Metric,controller,RC0805FR-0710RL,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R7,,100k,Resistor_SMD:R_0805_2012Metric,controller,RC0805FR-07100KL,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R8,,470R,Resistor_SMD:R_0805_2012Metric,controller,RC0805FR-07470RL,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C12,,390p,Capacitor_SMD:C_0603_1608Metric,controller,GRM1885C1H391JA01D,工程选型,390 pF，50 V，0603，C0G,https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H391JA01-01A.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C13,,1n,Capacitor_SMD:C_0603_1608Metric,controller,GRM1885C1H102JA01D,工程选型,1 nF，50 V，0603，C0G,https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H102JA01-01A.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+U2,U_FB,VO617A-3X018T,QR:VO617A_D4_SMD_Option8,feedback,VO617A-3X018T,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+U3,U_FB,TL431BIDBZR,Package_TO_SOT_SMD:SOT-23,feedback,TL431BIDBZR,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R9,,2.00k/1W,Resistor_SMD:R_2512_6332Metric,feedback,CRCW25122K00FKEG,工程选型,2.00 kΩ，1 W，1%，2512,https://www.vishay.com/docs/20035/dcrcwe3.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R10,,2.00k/1W,Resistor_SMD:R_2512_6332Metric,feedback,CRCW25122K00FKEG,工程选型,2.00 kΩ，1 W，1%，2512,https://www.vishay.com/docs/20035/dcrcwe3.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R11,,2.00k/1W,Resistor_SMD:R_2512_6332Metric,feedback,CRCW25122K00FKEG,工程选型,2.00 kΩ，1 W，1%，2512,https://www.vishay.com/docs/20035/dcrcwe3.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+D7,,BZT52C12,Diode_SMD:D_SOD-123,feedback,BZT52C12-7-F,工程选型,12 V，SOD123,https://www.diodes.com/_files/datasheets/ds18004.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C14,,100n/50V,Capacitor_SMD:C_0805_2012Metric,feedback,GRM21BR71H104KA01L,工程选型,100 nF，50 V，0805，X7R,https://search.murata.co.jp/Ceramy/image/img/A01X/G101/JPN/GRM21BR71H104KA01-01.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R12,,1.30k,Resistor_SMD:R_0805_2012Metric,feedback,ERJ6ENF1301V,工程选型,1.30 kΩ，0.125 W，0805,https://industrial.panasonic.com/sa/products/pt/general-purpose-chip-resistors/models/ERJ6ENF1301V,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R13,,58.2k,Resistor_SMD:R_1206_3216Metric,feedback,,待确认,58.2 kΩ，采购确认精确阻值及封装,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R14,,2.49k,Resistor_SMD:R_0805_2012Metric,feedback,RC0805FR-072K49L,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R15,,20k,Resistor_SMD:R_0805_2012Metric,feedback,RC0805FR-0720KL,工程选型,20 kΩ，1%，0805，0.125 W,https://www.yageogroup.com/component-documentation/download/specsheet/RC0805FR-0720KL,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C15,,120n,Capacitor_SMD:C_0805_2012Metric,feedback,C0805C124K5RACTU,工程选型,120 nF，50 V，0805，X7R，±10%,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C16,,1.2n,Capacitor_SMD:C_0805_2012Metric,feedback,GRM2165C1H122JA01D,工程选型,1.2 nF，50 V，0805，C0G，±5%,https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM2165C1H122JA01-01A-EN_PDF_CERAMICCAPACITORSMD,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R16,,33k,Resistor_SMD:R_0805_2012Metric,zcd,RC0805FR-0733KL,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+TP1,,DRAIN,TestPoint:TestPoint_Pad_D1.5mm,controller,,测试焊盘,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+TP2,,CS,TestPoint:TestPoint_Pad_D1.5mm,controller,,测试焊盘,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+TP3,,ZCD,TestPoint:TestPoint_Pad_D1.5mm,zcd,,测试焊盘,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+TP4,,GATE,TestPoint:TestPoint_Pad_D1.5mm,controller,,测试焊盘,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+TP5,,PGND,TestPoint:TestPoint_Pad_D1.5mm,controller,,测试焊盘,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+TP6,,V60_PRE,TestPoint:TestPoint_Pad_D1.5mm,controller,,测试焊盘,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R24,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R25,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R26,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R27,R_SN1,13.7k/2W PWR12FTES1372,Resistor_SMD:R_2512_6332Metric,power,PWR12FTES1372,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+C21,,5.1p/50V C0G GRM1885C1H5R1CA01D,Capacitor_SMD:C_0603_1608Metric,zcd,GRM1885C1H5R1CA01D,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+D9,,BZT52H-C16,Diode_SMD:D_SOD-123F,controller,"BZT52H-C16,115",工程选型,16 V，SOD123F,https://www.nexperia.com/chemical-content/BZT52H-C16.html,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R19,,82k/1W CRCW251282K0FKEG,Resistor_SMD:R_2512_6332Metric,controller,CRCW251282K0FKEG,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R20,,82k/1W CRCW251282K0FKEG,Resistor_SMD:R_2512_6332Metric,controller,CRCW251282K0FKEG,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R21,,82k/1W CRCW251282K0FKEG,Resistor_SMD:R_2512_6332Metric,controller,CRCW251282K0FKEG,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R22,,82k/1W CRCW251282K0FKEG,Resistor_SMD:R_2512_6332Metric,controller,CRCW251282K0FKEG,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+R23,,22R,Resistor_SMD:R_0805_2012Metric,controller,RC0805FR-0722RL,图板已登记,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06
+TP7,,VCC,TestPoint:TestPoint_Pad_D1.5mm,controller,,测试焊盘,,,411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06

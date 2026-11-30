@@ -1,0 +1,21 @@
+* Compact engineering models anchored to manufacturer's data sheet parameters.
+* No factory macro-model assumed unless replacement library is passed at runtime.
+* STB20N95K5: Ciss, Coss, Qg and RDS(on) basis; model to be correlated by double pulse.
+.model STB20N95K5_fit VDMOS (Vto=3.8 Kp=3.1 Lambda=2m Rd=0.303 Rs=.009 Rg=2.5 Cgdmax=950p Cgdmin=4p Cgs=1.47n Cjo=1.85n Vj=1.5 M=.53 Is=11n N=1.4 Rb=.061 Bv=950 Tt=174n mtriode=1.0)
+* STPSC8H065G SiC, about 1.45 V @ 8 A typical 25C. Cj approximated from C-V.
+.model STPSC8H065G_fit D(Is=290p N=1.62 Eg=3.26 Rs=.052 Cjo=485p Vj=1.5 M=.50 Bv=650 Ibv=80u Xti=1 Tt=0)
+* Rectifier auxiliary majority of conduction charge used for real control bias.
+.model STTH3R06S_fit D(Is=1.2n N=1.9 Rs=.21 Cjo=45p Bv=600 Ibv=10u Tt=26n)
+.model US3M_fit D(Is=8n N=1.9 Rs=.072 Cjo=69p Bv=1000 Ibv=10u Tt=50n)
+* D4 model parameters from Diodes Inc. US1D SPICE download 721.
+.model US1D_fit D(IS=667n RS=72m BV=200 IBV=5u CJO=37p M=.333 N=2.41 TT=72n)
+.model STPST10H100SB_fit D(Is=4.3u N=1.16 Rs=.0188 Cjo=510p Vj=.5 M=.45 Bv=100 Ibv=100u Tt=0 Eg=.69 Xti=2)
+.model ZENER16_fit D(Is=1n Rs=12 Bv=16 Ibv=5m Cjo=120p)
+.model ZENER12_fit D(Is=1n Rs=8 Bv=12 Ibv=5m Cjo=120p)
+.model ZCD_CLAMP D(Ron=2 Roff=1e10 Vfwd=0.02)
+.model OPTO_LED D(Is=47p N=2.7 Eg=1.8 Rs=14 Cjo=75p)
+
+* STPSC10H12G2Y DS13405 Rev 1 tables 3/4: approximately 1.55V at 10A at 80C,
+* 725pF at zero bias, 47pF at 800V, ~56 nC integrated to 800V.
+.model STPSC10H12G2Y_fit D(Is=100n N=1.62 Tnom=80 Eg=1.26 Rs=.065 Trs1=.006 Cjo=725p Vj=.2016 M=.33 Bv=1200 Ibv=5u Xti=1 Tt=0)
+

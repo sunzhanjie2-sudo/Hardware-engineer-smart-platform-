@@ -1,0 +1,10 @@
+* Native CCM flyback with explicit primary auxiliary bias
+.include design_params.inc
+.include GenericFlybackPWM.lib
+.include support.inc
+.include power_stage.inc
+.include coupling.inc
+.options reltol=.003 abstol=1e-8 threads=2 plotwinsize=250 plotreltol=.0004
+.tran 0 0.012 0 6.5e-08
+.save V(input) V(vcc) V(cap2) V(out1) V(sgnd) V(cap1) V(vin_bus) V(drain) V(sense) V(gate_mos) V(fault) V(clamp) V(rect1) V(rect2) I(LP) I(V_AUX_I) I(V_LDO_I) I(V_LOAD_I) I(VIN_SOURCE) I(R_PRI_DAMP) I(R_SEC_DAMP) V(mos_source)
+.end

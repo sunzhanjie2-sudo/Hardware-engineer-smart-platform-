@@ -1,0 +1,28 @@
+{
+  "project": "BUCK-48-24-20W",
+  "revision": "r04",
+  "request": {"Vin_dc_V": 48.0, "Vout_V": 24.0, "Pout_W": 20.0, "f_sw_nom_Hz": 200000.0},
+  "scope": {"outside_input_range": "unspecified", "hot_plug_source_impedance": "unspecified", "selected_control": "fixed-frequency forced PWM peak current mode, internal compensation", "assembly": "surface mount semiconductors and passives"},
+  "assessment": {"ambient_C": 40.0, "junction_rise_K_max": 40.0, "ripple_Vpp_screen": 0.12, "ripple_screen_bandwidth_Hz": 20000000.0, "step_fraction_low": 0.10, "step_fraction_high": 0.90, "phase_margin_deg_min_exclusive": 45.0, "dc_output_V_min_screen": 23.52, "dc_output_V_max_screen": 24.48, "SW_max_recommended_V": 80.0, "SW_preferred_margin_V": 68.0},
+  "component_models": {
+    "U1": {"part": "LMR38020FDDAR", "R_hs_typ_ohm": 0.303, "R_ls_typ_ohm": 0.133, "hot_R_multiplier_screen": 1.45, "exported_internal_compensation": false, "min_hs_ocp_A": 2.6, "max_hs_ocp_A": 3.8, "softstart_typ_s": 0.004, "Vref_nom_V": 1.0, "Vref_full_range_rel": 0.015},
+    "R1": {"R_ohm": 133000.0},
+    "R2": {"part": "RT0603BRD07104KL", "R_ohm": 104000.0, "tol_rel": 0.001},
+    "R3": {"part": "RT0603BRD074K53L", "R_ohm": 4530.0, "tol_rel": 0.001},
+    "L1": {"part": "7447709101", "L_H": 0.0001, "tol_rel": 0.2, "DCR_max_20C_ohm": 0.110, "Isat_10pct_typ_A": 3.1, "Isat_30pct_typ_A": 3.8, "Irms_40K_A": 2.5, "copper_tempco_per_K": 0.00393, "ac_loss_screen_W": 0.1},
+    "D1": {"part": "PMEG10010ELR", "connection": "anode GND, cathode SW", "V_R_V": 100, "I_F_avg_A": 1, "V_F_typ_V_at_1A_25C": 0.71, "capacitance_typ_pF_at_1_4_10V": [70, 42, 28]},
+    "C1": {"part": "EEE-FK2A470SL", "marked_F": 4.7e-5, "effective_F": 4.7e-5, "ESR_ohm": 0.7, "ESL_H": 6e-9, "V_rated": 100, "Irms_at_100kHz_105C_A": 0.2},
+    "C2_C3": {"part": "C3225X7R2A106K250AC", "marked_F_each": 1e-5, "assumed_F_each": 5e-6, "ESR_ohm_each": 0.005, "ESL_H_each": 1e-9, "V_rated": 100},
+    "C4": {"marked_F": 1e-7, "assumed_F": 8e-8, "ESR_ohm": 0.025, "ESL_H": 6e-10, "V_rated": 100},
+    "C6_C7": {"part": "CKG57NX7S1H226M500JJ", "marked_F_each": 2.2e-5, "assumed_F_each": 1.2e-5, "low_screen_F_each": 7.5e-6, "ESR_ohm_each": 0.008, "ESL_H_each": 2e-9, "V_rated": 50},
+    "C8": {"marked_F": 1e-7, "assumed_F": 8e-8, "ESR_ohm": 0.025, "ESL_H": 6e-10, "V_rated": 50}
+  },
+  "source_urls": {
+    "U1": "https://www.ti.com/lit/ds/symlink/lmr38020.pdf",
+    "L1": "https://www.we-online.com/components/products/datasheet/7447709101.pdf",
+    "D1": "https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf",
+    "C1": "https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/aluminum-electrolytic-capacitors-surface-mount-type/series/133489/model/133523",
+    "C2_C3": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A106K250AC",
+    "C6_C7": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CKG57NX7S1H226M500JJ"
+  }
+}

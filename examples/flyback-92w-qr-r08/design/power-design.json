@@ -1,0 +1,1486 @@
+{
+  "topology": "QR-FLYBACK",
+  "control_mode": "Peak Current Mode",
+  "controller_type": "type2",
+  "V_in": 252.0,
+  "V_out": 60.0,
+  "P_out": 92.0,
+  "P_out_min": 0.0,
+  "f_sw": 100000.0,
+  "L": 0.0007999999999999999,
+  "C_out": 0.00022,
+  "Rc": 0.034,
+  "Rs": 0.47,
+  "Vm": 5.0,
+  "N": 2.0,
+  "Lm_forward": 0.00022,
+  "C_clamp": 4.7e-08,
+  "forward_d_max": 0.7,
+  "forward_dead_time": 8e-08,
+  "Rds_aux": 0.1,
+  "Qg_aux": 1e-08,
+  "Coss_aux": 2e-10,
+  "ESR_clamp": 0.03,
+  "core_choice_L": "auto",
+  "Vf": 1.0,
+  "ESL": 5e-09,
+  "core_choice": "PQ32-30",
+  "custom_core": {},
+  "custom_core_L": {},
+  "ripple_target": 0.01,
+  "ring_margin": 0.3,
+  "eta_guess": 0.93,
+  "Rds_on": 0.33,
+  "Vf_diode": 1.3,
+  "Rd_diode": 0.0,
+  "tr": 2e-08,
+  "tf": 1.1e-08,
+  "Coss": 1.78e-10,
+  "Qg": 4.8e-08,
+  "Vth": 4.0,
+  "Vgp_on": 5.6,
+  "Vgp_off": 5.6,
+  "gfs": 0.0,
+  "mos_miller_mode": "curve",
+  "mos_miller_curve": {
+    "name": "STB20N95K5 · Figure 8, VDS=20 V",
+    "source": {
+      "filename": "https://www.st.com/resource/en/datasheet/stb20n95k5.pdf",
+      "page": 6
+    },
+    "reviewed": true,
+    "Tj_C": 25.0,
+    "Vds_test_V": 20.0,
+    "schema": "power-design.mos-miller-curve.v1",
+    "kind": "transfer",
+    "x_scale": "linear",
+    "y_scale": "linear",
+    "allow_extrapolation": true,
+    "points": [
+      [
+        5.02,
+        0.39751
+      ],
+      [
+        5.25,
+        0.54635
+      ],
+      [
+        5.5,
+        0.72536
+      ],
+      [
+        5.75,
+        1.17111
+      ],
+      [
+        6.0,
+        2.13075
+      ],
+      [
+        6.25,
+        3.62938
+      ],
+      [
+        6.5,
+        5.55111
+      ],
+      [
+        6.75,
+        7.91287
+      ],
+      [
+        7.0,
+        10.73482
+      ],
+      [
+        7.25,
+        14.21425
+      ],
+      [
+        7.5,
+        18.26891
+      ],
+      [
+        7.75,
+        22.50992
+      ],
+      [
+        8.0,
+        26.5582
+      ],
+      [
+        8.25,
+        30.6161
+      ],
+      [
+        8.5,
+        34.76366
+      ],
+      [
+        8.75,
+        38.51134
+      ],
+      [
+        9.0,
+        41.36426
+      ],
+      [
+        9.25,
+        43.06344
+      ],
+      [
+        9.5,
+        43.93404
+      ],
+      [
+        9.75,
+        44.37571
+      ],
+      [
+        9.98,
+        44.74934
+      ]
+    ]
+  },
+  "mos_curve_vds": 0.0,
+  "diode_curves": {
+    "D_O1": {
+      "schema": "power-design.diode-forward.v1",
+      "name": "STPSC10H12G2Y-TR · DS13405 Rev1, Figure 1 (500 us pulses, labeled ambient temperature) · 150 °C",
+      "points": [
+        [
+          0.65153,
+          0.05
+        ],
+        [
+          0.68559,
+          0.1
+        ],
+        [
+          0.72324,
+          0.2
+        ],
+        [
+          0.74311,
+          0.3
+        ],
+        [
+          0.7828,
+          0.5
+        ],
+        [
+          0.82071,
+          0.75
+        ],
+        [
+          0.85856,
+          1.0
+        ],
+        [
+          0.91756,
+          1.5
+        ],
+        [
+          0.97653,
+          2.0
+        ],
+        [
+          1.08602,
+          3.0
+        ],
+        [
+          1.18716,
+          4.0
+        ],
+        [
+          1.28825,
+          5.0
+        ],
+        [
+          1.38515,
+          6.0
+        ],
+        [
+          1.57893,
+          8.0
+        ],
+        [
+          1.7644,
+          10.0
+        ],
+        [
+          1.95392,
+          12.0
+        ],
+        [
+          2.24467,
+          15.0
+        ],
+        [
+          2.56062,
+          18.0
+        ],
+        [
+          2.71865,
+          19.5
+        ]
+      ],
+      "source": {
+        "filename": "https://www.st.com/resource/en/datasheet/stpsc10h12g2y-tr.pdf"
+      }
+    },
+    "D_B1": {
+      "schema": "power-design.diode-forward.v1",
+      "name": "STPST10H100SB-TR · Figure 7 · 25 °C",
+      "points": [
+        [
+          0.35314,
+          0.105
+        ],
+        [
+          0.36391,
+          0.15
+        ],
+        [
+          0.37267,
+          0.2
+        ],
+        [
+          0.38543,
+          0.3
+        ],
+        [
+          0.40257,
+          0.5
+        ],
+        [
+          0.41856,
+          0.75
+        ],
+        [
+          0.43155,
+          1.0
+        ],
+        [
+          0.45055,
+          1.5
+        ],
+        [
+          0.46756,
+          2.0
+        ],
+        [
+          0.49657,
+          3.0
+        ],
+        [
+          0.52162,
+          4.0
+        ],
+        [
+          0.5447,
+          5.0
+        ],
+        [
+          0.56672,
+          6.0
+        ],
+        [
+          0.60787,
+          8.0
+        ],
+        [
+          0.64807,
+          10.0
+        ],
+        [
+          0.73728,
+          15.0
+        ],
+        [
+          0.79876,
+          19.0
+        ]
+      ],
+      "source": {
+        "filename": "https://www.st.com/resource/en/datasheet/stpst10h100sb.pdf"
+      }
+    },
+    "D_IN": {
+      "schema": "power-design.diode-forward.v1",
+      "name": "STTH3R06S · DS3697 Rev. 4, Fig. 2, vector trace · 25 °C",
+      "points": [
+        [
+          0.9244,
+          0.05
+        ],
+        [
+          0.96342,
+          0.1
+        ],
+        [
+          1.0487,
+          0.2
+        ],
+        [
+          1.12278,
+          0.3
+        ],
+        [
+          1.23231,
+          0.4
+        ],
+        [
+          1.26904,
+          0.5
+        ],
+        [
+          1.34199,
+          0.75
+        ],
+        [
+          1.41817,
+          1.0
+        ],
+        [
+          1.45917,
+          1.25
+        ],
+        [
+          1.50017,
+          1.5
+        ],
+        [
+          1.58031,
+          2.0
+        ],
+        [
+          1.70538,
+          3.0
+        ],
+        [
+          1.78898,
+          4.0
+        ],
+        [
+          1.87661,
+          5.0
+        ],
+        [
+          1.94294,
+          6.0
+        ],
+        [
+          2.07294,
+          8.0
+        ],
+        [
+          2.18934,
+          10.0
+        ],
+        [
+          2.28935,
+          12.0
+        ],
+        [
+          2.43622,
+          15.0
+        ],
+        [
+          2.6401,
+          20.0
+        ],
+        [
+          2.83614,
+          25.0
+        ],
+        [
+          3.01612,
+          30.0
+        ]
+      ],
+      "source": {
+        "filename": "https://www.st.com/resource/en/datasheet/stth3r06.pdf"
+      }
+    }
+  },
+  "mos_charge_mode": "curve",
+  "mos_charge_curve": {
+    "schema": "power-design.mos-gate-charge.v1",
+    "points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        5e-11,
+        0.08534
+      ],
+      [
+        2e-09,
+        1.68152
+      ],
+      [
+        4e-09,
+        3.35005
+      ],
+      [
+        6e-09,
+        5.0255
+      ],
+      [
+        8e-09,
+        6.70359
+      ],
+      [
+        9e-09,
+        7.52203
+      ],
+      [
+        1e-08,
+        7.60596
+      ],
+      [
+        1.2e-08,
+        7.60596
+      ],
+      [
+        1.4e-08,
+        7.60596
+      ],
+      [
+        1.6e-08,
+        7.60596
+      ],
+      [
+        1.8e-08,
+        7.60596
+      ],
+      [
+        2e-08,
+        7.60596
+      ],
+      [
+        2.2e-08,
+        7.60596
+      ],
+      [
+        2.4e-08,
+        7.60596
+      ],
+      [
+        2.6e-08,
+        7.60596
+      ],
+      [
+        2.8e-08,
+        7.60596
+      ],
+      [
+        3.2e-08,
+        7.60596
+      ],
+      [
+        3.6e-08,
+        7.60596
+      ],
+      [
+        4e-08,
+        7.60596
+      ],
+      [
+        4.1e-08,
+        7.60596
+      ],
+      [
+        4.2e-08,
+        7.79011
+      ],
+      [
+        4.4e-08,
+        8.55848
+      ],
+      [
+        4.6e-08,
+        9.32685
+      ],
+      [
+        4.8e-08,
+        10.09547
+      ],
+      [
+        5e-08,
+        10.86587
+      ],
+      [
+        5.2e-08,
+        11.63626
+      ]
+    ],
+    "Qgs_ref_C": 1e-08,
+    "Qplateau_end_C": 4.1e-08,
+    "allow_extrapolation": true,
+    "Id_test_A": 17.5,
+    "Vds_test_V": 760.0,
+    "Tj_C": 25.0,
+    "name": "STB20N95K5 · DS6616 Table 6 / Fig. 9",
+    "conditions": "DS6616 Fig.9 的原厂矢量迹线，VDD=760 V，ID=17.5 A，典型值",
+    "source": {
+      "filename": "https://www.st.com/resource/en/datasheet/stb20n95k5.pdf"
+    },
+    "reviewed": true
+  },
+  "mos_manual_events": {},
+  "device_curve_settings": {
+    "mode": "fixed",
+    "overrides": {
+      "Q1:charge": "curve",
+      "D_O1": "curve",
+      "D_B1": "curve",
+      "Q1:transfer": "curve",
+      "D_IN": "curve"
+    }
+  },
+  "component_management": {
+    "version": 1,
+    "zone": "I",
+    "items": {
+      "Q1": {
+        "manufacturer": "STMicroelectronics",
+        "model": "STB20N95K5",
+        "package": "D²PAK",
+        "conditions": "贴片工程 BOM 与器件规格书。动态应力单独使用本项目开关模型。",
+        "note": "https://www.st.com/resource/en/datasheet/stb20n95k5.pdf",
+        "capacitor_type": "unknown",
+        "voltage_V": 950.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "D_O1": {
+        "manufacturer": "STMicroelectronics",
+        "model": "STPSC10H12G2Y-TR",
+        "package": "D²PAK HV",
+        "conditions": "DS13405, 1200 V / 10 A, Vf 曲线 150 °C",
+        "note": "https://www.st.com/resource/en/datasheet/stpsc10h12g2y-tr.pdf",
+        "capacitor_type": "unknown",
+        "voltage_V": 1200.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "D_IN": {
+        "manufacturer": "STMicroelectronics",
+        "model": "STTH3R06S",
+        "package": "SMC (DO-214AB)",
+        "conditions": "600V/3A；Vf≤1.7V@3A/25℃。",
+        "note": "https://www.st.com/resource/en/datasheet/stth3r06.pdf；外部最大反接/回灌电压未定义，暂不宣称防反反压验证通过。",
+        "capacitor_type": "unknown",
+        "voltage_V": 600.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "D_SN1": {
+        "manufacturer": "Nexperia",
+        "model": "US3M",
+        "package": "SMC (SOD1003-1)",
+        "conditions": "1000V/3A超快恢复；标准RCD反向约Vin+Vc，不沿用600V方案。",
+        "note": "https://assets.nexperia.com/documents/data-sheet/US3M.pdf；反向恢复和实际钳位脉冲仍需新仿真与示波器验证。",
+        "capacitor_type": "unknown",
+        "voltage_V": 1000.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "D_O2": {
+        "manufacturer": "Diodes Inc.",
+        "model": "US1D-13-F",
+        "package": "SMA",
+        "conditions": "贴片工程 BOM 与器件规格书。动态应力单独使用本项目开关模型。",
+        "note": "https://www.diodes.com/assets/Datasheets/US1A-US1M.pdf",
+        "capacitor_type": "unknown",
+        "voltage_V": 200.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "D_B1": {
+        "manufacturer": "STMicroelectronics",
+        "model": "STPST10H100SB-TR",
+        "package": "DPAK",
+        "conditions": "贴片工程 BOM 与器件规格书。动态应力单独使用本项目开关模型。",
+        "note": "https://www.st.com/resource/en/datasheet/stpst10h100sb.pdf",
+        "capacitor_type": "unknown",
+        "voltage_V": 100.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "C_IN1": {
+        "manufacturer": "TDK",
+        "model": "B32774P6106K000",
+        "package": "MKP 径向 22 × 36.5 × 31.5 mm，脚距 27.5 mm",
+        "conditions": "10 µF±10%；630 V@85°C，540 V@105°C，450 V@125°C；12.5 A RMS、ESR=4.2 mΩ 为 10 kHz、85°C 条件，ESL 典型 24 nH。",
+        "note": "输入直流母线电容；额定纹波及耐压须按实用频率与热点温度核对。 https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/b3277xp.pdf",
+        "capacitor_type": "film",
+        "voltage_V": 630.0,
+        "ripple_A": 12.5,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "C_IN2": {
+        "manufacturer": "TDK",
+        "model": "B32774P6106K000",
+        "package": "MKP 径向 22 × 36.5 × 31.5 mm，脚距 27.5 mm",
+        "conditions": "10 µF±10%；630 V@85°C，540 V@105°C，450 V@125°C；12.5 A RMS、ESR=4.2 mΩ 为 10 kHz、85°C 条件，ESL 典型 24 nH。",
+        "note": "输入直流母线电容；额定纹波及耐压须按实用频率与热点温度核对。 https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/b3277xp.pdf",
+        "capacitor_type": "film",
+        "voltage_V": 630.0,
+        "ripple_A": 12.5,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "C_O1C": {
+        "manufacturer": "TDK",
+        "model": "B32774D4106K000",
+        "package": "MKP径向 31.5×15×24.5mm / P27.5",
+        "conditions": "10µF±10%；ESR典型10.9mΩ/ESL典型24nH；纹波8A@70℃/10kHz。",
+        "note": "https://product.tdk.com/en/search/capacitor/film/dc-link/info?part_no=B32774D4106K000；当前QR约47kHz，8A只作额定点初筛，需按厂家频率/温度复核。本轮为保留10µF旁路与可核参数，输出耐压和体积偏大；后续可优化体积。输入不包含AC保持时间设计。",
+        "capacitor_type": "film",
+        "voltage_V": 450.0,
+        "ripple_A": 8.0,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "C_O1A": {
+        "manufacturer": "Panasonic",
+        "model": "EEUFS2A221",
+        "package": "径向 Φ12.5×25mm / P5",
+        "conditions": "220µF±20%；1.8A@100kHz/105℃；软件用1.62A=0.90×1.8A，按10kHz系数向下取值作QR初筛。",
+        "note": "https://industrial.panasonic.com/tw/products/pt/aluminum-cap-lead/models/EEUFS2A221；34mΩ是20℃/100kHz阻抗上限代理，不是已测ESR。ESL5nH沿用工程占位，需实测。",
+        "capacitor_type": "electrolytic",
+        "voltage_V": 100.0,
+        "ripple_A": 1.62,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "C_O1B": {
+        "manufacturer": "Panasonic",
+        "model": "EEUFS2A221",
+        "package": "径向 Φ12.5×25mm / P5",
+        "conditions": "220µF±20%；1.8A@100kHz/105℃；软件用1.62A=0.90×1.8A，按10kHz系数向下取值作QR初筛。",
+        "note": "https://industrial.panasonic.com/tw/products/pt/aluminum-cap-lead/models/EEUFS2A221；34mΩ是20℃/100kHz阻抗上限代理，不是已测ESR。ESL5nH沿用工程占位，需实测。",
+        "capacitor_type": "electrolytic",
+        "voltage_V": 100.0,
+        "ripple_A": 1.62,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "C_O2A": {
+        "manufacturer": "Panasonic",
+        "model": "EEHZA1E101XP",
+        "package": "SMD 6.3 × 7.7 mm",
+        "conditions": "100 kHz 105 °C，100 µF 25 V，ESR ≤30 mΩ，漏电 ≤25 µA",
+        "note": "确认实装电容的漏电与最小有效容值",
+        "capacitor_type": "electrolytic",
+        "voltage_V": 25.0,
+        "ripple_A": 2.0,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "R_S1": {
+        "manufacturer": "Bourns",
+        "model": "PWR221T-30-R330F",
+        "package": "TO-220厚膜 / P5.08",
+        "conditions": "0.33Ω±1%；自由空气25℃额定2.25W，本项目只允许使用20%=0.45W。",
+        "note": "https://www.bourns.com/docs/Product-Datasheets/PWR221T-30.pdf；30W须壳温25℃散热条件，当前不可作为自由空气额定。高温继续降额，采样回路寄生电感另检。",
+        "capacitor_type": "unknown",
+        "voltage_V": null,
+        "ripple_A": null,
+        "power_W": 2.25,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "R_SN1": {
+        "manufacturer": "Vishay",
+        "model": "4×PR03000201802JAC00 串联",
+        "package": "4×PR03轴向 / Φ5.2×16.7mm",
+        "conditions": "每颗18kΩ±5%/3W@70℃；合计72kΩ/12W；20%总功耗上限2.4W。",
+        "note": "https://www.vishay.com/docs/28729/pr010203.pdf；这是R_SN1组件组，实物数量4；软件RCD阻值仍为K/Kc推导值而非72k实际闭环求解。每颗须均压、散热并按温度曲线降额。",
+        "capacitor_type": "unknown",
+        "voltage_V": null,
+        "ripple_A": null,
+        "power_W": 12.0,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "C_SN1": {
+        "manufacturer": "TDK",
+        "model": "B32652A1332J000",
+        "package": "MKP径向 18×5×10.5mm / P15",
+        "conditions": "3.3nF±5%/1600VDC；额定dV/dt4500V/µs。",
+        "note": "https://product.tdk.com/en/search/capacitor/film/snubbering_pfc/info?part_no=B32652A1332J000；当前软件只按Kc/dC推导所需C，不把3.3nF当作已仿真实装C；纹波能力需脉冲和温度校核，未编填单一RMS额定。",
+        "capacitor_type": "film",
+        "voltage_V": 1600.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "J1": {
+        "manufacturer": "Phoenix Contact",
+        "model": "MKDS 1,5/ 2-5,08 / 1715721",
+        "package": "2P直插螺钉端子 / P5.08",
+        "conditions": "17.5A；400V为III/2条件额定，安装环境与系统安规另评。",
+        "note": "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-2-508-1715721",
+        "capacitor_type": "unknown",
+        "voltage_V": 400.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "J_O1": {
+        "manufacturer": "Phoenix Contact",
+        "model": "MKDS 1,5/ 2-5,08 / 1715721",
+        "package": "2P直插螺钉端子 / P5.08",
+        "conditions": "17.5A；400V为III/2条件额定，安装环境与系统安规另评。",
+        "note": "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-2-508-1715721",
+        "capacitor_type": "unknown",
+        "voltage_V": 400.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "J_O2": {
+        "manufacturer": "Phoenix Contact",
+        "model": "MKDS 1,5/ 2-5,08 / 1715721",
+        "package": "2P直插螺钉端子 / P5.08",
+        "conditions": "17.5A；400V为III/2条件额定，安装环境与系统安规另评。",
+        "note": "https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-2-508-1715721",
+        "capacitor_type": "unknown",
+        "voltage_V": 400.0,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "T1": {
+        "manufacturer": "定制；磁材参考DMEGC",
+        "model": "PQ32-30 / DMR44 / 60:30:7",
+        "package": "定制骨架；窗口18.8×5.2mm",
+        "conditions": "L800µH，Np60，主副30，辅7；μi2400；MLT100mm与绕组结构沿用本工程。",
+        "note": "https://www.dmegc.de/uploads/20230401/DMR44%20Material%20Characteristics.pdf；材料参数已核，不代表变压器厂商/实际骨架尺寸已认证；未虚构成品订货号。k/α/β沿用当前工程，尚未重新拟合DMR44。Ri-a100K/W和真实绝缘占位仍待复核。",
+        "capacitor_type": "unknown",
+        "voltage_V": null,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "U_FB": {
+        "manufacturer": "参考组合：Vishay + TI",
+        "model": "VO617A-3X016 + TL431BIDBZR（候选）",
+        "package": "DIP-4宽体 + SOT-23-3",
+        "conditions": "仅候选反馈组合，软件当前仍为理想隔离传递/补偿器；不是已搭建实体网络。",
+        "note": "https://www.vishay.com/docs/83430/vo617a.pdf；https://www.ti.com/lit/ds/symlink/tl431.pdf；TL431阴极仅36V等级，不能直接跨接60V输出；须受限供电/LED限流/偏置保护，CTR全温老化与补偿RC需硬件级设计。",
+        "capacitor_type": "unknown",
+        "voltage_V": null,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      },
+      "U_CTRL": {
+        "manufacturer": "STMicroelectronics",
+        "model": "L6565D",
+        "package": "SO-8",
+        "conditions": "SSR准谐振参考；VCS1.4V/OCP2V/VCC13.5/9.5V/ZCD2.1/1.6V为数据手册典型条件。",
+        "note": "https://www.st.com/resource/en/datasheet/l6565.pdf；此额外位号保留在器件信息JSON和本报告；当前自动关键BOM注册表不单列U_CTRL。15V理想VCC不代表0.1W隔离辅助输出已构成原边供电；通用行为模型不等于原厂芯片。",
+        "capacitor_type": "unknown",
+        "voltage_V": null,
+        "ripple_A": null,
+        "power_W": null,
+        "current_rms_A": null,
+        "current_avg_A": null,
+        "current_peak_A": null
+      }
+    },
+    "overrides": {},
+    "override_reason": ""
+  },
+  "spice_config": {
+    "duty_max": 0.7,
+    "blanking_ns": 50.0,
+    "min_on_ns": 100.0,
+    "delay_ns": 200.0,
+    "driver_resistance": 3.0,
+    "uvlo": 4.5,
+    "soft_start_ms": 20.0,
+    "stop_ms": 52.0,
+    "step_ms": 40.0,
+    "load_after": 1.0,
+    "feedback_scale": 1.0,
+    "cs_limit": 0.0,
+    "slope": -1.0,
+    "slope_mode": 1.0,
+    "cs_filter_ns": 200.0,
+    "comp_voltage_max": 0.0,
+    "kp": 0.0,
+    "fz1": 0.0,
+    "fp1": 0.0,
+    "fz2": 0.0,
+    "fp2": 0.0,
+    "include_cap_esl": 0.0,
+    "diode_cj_pf": 20.0,
+    "frequency_hz": 0.0,
+    "soft_start_mode": 0.0,
+    "soft_start_current_fraction": 0.05,
+    "comp_offset_v": 0.0,
+    "ss_comp_start_v": 1.5,
+    "ss_comp_end_v": 3.5,
+    "enable_delay_ms": 0.0,
+    "short_mode": 0.0,
+    "scp_threshold_v": 0.3,
+    "scp_blanking_ns": 250.0,
+    "olp_enabled": 0.0,
+    "olp_ms": 4.8,
+    "ocp_hold_us": 50.0,
+    "hiccup_off_ms": 340.0,
+    "short_test": 0.0,
+    "short_output": 1.0,
+    "short_start_ms": 6.0,
+    "short_duration_ms": 2.0,
+    "short_resistance": 0.01,
+    "simulation_timeout_s": 1800.0,
+    "simulation_threads": 2.0,
+    "simulation_reuse": 1.0,
+    "line_load_enabled": 0.0,
+    "comparison_tolerance_pct": 5.0,
+    "cycle_tolerance_pct": 5.0,
+    "fra_enabled": 1.0,
+    "fra_start_hz": 250.0,
+    "fra_stop_hz": 3200.0,
+    "fra_oct": 4.0,
+    "fra_amplitude_pct": 0.2,
+    "fra_cycles": 100.0,
+    "fra_timeout_s": 2400.0,
+    "cross_enabled": 0.0,
+    "cross_mode": 0.0,
+    "cross_hold_ms": 8.0,
+    "cross_timeout_s": 1200.0,
+    "qr_cds_pf": 178.0,
+    "qr_aux_ratio": 0.11666666666666667,
+    "qr_zcd_winding": 2.0,
+    "qr_zcd_r": 33000.0,
+    "qr_zcd_c_pf": 10.1,
+    "qr_zcd_delay_ns": -1.0,
+    "qr_zcd_arm_v": 2.1,
+    "qr_zcd_trigger_v": 1.6,
+    "qr_off_min_us": 3.5,
+    "qr_off_light_us": 18.0,
+    "qr_starter_us": 400.0,
+    "qr_vcc_mode": 0.0,
+    "qr_vcc_v": 15.0,
+    "qr_uvlo_on_v": 13.5,
+    "qr_uvlo_off_v": 9.5,
+    "qr_vcc_start_r": 330000.0,
+    "qr_vcc_aux_r": 22.0,
+    "qr_vcc_start_ua": 45.0,
+    "qr_vcc_run_ma": 1.6,
+    "qr_vcc_clamp_v": 18.5,
+    "qr_vcc_clamp_r": 20.0,
+    "qr_vcc_drive_drop": 0.7,
+    "qr_coss_energy_pf": 0.0,
+    "qr_vff_v": 0.0,
+    "qr_cs_clamp_v": 1.4,
+    "qr_ocp_v": 2.0,
+    "qr_max_on_us": 100.0,
+    "qr_dense_replay": 1.0,
+    "acf_dead_ns": 0.0,
+    "acf_sync_resistance": 5.0,
+    "niso_profile": 0.0,
+    "niso_ramp_ratio": 0.1,
+    "niso_ith_gain": 0.05,
+    "niso_lm_cs_resistor": 0.0,
+    "niso_inductor_dcr": -1.0,
+    "niso_edge_model": 0.0
+  },
+  "parasitic_config": {
+    "mode": "fast",
+    "coss": 1.78e-10,
+    "coss_aux": 0.0,
+    "cw_primary": 0.0,
+    "lp_pcb": 5.954737346229989e-08,
+    "rp_pcb": 0.016061225824865202,
+    "snub_r_primary": 220.0,
+    "snub_c_primary": 0.0,
+    "cj_default": 3.8e-11,
+    "r_cj": 0.1,
+    "rails": {
+      "OUT1": {
+        "cj": 4.7e-11,
+        "l_pcb": 3.214066919334425e-08,
+        "r_pcb": 0.013472382013429592
+      },
+      "OUT2": {
+        "l_pcb": 5.6144143853107476e-08,
+        "r_pcb": 0.07258899438233182
+      }
+    }
+  },
+  "Qg_th": 6.5e-09,
+  "Qgs": 9e-09,
+  "Qgd": 3.25e-08,
+  "Rg_drive": 2.0,
+  "Rs_on": 4.7,
+  "Rs_off": 3.0,
+  "Rg": 6.0,
+  "k_sw": 0.25,
+  "Qrr": 0.0,
+  "Vgs": 10.0,
+  "A_sense": 1.0,
+  "ma_slope": 0.0,
+  "core_material": "DMR44",
+  "k_core": 27.49,
+  "a_core": 1.456,
+  "b_core": 2.246,
+  "mu_r": 2400.0,
+  "le_core": 0.0,
+  "MLT": 0.06516588931269503,
+  "Np": 60.0,
+  "Ns": 30.0,
+  "d_wire_p": 0.0001,
+  "d_wire_s": 0.0001,
+  "n_strand_p": 20.0,
+  "n_strand_s": 50.0,
+  "parallel_wires_p": 1.0,
+  "parallel_wires_s": 1.0,
+  "Bmax": 0.3,
+  "J": 4000000.0,
+  "Ku": 0.3,
+  "rho": 1.72e-08,
+  "Bsat": 0.4,
+  "h_conv": 10.0,
+  "Rth_transformer": 41.572553360282335,
+  "temp_rise_limit": 40.0,
+  "input_capacitors": [
+    {
+      "C": 1e-05,
+      "ESR": 0.0042,
+      "ESL": 2.4e-08
+    },
+    {
+      "C": 1e-05,
+      "ESR": 0.0042,
+      "ESL": 2.4e-08
+    }
+  ],
+  "output_capacitors": [
+    {
+      "C": 0.00022,
+      "ESR": 0.034,
+      "ESL": 5e-09
+    },
+    {
+      "C": 0.00022,
+      "ESR": 0.034,
+      "ESL": 5e-09
+    },
+    {
+      "C": 1e-05,
+      "ESR": 0.0109,
+      "ESL": 2.4e-08
+    }
+  ],
+  "Cin1": 1e-05,
+  "Rcin1": 0.0042,
+  "ESLin1": 2.4e-08,
+  "Cin2": 1e-05,
+  "Rcin2": 0.0042,
+  "ESLin2": 2.4e-08,
+  "cin2_enable": true,
+  "C_out2": 0.00022,
+  "Rc2": 0.034,
+  "ESL2": 5e-09,
+  "cout2_enable": true,
+  "KP": 839.6953890472312,
+  "fz1": 66.31455962162305,
+  "fz2": 10000.0,
+  "fp1": 6697.770521783929,
+  "fp2": 500000.0,
+  "d_in_enable": true,
+  "Vf_din": 1.7,
+  "Rd_din": 0.0,
+  "d_out_enable": true,
+  "Vf_dout": 0.8,
+  "Rd_dout": 0.0,
+  "target_eta": 0.92,
+  "load_frac": 1.0,
+  "sweep_var": "f_sw",
+  "sweep_min": 50000000.0,
+  "sweep_max": 500000000.0,
+  "sweep_n": 41.0,
+  "core_shape": "PQ",
+  "fc_target": 1000.0,
+  "pm_target": 60.0,
+  "K": 0.99,
+  "Kc": 2.0,
+  "dC": 0.1,
+  "inductor_design_enabled": true,
+  "inductor_dcr": 0.0,
+  "inductor_rated_current": 0.0,
+  "inductor_saturation_current": 0.0,
+  "inductor_extra_loss": 0.0,
+  "psr_Na": 0.0,
+  "psr_aux_target": 9.0,
+  "psr_RfbH": 47000.0,
+  "psr_RfbL": 0.0,
+  "psr_Rreg": 6800.0,
+  "psr_Rcomp": 10000.0,
+  "psr_Ccomp": 1e-08,
+  "psr_Cpole": 2.2e-10,
+  "psr_Vcc": 8.5,
+  "outputs": [
+    {
+      "V_out": 60.0,
+      "P_out": 92.0,
+      "P_out_min": 92.0,
+      "C_out": 0.00022,
+      "Rc": 0.034,
+      "ESL": 5e-09,
+      "C_out2": 0.00022,
+      "Rc2": 0.034,
+      "ESL2": 5e-09,
+      "cout2_enable": true,
+      "Vf_diode": 1.03,
+      "Rd_diode": 0.0,
+      "Qrr": 0.0,
+      "d_out_enable": true,
+      "Vf_dout": 0.435,
+      "Rd_dout": 0.0,
+      "ripple_target": 0.01,
+      "Ns": 30,
+      "d_wire_s": 0.0001,
+      "n_strand_s": 50,
+      "parallel_wires_s": 1,
+      "L": 0.0007999999999999999,
+      "core_choice_L": "auto",
+      "custom_core_L": {},
+      "output_capacitors": [
+        {
+          "C": 0.00022,
+          "ESR": 0.034,
+          "ESL": 5e-09
+        },
+        {
+          "C": 0.00022,
+          "ESR": 0.034,
+          "ESL": 5e-09
+        },
+        {
+          "C": 1e-05,
+          "ESR": 0.0109,
+          "ESL": 2.4e-08
+        }
+      ],
+      "name": "OUT1"
+    },
+    {
+      "V_out": 13.541833333333333,
+      "P_out": 0.1,
+      "P_out_min": 0.1,
+      "C_out": 0.0001,
+      "Rc": 0.03,
+      "ESL": 6e-09,
+      "C_out2": 1e-07,
+      "Rc2": 0.02,
+      "ESL2": 1e-09,
+      "cout2_enable": true,
+      "Vf_diode": 0.8,
+      "Rd_diode": 0.0,
+      "Qrr": 0.0,
+      "d_out_enable": false,
+      "Vf_dout": 0.8,
+      "Rd_dout": 0.0,
+      "ripple_target": 0.01,
+      "Ns": 7,
+      "d_wire_s": 0.0002,
+      "n_strand_s": 1,
+      "parallel_wires_s": 1,
+      "L": 0.0007999999999999999,
+      "core_choice_L": "auto",
+      "custom_core_L": {},
+      "output_capacitors": [
+        {
+          "C": 0.0001,
+          "ESR": 0.03,
+          "ESL": 6e-09
+        },
+        {
+          "C": 1e-07,
+          "ESR": 0.02,
+          "ESL": 1e-09
+        }
+      ],
+      "name": "L6565 VCC · 内部辅助供电"
+    }
+  ],
+  "feedback_mode": "SSR",
+  "feedback_output": 1.0,
+  "coupling_config": {
+    "enabled": true,
+    "k": [
+      [
+        1.0,
+        0.99498743710662,
+        0.99498743710662
+      ],
+      [
+        0.99498743710662,
+        1.0,
+        0.99498743710662
+      ],
+      [
+        0.99498743710662,
+        0.99498743710662,
+        1.0
+      ]
+    ],
+    "dcr": [
+      0.02,
+      0.02,
+      0.02
+    ]
+  },
+  "engineering_acceptance": {
+    "version": 1,
+    "criteria": [],
+    "measurements": [],
+    "issues": []
+  },
+  "external_limits": {},
+  "buck_phases": 1,
+  "cot_ton_s": 0.0,
+  "cot_min_off_s": 0.0,
+  "cot_config": {},
+  "cot_kp_hz": 0.0,
+  "cot_ki_hz_per_s": 0.0,
+  "llc_bridge": "half",
+  "llc_lr": 5e-05,
+  "llc_lr_leakage_H": 0.0,
+  "llc_lr_turns": 0.0,
+  "llc_lr_strands": 1.0,
+  "llc_lr_wire_diameter": 0.0,
+  "llc_lr_design_peak": 0.0,
+  "llc_lr_min_ae": 0.0,
+  "llc_lr_window_width": 0.0,
+  "llc_lr_window_height": 0.0,
+  "llc_lr_bobbin_radius": 0.0,
+  "llc_cr": 5.066e-08,
+  "llc_lm": 0.00025,
+  "llc_fmin": 60000.0,
+  "llc_fmax": 180000.0,
+  "llc_dead_time": 2.5e-07,
+  "llc_tank_r": 0.24,
+  "llc_rect_r": 0.025,
+  "llc_hhc_sense": 0.008,
+  "llc_hhc_ramp": 150000.0,
+  "llc_kp": 0.0,
+  "llc_ki": 0.0,
+  "llc_ocp": 8.0,
+  "llc_qoss": 0.0,
+  "llc_diode_cj": 3.5e-11,
+  "llc_uvlo": 0.0,
+  "llc_ovp": 0.0,
+  "llc_soft_start": 0.008,
+  "V_in_min": 252.0,
+  "V_in_max": 442.0,
+  "input_voltage_case": "min",
+  "winding_config": {
+    "window_width": 0.0188,
+    "window_height": 0.0052,
+    "margin_x": 0.0,
+    "margin_y": 0.0003,
+    "diameter_allowance": 1e-05,
+    "layer_insulation": 0.00015,
+    "interwinding_insulation": 0.0002,
+    "wire_gap": 0.0,
+    "order": [],
+    "overrides": {
+      "P": {
+        "outer_diameter": 0.0,
+        "strand_columns": 0,
+        "wire_type": "auto",
+        "parallel_bundles": 1,
+        "packing_factor": 0.85,
+        "bundle_diameter": 0.0,
+        "flatten_ratio": 1.2,
+        "winding_style": "sparse",
+        "turns_per_layer": 0
+      },
+      "OUT1": {
+        "outer_diameter": 0.0,
+        "strand_columns": 0,
+        "wire_type": "auto",
+        "parallel_bundles": 1,
+        "packing_factor": 0.75,
+        "bundle_diameter": 0.0,
+        "flatten_ratio": 1.0,
+        "winding_style": "sparse",
+        "turns_per_layer": 0
+      },
+      "OUT2": {
+        "outer_diameter": 0.0,
+        "strand_columns": 0,
+        "wire_type": "auto",
+        "parallel_bundles": 1,
+        "packing_factor": 1.0,
+        "bundle_diameter": 0.0,
+        "flatten_ratio": 1.0,
+        "winding_style": "sparse",
+        "turns_per_layer": 0
+      }
+    },
+    "layer_plan": [
+      {
+        "winding_id": "P",
+        "turns": 27,
+        "section_id": "P_A"
+      },
+      {
+        "winding_id": "OUT1",
+        "turns": 15,
+        "winding_style": "sparse",
+        "section_id": "P_B"
+      },
+      {
+        "winding_id": "OUT2",
+        "turns": 7,
+        "winding_style": "sparse",
+        "section_id": "P_C"
+      },
+      {
+        "winding_id": "OUT1",
+        "turns": 15,
+        "winding_style": "sparse",
+        "section_id": "P_D"
+      },
+      {
+        "winding_id": "P",
+        "turns": 27,
+        "winding_style": "sparse",
+        "section_id": "OUT1_A"
+      },
+      {
+        "winding_id": "P",
+        "turns": 6,
+        "winding_style": "sparse",
+        "section_id": "SEC_352f0f39fd364233ba84d30513ca401d"
+      }
+    ],
+    "turn_positions": {},
+    "model_3d": {
+      "schema": "power-transformer.model-input.v1",
+      "frame": {
+        "z0_m": -0.0094,
+        "r0_m_if_circular": 0.008
+      },
+      "bobbin": {
+        "winding_route_type": "circular",
+        "part_number": null,
+        "status": "assumed",
+        "source": "骨架规格书",
+        "winding_path_xy_m": null,
+        "rounded_rectangle_m": null
+      },
+      "core": {
+        "manufacturer": null,
+        "part_number": null,
+        "geometry_reference": "models/core.brep",
+        "geometry_sha256": "86c5c1535d8d7bfd942be26c09487525fd98b63fe839916e8ba0930ed30d527a",
+        "material_reference": "当前电源设计指定的线性相对磁导率，非偏磁测量",
+        "gap_geometry": {
+          "type": "center_leg_ground",
+          "length_m": 0.000941719508861222,
+          "center_xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "按本设计估算气隙构造的名义中柱磨隙，待实体检查与实测校核"
+        }
+      },
+      "sections": {
+        "P_A": {
+          "winding_id": "P",
+          "turns": 27,
+          "start_node": "P_D",
+          "end_node": "P_J1",
+          "dot_node": "P_D",
+          "direction": "ccw",
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        "OUT1_A": {
+          "winding_id": "P",
+          "turns": 27,
+          "start_node": "P_J1",
+          "end_node": "P_J2",
+          "dot_node": "P_J1",
+          "direction": "ccw",
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        "SEC_352f0f39fd364233ba84d30513ca401d": {
+          "winding_id": "P",
+          "turns": 6,
+          "start_node": "P_J2",
+          "end_node": "P_R",
+          "dot_node": "P_J2",
+          "direction": "ccw",
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        "P_B": {
+          "winding_id": "OUT1",
+          "turns": 15,
+          "start_node": "OUT1_D",
+          "end_node": "OUT1_J1",
+          "dot_node": "OUT1_D",
+          "direction": "ccw",
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        "P_D": {
+          "winding_id": "OUT1",
+          "turns": 15,
+          "start_node": "OUT1_J1",
+          "end_node": "OUT1_R",
+          "dot_node": "OUT1_J1",
+          "direction": "ccw",
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        "P_C": {
+          "winding_id": "OUT2",
+          "turns": 7,
+          "start_node": "OUT2_D",
+          "end_node": "OUT2_R",
+          "dot_node": "OUT2_D",
+          "direction": "ccw",
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        }
+      },
+      "ports": {
+        "P": {
+          "dot_node": "P_D",
+          "other_node": "P_R",
+          "connection": "series",
+          "section_order": [
+            "P_A",
+            "OUT1_A",
+            "SEC_352f0f39fd364233ba84d30513ca401d"
+          ],
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        "OUT1": {
+          "dot_node": "OUT1_D",
+          "other_node": "OUT1_R",
+          "connection": "series",
+          "section_order": [
+            "P_B",
+            "P_D"
+          ],
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        "OUT2": {
+          "dot_node": "OUT2_D",
+          "other_node": "OUT2_R",
+          "connection": "series",
+          "section_order": [
+            "P_C"
+          ],
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        }
+      },
+      "terminals": [
+        {
+          "node": "P_J1",
+          "pin": "REF_P_J1",
+          "position_xyz_m": null,
+          "external_connection": "none",
+          "net": null,
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        {
+          "node": "P_J2",
+          "pin": "REF_P_J2",
+          "position_xyz_m": null,
+          "external_connection": "none",
+          "net": null,
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        },
+        {
+          "node": "OUT1_J1",
+          "pin": "REF_OUT1_J1",
+          "position_xyz_m": null,
+          "external_connection": "none",
+          "net": null,
+          "status": "assumed",
+          "source": "名义绕制假设：从 +Z 观察各段逆时针，电流流入起点同名端，同一绕组各段按层序串联相加，中间节点不外接。"
+        }
+      ],
+      "leads": [],
+      "wire_evidence": {},
+      "assumptions": [
+        "名义 CAD 轮廓的离散简化误差上限为 0.025 mm；绕组尺寸和气隙沿用当前设计。",
+        "按本设计估算气隙构造的名义中柱磨隙，待实体检查与实测校核",
+        "选定CAD仅通过文件与哈希检查；半芯姿态、实体气隙、空气域及线圈干涉由后续CAD检查独立判定。",
+        "采用均匀电流的圆形闭合等效匝；未包含螺旋跨层线、引线、涡流和非线性偏磁。"
+      ]
+    }
+  },
+  "__version__": "V0.0.0 非标准磁芯版 (2026-10-21)"
+}

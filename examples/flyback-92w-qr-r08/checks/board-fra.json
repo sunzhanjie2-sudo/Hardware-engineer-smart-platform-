@@ -1,0 +1,453 @@
+{
+  "252": {
+    "full": {
+      "vin_V": 252,
+      "output_W": 92,
+      "feedback_node": "V60_PRE",
+      "insertion": "R13 上端",
+      "network": {
+        "R15": "20k",
+        "C15": "120n",
+        "C16": "1.2n"
+      },
+      "comp_dynamic_resistance_ohm": 15000.0,
+      "sense_ohm": 0.47,
+      "board_sha256": "411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06",
+      "elapsed_s": 625.1839414999704,
+      "delay_s": 0.01,
+      "amplitude_pp_V": 0.12,
+      "average_cycles": 80,
+      "pre_injection": {
+        "period_count": 118,
+        "f_sw_mean_Hz": 39756.70439335274,
+        "f_sw_min_Hz": 39715.29402271555,
+        "period_span_pct": 0.25426091371924214,
+        "j2_V": [
+          60.45298385620117,
+          60.5604133605957
+        ],
+        "comp_V": [
+          4.8368072509765625,
+          4.849759578704834
+        ],
+        "vcc_V": [
+          13.677993774414062,
+          13.728236198425293
+        ],
+        "fault_peak": 0.0
+      },
+      "loop": {
+        "f": [
+          500.0,
+          594.6035575013606,
+          707.1067811865476,
+          840.8964152537145,
+          1000.0,
+          1189.2071150027211,
+          1414.213562373095,
+          1681.792830507429,
+          2000.0
+        ],
+        "db": [
+          5.406012812484545,
+          3.9926834048438797,
+          2.4825386260585427,
+          0.9462596045033013,
+          -0.7398512785351258,
+          -2.2291421333625507,
+          -3.860403071302043,
+          -5.4287953940220515,
+          -6.924639181649544
+        ],
+        "phase": [
+          -103.34368016323563,
+          -103.71417560698967,
+          -105.22035455974735,
+          -106.77369217445721,
+          -108.46700830976542,
+          -111.3609166996415,
+          -113.87105616788422,
+          -117.46837388329543,
+          -125.7364217719028
+        ],
+        "crossings": [
+          {
+            "fc": 926.7821108236111,
+            "pm": 72.27600457288341,
+            "direction": "down"
+          }
+        ],
+        "fc": 926.7821108236111,
+        "pm": 72.27600457288341,
+        "gm_db": null,
+        "gm_scope": "仅测得频带；无相位交越不等于无限裕度"
+      },
+      "sha256": {
+        "Flyback.cir": "2afcb285694896cd67d787c8e9e1433aafa76704ff870c32d4a2f28d9093e38e",
+        "analysis.inc": "3c98d092465886771abef5f291359a0341b9a3fbb42de9208325c33484a4358e",
+        "run.inc": "156c91b816a989b0166076390b4657bb2ff7742fe49dc34ea8dc04fb261486c3",
+        "parts.lib": "b23904fda8afb0f836e6d12c544518396147b51700f5517b2ae52cb5a434b744",
+        "qr_core.lib": "32618bb8b32ec274e7f0ea44f6c72d5918460f319cefa8d6d91b5b2b9af8d948",
+        "STB20N95K5_V2.LIB": "e45771b3f5a92a1be8990795942c4b92d0e002dad0b2ef2cb294a95f4dc65cbc",
+        "STPSC10H12G2Y-TR.LIB": "077c6b87ca3edd7aee2b4b9e31b6df42a440e302f1a822ff4210ff3b1d7c34cc",
+        "pcb_parasitics.inc": "5ccf9558791178e0d6267b9f0dbd97bca517242df8e86edcfce8bb727f89ee0c",
+        "Flyback.log": "8c957189c3f10ceec76a1a98f41e329c89f9b571c9e1e792090b0b3970a80c69",
+        "Flyback.fra_1.raw": "2d31090c96c454bbbd53874dd82f11d6b18a634b0a33b359bebd7ab98d94f7f7"
+      }
+    },
+    "half": {
+      "vin_V": 252,
+      "output_W": 92,
+      "feedback_node": "V60_PRE",
+      "insertion": "R13 上端",
+      "network": {
+        "R15": "20k",
+        "C15": "120n",
+        "C16": "1.2n"
+      },
+      "comp_dynamic_resistance_ohm": 15000.0,
+      "sense_ohm": 0.47,
+      "board_sha256": "411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06",
+      "elapsed_s": 642.3092536999611,
+      "delay_s": 0.01,
+      "amplitude_pp_V": 0.06,
+      "average_cycles": 80,
+      "pre_injection": {
+        "period_count": 118,
+        "f_sw_mean_Hz": 39756.70439335274,
+        "f_sw_min_Hz": 39715.29402271555,
+        "period_span_pct": 0.25426091371924214,
+        "j2_V": [
+          60.45298385620117,
+          60.5604133605957
+        ],
+        "comp_V": [
+          4.8368072509765625,
+          4.849759578704834
+        ],
+        "vcc_V": [
+          13.677993774414062,
+          13.728236198425293
+        ],
+        "fault_peak": 0.0
+      },
+      "loop": {
+        "f": [
+          707.107,
+          840.896675468229,
+          1000.0003094489522,
+          1189.2074830016165,
+          1414.214
+        ],
+        "db": [
+          2.393699797883544,
+          0.9013925408576051,
+          -0.7724649501671416,
+          -2.298614606122609,
+          -3.3847033244968614
+        ],
+        "phase": [
+          -104.91120591663584,
+          -106.7337102270947,
+          -108.47270440593388,
+          -110.71717322275123,
+          -110.1830017007439
+        ],
+        "crossings": [
+          {
+            "fc": 923.1445509649478,
+            "pm": 72.32982033640579,
+            "direction": "down"
+          }
+        ],
+        "fc": 923.1445509649478,
+        "pm": 72.32982033640579,
+        "gm_db": null,
+        "gm_scope": "仅测得频带；无相位交越不等于无限裕度"
+      },
+      "sha256": {
+        "Flyback.cir": "43bc66bc23a18bef3637e06a6d2e7b877709fe69460acd0c88dcb92671d56f04",
+        "analysis.inc": "3c98d092465886771abef5f291359a0341b9a3fbb42de9208325c33484a4358e",
+        "run.inc": "156c91b816a989b0166076390b4657bb2ff7742fe49dc34ea8dc04fb261486c3",
+        "parts.lib": "b23904fda8afb0f836e6d12c544518396147b51700f5517b2ae52cb5a434b744",
+        "qr_core.lib": "32618bb8b32ec274e7f0ea44f6c72d5918460f319cefa8d6d91b5b2b9af8d948",
+        "STB20N95K5_V2.LIB": "e45771b3f5a92a1be8990795942c4b92d0e002dad0b2ef2cb294a95f4dc65cbc",
+        "STPSC10H12G2Y-TR.LIB": "077c6b87ca3edd7aee2b4b9e31b6df42a440e302f1a822ff4210ff3b1d7c34cc",
+        "pcb_parasitics.inc": "5ccf9558791178e0d6267b9f0dbd97bca517242df8e86edcfce8bb727f89ee0c",
+        "Flyback.log": "879d67b596c30548919cfc40899285089850f02bc0120164ff36c9034f33421a",
+        "Flyback.fra_1.raw": "d17b0e0d899f9596dbba18186f71b2ad6367ac735e13201a41203eb19ca4b221"
+      }
+    },
+    "relative_check": {
+      "max_db_error": 0.4757025475799672,
+      "max_phase_error_deg": 3.6880608910921637,
+      "amplitude_pass": true,
+      "operating_point_pass": true,
+      "result_valid": true,
+      "phase_margin_pass": true,
+      "bandwidth_pass": true
+    },
+    "min_pm": 72.27600457288341
+  },
+  "442": {
+    "full": {
+      "vin_V": 442,
+      "output_W": 92,
+      "feedback_node": "V60_PRE",
+      "insertion": "R13 上端",
+      "network": {
+        "R15": "20k",
+        "C15": "120n",
+        "C16": "1.2n"
+      },
+      "comp_dynamic_resistance_ohm": 15000.0,
+      "sense_ohm": 0.47,
+      "board_sha256": "411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06",
+      "elapsed_s": 661.855041200004,
+      "delay_s": 0.01,
+      "amplitude_pp_V": 0.12,
+      "average_cycles": 80,
+      "pre_injection": {
+        "period_count": 156,
+        "f_sw_mean_Hz": 52390.35926551978,
+        "f_sw_min_Hz": 52350.513856830396,
+        "period_span_pct": 0.1477772629665319,
+        "j2_V": [
+          60.45690155029297,
+          60.53878402709961
+        ],
+        "comp_V": [
+          4.389851093292236,
+          4.395939826965332
+        ],
+        "vcc_V": [
+          13.692133903503418,
+          13.73745346069336
+        ],
+        "fault_peak": 0.0
+      },
+      "loop": {
+        "f": [
+          500.0,
+          594.6035575013606,
+          707.1067811865476,
+          840.8964152537145,
+          1000.0,
+          1189.2071150027211,
+          1414.213562373095,
+          1681.792830507429,
+          2000.0
+        ],
+        "db": [
+          6.860279079136521,
+          5.371347921439883,
+          3.741420789949755,
+          2.2327723826089017,
+          0.6695471634585144,
+          -0.8811475812471108,
+          -2.471435304373078,
+          -4.119365221081714,
+          -5.640004410867975
+        ],
+        "phase": [
+          -102.94891278143967,
+          -103.11056204232742,
+          -104.22912782944871,
+          -105.62840358856262,
+          -107.68103881931275,
+          -110.18219505185318,
+          -113.1109194167762,
+          -116.48111170430546,
+          -123.86624270712234
+        ],
+        "crossings": [
+          {
+            "fc": 1077.6906366185306,
+            "pm": 71.2390309967606,
+            "direction": "down"
+          }
+        ],
+        "fc": 1077.6906366185306,
+        "pm": 71.2390309967606,
+        "gm_db": null,
+        "gm_scope": "仅测得频带；无相位交越不等于无限裕度"
+      },
+      "sha256": {
+        "Flyback.cir": "2afcb285694896cd67d787c8e9e1433aafa76704ff870c32d4a2f28d9093e38e",
+        "analysis.inc": "3c98d092465886771abef5f291359a0341b9a3fbb42de9208325c33484a4358e",
+        "run.inc": "82987ab83fe68545591afb442cb789c99a194258c0b9386bcbde68768560206e",
+        "parts.lib": "b23904fda8afb0f836e6d12c544518396147b51700f5517b2ae52cb5a434b744",
+        "qr_core.lib": "32618bb8b32ec274e7f0ea44f6c72d5918460f319cefa8d6d91b5b2b9af8d948",
+        "STB20N95K5_V2.LIB": "e45771b3f5a92a1be8990795942c4b92d0e002dad0b2ef2cb294a95f4dc65cbc",
+        "STPSC10H12G2Y-TR.LIB": "077c6b87ca3edd7aee2b4b9e31b6df42a440e302f1a822ff4210ff3b1d7c34cc",
+        "pcb_parasitics.inc": "5ccf9558791178e0d6267b9f0dbd97bca517242df8e86edcfce8bb727f89ee0c",
+        "Flyback.log": "51aecb01076eb2ea2a91a9e405b2970eb1d536375b3ae3644b76bdee1f5e563f",
+        "Flyback.fra_1.raw": "aa7eca77c75ed2596946674a9b7cdbe586923a19f66779a3bea2557dbbda25d4"
+      }
+    },
+    "half": {
+      "vin_V": 442,
+      "output_W": 92,
+      "feedback_node": "V60_PRE",
+      "insertion": "R13 上端",
+      "network": {
+        "R15": "20k",
+        "C15": "120n",
+        "C16": "1.2n"
+      },
+      "comp_dynamic_resistance_ohm": 15000.0,
+      "sense_ohm": 0.47,
+      "board_sha256": "411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06",
+      "elapsed_s": 138.32893570000306,
+      "delay_s": 0.01,
+      "amplitude_pp_V": 0.06,
+      "average_cycles": 120,
+      "pre_injection": {
+        "period_count": 156,
+        "f_sw_mean_Hz": 52390.35926551978,
+        "f_sw_min_Hz": 52350.513856830396,
+        "period_span_pct": 0.1477772629665319,
+        "j2_V": [
+          60.45690155029297,
+          60.53878402709961
+        ],
+        "comp_V": [
+          4.389851093292236,
+          4.395939826965332
+        ],
+        "vcc_V": [
+          13.692133903503418,
+          13.73745346069336
+        ],
+        "fault_peak": 0.0
+      },
+      "loop": {
+        "f": [
+          840.896,
+          999.999506177328,
+          1189.2065277452862
+        ],
+        "db": [
+          2.258936705680684,
+          0.675455105454693,
+          -1.2124436354549333
+        ],
+        "phase": [
+          -105.8135604857557,
+          -107.60855000572832,
+          -114.3478063071192
+        ],
+        "crossings": [
+          {
+            "fc": 1063.9605391998496,
+            "pm": 69.98026925819634,
+            "direction": "down"
+          }
+        ],
+        "fc": 1063.9605391998496,
+        "pm": 69.98026925819634,
+        "gm_db": null,
+        "gm_scope": "仅测得频带；无相位交越不等于无限裕度"
+      },
+      "sha256": {
+        "Flyback.cir": "acbd9ec0b20aef2906aa2ddeef7c174cfd2c434c81bb6130ba29737bb3269be6",
+        "analysis.inc": "3c98d092465886771abef5f291359a0341b9a3fbb42de9208325c33484a4358e",
+        "run.inc": "82987ab83fe68545591afb442cb789c99a194258c0b9386bcbde68768560206e",
+        "parts.lib": "b23904fda8afb0f836e6d12c544518396147b51700f5517b2ae52cb5a434b744",
+        "qr_core.lib": "32618bb8b32ec274e7f0ea44f6c72d5918460f319cefa8d6d91b5b2b9af8d948",
+        "STB20N95K5_V2.LIB": "e45771b3f5a92a1be8990795942c4b92d0e002dad0b2ef2cb294a95f4dc65cbc",
+        "STPSC10H12G2Y-TR.LIB": "077c6b87ca3edd7aee2b4b9e31b6df42a440e302f1a822ff4210ff3b1d7c34cc",
+        "pcb_parasitics.inc": "5ccf9558791178e0d6267b9f0dbd97bca517242df8e86edcfce8bb727f89ee0c",
+        "Flyback.log": "c3aa92541da9ff630c191af51e84a2107040e70ed9b86dfb582d8bb62713a0fe",
+        "Flyback.fra_1.raw": "95c24d5a3f6c63dbea7930a8cfed645a88780d2a4373d8b051032689df250e85"
+      }
+    },
+    "relative_check": {
+      "max_db_error": 0.33130047328898327,
+      "max_phase_error_deg": 4.165618382917955,
+      "amplitude_pass": true,
+      "operating_point_pass": true,
+      "result_valid": true,
+      "phase_margin_pass": true,
+      "bandwidth_pass": true
+    },
+    "min_pm": 71.2390309967606,
+    "initial_half": {
+      "vin_V": 442,
+      "output_W": 92,
+      "feedback_node": "V60_PRE",
+      "insertion": "R13 上端",
+      "network": {
+        "R15": "20k",
+        "C15": "120n",
+        "C16": "1.2n"
+      },
+      "comp_dynamic_resistance_ohm": 15000.0,
+      "sense_ohm": 0.47,
+      "board_sha256": "411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06",
+      "elapsed_s": 117.72602030000417,
+      "delay_s": 0.01,
+      "amplitude_pp_V": 0.06,
+      "average_cycles": 80,
+      "pre_injection": {
+        "period_count": 156,
+        "f_sw_mean_Hz": 52390.35926551978,
+        "f_sw_min_Hz": 52350.513856830396,
+        "period_span_pct": 0.1477772629665319,
+        "j2_V": [
+          60.45690155029297,
+          60.53878402709961
+        ],
+        "comp_V": [
+          4.389851093292236,
+          4.395939826965332
+        ],
+        "vcc_V": [
+          13.692133903503418,
+          13.73745346069336
+        ],
+        "fault_peak": 0.0
+      },
+      "loop": {
+        "f": [
+          707.107,
+          1000.0003094489522,
+          1414.214
+        ],
+        "db": [
+          3.701716548900307,
+          1.6368005042477993,
+          -2.4647053258325933
+        ],
+        "phase": [
+          -104.39368840459305,
+          -108.075399210192,
+          -112.77789733324407
+        ],
+        "crossings": [
+          {
+            "fc": 1148.329749047362,
+            "pm": 70.04796044893956,
+            "direction": "down"
+          }
+        ],
+        "fc": 1148.329749047362,
+        "pm": 70.04796044893956,
+        "gm_db": null,
+        "gm_scope": "仅测得频带；无相位交越不等于无限裕度"
+      },
+      "sha256": {
+        "Flyback.cir": "ef7a99fc86f2c3a5510c5ce2dc780ec3809522ae637f53506d5277e39cbf9721",
+        "analysis.inc": "3c98d092465886771abef5f291359a0341b9a3fbb42de9208325c33484a4358e",
+        "run.inc": "82987ab83fe68545591afb442cb789c99a194258c0b9386bcbde68768560206e",
+        "parts.lib": "b23904fda8afb0f836e6d12c544518396147b51700f5517b2ae52cb5a434b744",
+        "qr_core.lib": "32618bb8b32ec274e7f0ea44f6c72d5918460f319cefa8d6d91b5b2b9af8d948",
+        "STB20N95K5_V2.LIB": "e45771b3f5a92a1be8990795942c4b92d0e002dad0b2ef2cb294a95f4dc65cbc",
+        "STPSC10H12G2Y-TR.LIB": "077c6b87ca3edd7aee2b4b9e31b6df42a440e302f1a822ff4210ff3b1d7c34cc",
+        "pcb_parasitics.inc": "5ccf9558791178e0d6267b9f0dbd97bca517242df8e86edcfce8bb727f89ee0c",
+        "Flyback.log": "f7f8eb8d39ee4bf8bcfb260bac0a013d84ab1a0b857b62a57c6df28de727945d",
+        "Flyback.fra_1.raw": "cd3cbe1422b127f9154f9eddf331ecbf64f2866b6066ab8202cbdc41d5a050a1"
+      }
+    }
+  }
+}

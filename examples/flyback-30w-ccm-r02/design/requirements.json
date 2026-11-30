@@ -1,0 +1,67 @@
+{
+  "title": "30 W CCM 反激 · 12 V 辅助供电",
+  "input": {
+    "kind": "DC",
+    "limits_V": [
+      20,
+      30
+    ],
+    "point": "J1/PGND"
+  },
+  "main": {
+    "voltage_V": 30,
+    "maximum_power_W": 30,
+    "minimum_power_W": 2,
+    "point": "J2/SGND",
+    "feedback_point": "VOUT_CAP/SGND",
+    "diagnostic_band_V": [
+      28.5,
+      31.5
+    ]
+  },
+  "auxiliary": {
+    "nominal_V": 12,
+    "target_band_V": [
+      10.8,
+      13.2
+    ],
+    "point": "AUX12/PGND",
+    "external_port": false,
+    "dummy_load_ohm": 480,
+    "dummy_power_W_at_12V": 0.3,
+    "chip": "MP6005GK-Z",
+    "native_equivalent_W": 0.4,
+    "vcc_operating_upper_V": 16
+  },
+  "feedback": {
+    "type": "TL431 快车道",
+    "compensation": "二型",
+    "setpoint_V": 2.495,
+    "reference_note": "调节主路防反前电容端，LED 取自主路电容端。"
+  },
+  "switching_frequency_Hz": 250000,
+  "comparison": {
+    "phase_margin_degrees_strictly_above": 45,
+    "temperature_rise_K": 40,
+    "load_step_low_fraction": 0.1,
+    "load_step_high_fraction": 0.9,
+    "q1_peak_limit_V": 127.5,
+    "main_rectifier_peak_limit_V": 170
+  },
+  "efficiency_status": "记录实测／计算值，项目负责人未设置效率验收门槛。",
+  "source": {
+    "file": "原算例-40W_CCM_3OUT_FLYBACK.json",
+    "sha256": "5952f56dc5c280fdb949cfc17cc2ad999640a53eb4986ca309f69eb6feb1e8a2"
+  },
+  "conditions_note": "主端动态 ±5%、AUX12 ±10% 与温升 40 K 作为工程对照。样机、绝缘等级、机械安装和产品正式验收值另行登记。",
+  "criterion_changes": [
+    {
+      "item": "效率",
+      "previous": "原算例设计目标 ≥ 92%",
+      "current": "记录项",
+      "authority": "项目负责人",
+      "date": "2026-11-30",
+      "reason": "效率目标不用管"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+QR 92W 60V - L6565 auxiliary biased SMD PCB
+.include qr_core.lib
+.include parts.lib
+.include STB20N95K5_V2.LIB
+.include STPSC10H12G2Y-TR.LIB
+.temp 80
+.include pcb_parasitics.inc
+.include run.inc
+* Input DC reaches specified Vin in 20 ms. VIN/aux VCC both initially off.
+VIN HV_INPUT 0 {VIN}
+VS_D1 HV_INPUT start_d1 0
+D1 start_d1 HV_BUS STTH3R06S_fit
+C1 HV_BUS 0 10u Rser=.0042
+C2 HV_BUS 0 10u Rser=.0042
+LPCB_P HV_BUS p_dot {max(1p,PCB_P_L*PCB_SCALE)} Rser={max(1u,PCB_P_R*PCB_SCALE)}
+VTP p_dot p_dot_s 0
+LP p_dot_s drain 800u Rser=.428134
+VQ drain drain_in 0
+XQ1 drain_in gate source STB20N95K5_V2
+LPCB_SRC source sense {max(1p,PCB_SRC_L*PCB_SCALE)} Rser={max(1u,PCB_SRC_R*PCB_SCALE)}
+R5 sense 0 {RCS}
+R8 sense CS 470
+C12 CS 0 390p
+LPCB_GATE GD gdrv {max(1p,PCB_GATE_L*PCB_SCALE)} Rser={max(1u,PCB_GATE_R*PCB_SCALE)}
+R6 gdrv gate 10
+R7 gate source 100k
+CPCB_SW drain 0 {max(1f,PCB_SW_GND_C*PCB_SCALE)}
+LPCB_CLAMP drain drainclamp {max(1p,PCB_CLAMP_L*PCB_SCALE)} Rser={max(1u,PCB_CLAMP_R*PCB_SCALE)}
+VS_D2 drainclamp start_d2 0
+D2 start_d2 CLAMP US3M_fit
+R1 CLAMP rcd1 {if(RCD_EACH>0,RCD_EACH,9.1k*RCD_RATIO)}
+R2 rcd1 rcd2 {if(RCD_EACH>0,RCD_EACH,10k*RCD_RATIO)}
+R3 rcd2 rcd3 {if(RCD_EACH>0,RCD_EACH,9.1k*RCD_RATIO)}
+R4 rcd3 HV_BUS {if(RCD_EACH>0,RCD_EACH,10k*RCD_RATIO)}
+R24 CLAMP rcd1 {RCD_EACH}
+R25 rcd1 rcd2 {RCD_EACH}
+R26 rcd2 rcd3 {RCD_EACH}
+R27 rcd3 HV_BUS {RCD_EACH}
+C3 CLAMP HV_BUS {CRCD} Rser=.01
+
+* T1 windings, dotted P pad6, OUT1 pad12, AUX pad2. Secondary reference via leakage only.
+V_REF SGND 0 0
+VTS SGND s_dot_s 0
+LS1 s_dot_s wind_main 200u Rser=.083796
+LPCB_MAIN wind_main RECT_MAIN {max(1p,PCB_MAIN_L*PCB_SCALE)} Rser={max(1u,PCB_MAIN_R*PCB_SCALE)}
+CPCB_RECT RECT_MAIN SGND {max(1f,PCB_RECT_GND_C*PCB_SCALE)}
+VS_D3 RECT_MAIN start_d3 0
+XD3 start_d3 V60_PRE STPSC10H12G2Y-TR
+C4 V60_PRE SGND 220u Rser=.034
+C5 V60_PRE SGND 220u Rser=.034
+C6 V60_PRE SGND 10u Rser=.0109
+VS_D5 V60_PRE start_d5 0
+D5 start_d5 OUT60 STPST10H100SB_fit temp={TD}
+BOUT OUT60 SGND I=V(OUT60,SGND)*(LOAD_A+(LOAD_B-LOAD_A)*limit((time-TSTEP)/1u,0,1))/39.1304347826
+
+VTA 0 a_dot_s 0
+LS2 a_dot_s wind_aux 10.888888889u Rser=.244606
+LPCB_AUX wind_aux AUX_AC {max(1p,PCB_AUX_L*PCB_SCALE)} Rser={max(1u,PCB_AUX_R*PCB_SCALE)}
+VS_D4 AUX_AC start_d4 0
+D4 start_d4 AUX_RECT US1D_fit
+R23 AUX_RECT VCC 22
+Kp1 LP LS1 .994987437107
+Kp2 LP LS2 .994987437107
+K12 LS1 LS2 .994987437107
+
+* Connection from HV bus charges real reservoir while L6565 in UVLO.
+R19 HV_BUS boot1 82k
+R20 boot1 boot2 82k
+R21 boot2 boot3 82k
+R22 boot3 VCC 82k
+C10 VCC 0 100u Rser=.030
+B_C10LEAK VCC 0 I=25u*limit(V(VCC),0,1)
+C11 VCC 0 100n Rser=.01
+VS_D9 vcc start_d9 0
+D9 0 start_d9 ZENER16_fit
+VS_IC VCC VCC_IC 0
+R16 AUX_AC ZCD 33k
+C_ZCD ZCD 0 {CZCD}
+I_ZD_UP 0 ZCD 8u
+VZ_H zh 0 5.18
+VZ_L zl 0 .68
+D_ZH ZCD zh ZCD_CLAMP
+D_ZL zl ZCD ZCD_CLAMP
+XU1 VCC_IC COMP CS ZCD GD ACTIVE 0 QR_CORE UVON={UVON} UVOFF={UVOFF} ICRUN={ICCRUN} CS0={I_MAX_CS} ZD={ZDELAY}
+
+* Exact external TL431 compensation / optical current path.
+R9 V60_PRE bias1 2k
+R10 bias1 bias2 2k
+R11 bias2 BIAS12 2k
+VS_D7 BIAS12 start_d7 0
+D7 SGND start_d7 ZENER12_fit
+C14 BIAS12 SGND 100n
+R12 BIAS12 opt_a 1.3k
+VS_LED opt_a start_led 0
+DLED start_led TL_K OPTO_LED
+R13 FB_SENSE TL_REF 58.2k
+R14 TL_REF SGND 2.49k
+R15 TL_K compz 20k
+C15 compz TL_REF 120n
+C16 TL_K TL_REF 1.2n
+Btl TL_K SGND I=limit((V(TL_REF,SGND)-2.495)*2,0,20m)*limit((V(TL_K,SGND)-1.8)/.55,0,1)
+Rk TL_K SGND 1G
+Bopt COMP 0 I={CTR}*max(0,V(led_filtered))*limit(V(COMP)/.25,0,1)
+Biled led_buf 0 V=I(VS_LED)
+C13 COMP 0 1n
+Rled led_buf led_filtered 1k
+Cled led_filtered 0 5n
+
+.ic V(VCC)=13.9 V(V60_PRE)=60.8 V(OUT60)=60.4 V(CLAMP)={VIN+190} V(HV_BUS)={VIN-.8} V(BIAS12)=12 V(TL_K)=7.43 V(compz)=7.43 V(TL_REF)=2.4963 V(led_filtered)=2.59m V(COMP)=4.7
+@1 V60_PRE FB_SENSE fstart=707.107 fend=1414.21 oct=4 delay=0.01 pp0=0.06 tavgmin=0.0016 tsettle=0.0012 nmax=1
+.include analysis.inc
+.end
+
+
+
+
+
+

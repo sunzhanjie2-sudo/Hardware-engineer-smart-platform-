@@ -1,0 +1,13 @@
+{
+  "kind": "feedback",
+  "board_sha256": "填写本版 PCB SHA-256",
+  "source_file": "first-article.pdf",
+  "recorded_at": "填写检验时间",
+  "operator": "填写检验人",
+  "ticket": "填写可追踪的编号",
+  "sample": "填写样机序列号",
+  "lot": "填写制造批次",
+  "event": "first_article",
+  "state": "closed",
+  "description": "填写检验结果、处置和复测结论"
+}

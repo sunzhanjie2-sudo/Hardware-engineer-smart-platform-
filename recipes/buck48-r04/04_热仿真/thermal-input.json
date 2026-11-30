@@ -1,0 +1,105 @@
+{
+  "ambient_C": 40.0,
+  "sources": [
+    "U1",
+    "L1",
+    "D1",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "shadow_refs": [
+    "U1",
+    "L1",
+    "D1",
+    "C1",
+    "C2",
+    "C3",
+    "C6",
+    "C7"
+  ],
+  "loss_basis": {
+    "U1": "48 V / 20 W behavioral switching loss. Warm budget 0.390 W covers ~0.379 W in the elevated RDS, reduced capacitance and high loop corner. Upper 0.490 W varies switching and device-loss uncertainty.",
+    "L1": "0.860 A rms hot corner, 0.11 ohm max at 20 C, copper scaled to 80 C yields 0.101 W DC. Core/AC winding estimates add 0.050 W nominal or 0.120 W sensitivity. Obtain vendor AC-loss curve or verify by calorimetry.",
+    "D1": "Nexperia PMEG10010ELR fitted. Junction-to-cathode land 18 K/W maximum per Table 6. ~0.00147 W hot switching result, 0.003 W warm budget and 0.030 W upper with additional reverse leakage reserve.",
+    "capacitors": "C1 0.0534 A rms at 0.7 ohm; C2/C3 (0.267/0.271 A) at 5 milliohm; C4 0.194 A at 25 milliohm; C6/C7 0.107 A at 8 milliohm. Warm heat rounded up; C5 budget covers bootstrap charging. Upper case covers variation in current sharing.",
+    "feedback": "R2 (24 V - 1 V)^2 / 104 kohm; R3 (1 V)^2 / 4.53 kohm; R1 RT pin ~1 V design estimate.",
+    "pcb_spread": "Budget for PCB copper, connections and remaining loss. Distributed across board faces. DNP R5/C9 ignored as unpopulated."
+  },
+  "loss_scenarios_W": {
+    "warm": {
+      "U1": 0.39,
+      "L1": 0.151,
+      "D1": 0.003,
+      "C1": 0.0021,
+      "C2": 0.00038,
+      "C3": 0.00038,
+      "C4": 0.001,
+      "C5": 0.001,
+      "C6": 0.0001,
+      "C7": 0.0001,
+      "C8": 2e-05,
+      "R1": 2e-05,
+      "R2": 0.00509,
+      "R3": 0.00022,
+      "pcb_spread": 0.015
+    },
+    "upper": {
+      "U1": 0.49,
+      "L1": 0.221,
+      "D1": 0.03,
+      "C1": 0.006,
+      "C2": 0.003,
+      "C3": 0.003,
+      "C4": 0.002,
+      "C5": 0.002,
+      "C6": 0.0004,
+      "C7": 0.0004,
+      "C8": 0.0002,
+      "R1": 2e-05,
+      "R2": 0.00509,
+      "R3": 0.00022,
+      "pcb_spread": 0.02
+    }
+  },
+  "cases": {
+    "warm_h8": {
+      "losses": "warm",
+      "h_W_m2K": 8,
+      "emissivity": 0,
+      "inductor_winding_pad_K_W": 35
+    },
+    "warm_h5": {
+      "losses": "warm",
+      "h_W_m2K": 5,
+      "emissivity": 0,
+      "inductor_winding_pad_K_W": 35
+    },
+    "upper_h8": {
+      "losses": "upper",
+      "h_W_m2K": 8,
+      "emissivity": 0,
+      "inductor_winding_pad_K_W": 65
+    },
+    "upper_h5": {
+      "losses": "upper",
+      "h_W_m2K": 5,
+      "emissivity": 0,
+      "inductor_winding_pad_K_W": 65
+    },
+    "upper_h5_radiating": {
+      "losses": "upper",
+      "h_W_m2K": 5,
+      "emissivity": 0.8,
+      "inductor_winding_pad_K_W": 65
+    }
+  }
+}

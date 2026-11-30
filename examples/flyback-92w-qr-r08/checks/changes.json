@@ -1,0 +1,35 @@
+{
+  "revision": "r08",
+  "board_sha256": "411bcd6c8b705a3de4179dbf2c4934dabc460eeebae6b9852d9f6a2ea206cd06",
+  "source_board_sha256": "5669d9bae61dce32bda443b92e5ff8c506096e9e34a392b141665ce9b68106c1",
+  "changes": [
+    {
+      "ref": "R15",
+      "old_value": "68k",
+      "value": "20k",
+      "mpn": "RC0805FR-0720KL"
+    },
+    {
+      "ref": "C15",
+      "old_value": "22n",
+      "value": "120n",
+      "mpn": "C0805C124K5RACTU"
+    },
+    {
+      "ref": "C16",
+      "old_value": "330p",
+      "value": "1.2n",
+      "mpn": "GRM2165C1H122JA01D"
+    }
+  ],
+  "checked": [
+    "ERC",
+    "DRC",
+    "网表连通性",
+    "焊盘与走线",
+    "寄生",
+    "热几何"
+  ],
+  "unchanged_copper_and_connections": true,
+  "extracted_config_sha256": "bfba99ce18f535a5a3476809b67c12c0ae11c6186b9cecbefca1e6bce1091e15"
+}

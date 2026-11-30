@@ -1,0 +1,11 @@
+{
+  "hot_vin": ["C4.1", "U1.3"],
+  "hot_gnd": ["U1.1", "C4.2"],
+  "sw": ["U1.8", "L1.1"],
+  "out": ["L1.2", "C6.1"],
+  "ret": ["C6.2", "C4.2"],
+  "out_direct": ["L1.2", "J2.1"],
+  "output_ls_return": ["C6.2", "U1.1"],
+  "output_return_direct": ["J2.2", "U1.1"],
+  "input_source_direct": ["J1.1", "U1.3"]
+}

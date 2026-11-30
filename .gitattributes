@@ -1,0 +1,10 @@
+# Keep evidence-sensitive KiCad/deck bytes and the embedded report template stable across checkouts.
+* whitespace=cr-at-eol
+*.kicad_* -text
+*.cir -text
+*.inc -text
+*.lib -text
+*.step binary
+*.html -text
+*.png binary
+*.pdf binary

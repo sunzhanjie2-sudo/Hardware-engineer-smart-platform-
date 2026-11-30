@@ -1,0 +1,20 @@
+{
+  "kind": "bench",
+  "board_sha256": "填写本次运行 design 阶段记录的 PCB SHA-256",
+  "source_file": "scope.csv",
+  "requirement": "OUT-RIPPLE",
+  "sample": "填写样机序列号",
+  "operator": "填写采集人",
+  "recorded_at": "填写实际采集时间",
+  "instrument": "填写示波器型号和编号",
+  "probe": "填写探头型号、倍率和接法",
+  "firmware": "本版无 MCU",
+  "point": "J2 的 +24 V 对 GND",
+  "condition": "48 V DC 输入，额定输出 20 W，稳态，20 MHz 带宽",
+  "bandwidth_Hz": 20000000,
+  "time_column": "Time_s",
+  "channel": "CH1_V",
+  "raw_unit": "V",
+  "statistic": "pp",
+  "window_s": [0.0056, 0.00595]
+}

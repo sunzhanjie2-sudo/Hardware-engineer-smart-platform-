@@ -1,0 +1,45 @@
+{
+  "schema": "hwflow.product.v1",
+  "template": "kicad",
+  "design": "bound",
+  "rails": [
+    {"id": "3V3", "voltage_V": 3.3, "local_W": 0.165, "capacity_W": 0.33, "basis": "软件接口验证用负载预算"}
+  ],
+  "budgets": [
+    {"id": "ADC总误差", "unit": "%FS", "limit": 1, "allocations": {"分压与基准": 0.4, "采样链": 0.3, "转换": 0.2}}
+  ],
+  "interfaces": [
+    {"connector": "J3", "pins": {"34": "PA0"}, "role": "STM32H7 DevEBox 载板采样接口"},
+    {"connector": "J2", "pins": {"20": "PA8"}, "role": "定时器输出接口"}
+  ],
+  "parts": {},
+  "spice": {
+    "deck": "divider-reference.cir",
+    "files": ["divider-reference.cir"],
+    "measures": {"REF": {"meas": "Vmid", "point": "OUT/GND", "case": "10 V", "unit": "V"}}
+  },
+  "elmer": {
+    "sif": "thermal-reference/heat.sif",
+    "files": ["thermal-reference/heat.sif", "thermal-reference/mesh/mesh.header", "thermal-reference/mesh/mesh.nodes",
+              "thermal-reference/mesh/mesh.elements", "thermal-reference/mesh/mesh.boundary"],
+    "outputs": ["mesh/heat.result"]
+  },
+  "mechanical": {},
+  "firmware": {
+    "pins": [
+      {"signal": "ADC_IN", "port": "PA0", "ref": "J3", "pin": "34", "net": "PA0"},
+      {"signal": "PWM_OUT", "port": "PA8", "ref": "J2", "pin": "20", "net": "PA8"}
+    ],
+    "timer_Hz": 20000000,
+    "pwm_Hz": 20000,
+    "adc_trigger_us": 12,
+    "settle_us": 8,
+    "conversion_us": 3.2,
+    "adc_bits": 12,
+    "adc_ref_V": 3.3,
+    "protection_input_V": 1.65,
+    "compile_contract": true
+  },
+  "fabrication": {},
+  "qualification": []
+}
