@@ -8,3 +8,4 @@
 *.html -text
 *.png binary
 *.pdf binary
+examples/*/design/primary-loop/*.json -text

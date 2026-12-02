@@ -322,6 +322,27 @@ def registered_dir(flow,revision):
     return flow.library.root/'板级工程报告'/str(info['project'])/str(revision)
 
 
+def local_receipt(info, receipt):
+    """Rebase older absolute archive paths after a project move, using the original digests."""
+    root = Path(info["root"]).resolve()
+    local = dict(receipt)
+    for kind in ("report", "package"):
+        original = Path(receipt[kind])
+        resolved = original.resolve()
+        if resolved.is_file() and resolved.is_relative_to(root):
+            local[kind] = str(resolved)
+            continue
+        parts = original.parts[1:] if original.anchor else original.parts
+        if not resolved.is_relative_to(root):
+            local[kind] = str(root / original.name)
+        for i in range(len(parts)):
+            candidate = root.joinpath(*parts[i:]).resolve()
+            if candidate.is_relative_to(root) and candidate.is_file() and sha256(candidate)==receipt[kind+"_sha256"]:
+                local[kind] = str(candidate)
+                break
+    return local
+
+
 def report_name(info):
     safe=re.sub(r'[<>:"/\\|?*\x00-\x1f]',"_",info["project_name"]+"（"+info["code"]+"）")[:100]
     return safe+"工程验证报告.html"
@@ -329,6 +350,7 @@ def report_name(info):
 
 def register_board_report(flow,revision,report,package):
     """Index an independently verified board package without manufacturing a flow or bench result."""
+    from project_versions import archive_event
     info=flow.revision(revision);report=Path(report).resolve();package=Path(package).resolve()
     if not all(f.is_relative_to(Path(info['root']).resolve()) for f in (report,package)):
         raise ValueError('板级报告及验证包必须位于本项目中。')
@@ -343,8 +365,11 @@ def register_board_report(flow,revision,report,package):
                report_sha256=sha256(report),package_sha256=sha256(package))
     folder=registered_dir(flow,revision)
     for existing in folder.glob('*.json'):
-        old=read(existing)
-        if all(old.get(k)==v for k,v in entry.items()):return old
+        old=local_receipt(info,read(existing))
+        if (all(old.get(k) == v for k, v in entry.items() if k not in ("report", "package"))
+                and all(Path(old[k]).resolve() == Path(entry[k]) for k in ("report", "package"))):
+            archive_event(flow,revision,old)
+            return old
     from product_flow import profile
     from power_workflow import GUIDE,enabled
     if enabled(profile(flow,revision)):
@@ -354,17 +379,37 @@ def register_board_report(flow,revision,report,package):
         entry.update(template_version=audit["template_version"],report_complete=audit["complete"])
     entry['run']=run_id();write(folder/(entry['run']+'.json'),entry)
     flow.library.associate(info['project'],[(REPORT_GROUP,report),(REPORT_GROUP,package)])
+    archive_event(flow,revision,entry)
     return entry
 
 
 def export(flow,*,revision=None,project=None,run=None,output=None):
+    if run is None and (revision is None) != (project is None):
+        from current_delivery import current
+        if revision is not None:
+            info = flow.revision(revision)
+            owner, root = info["project"], info["root"]
+        else:
+            record = flow.library.db.execute("SELECT path FROM projects WHERE id=?", (project,)).fetchone()
+            owner, root = project, record["path"] if record else None
+        entry = current(root, owner) if root else None
+        if entry and (revision is None or entry["revision_id"] == revision):
+            entry = current(root, owner, verify=True)
+            source = Path(entry["report"])
+            details = flow.revision(entry["revision_id"])
+            if output is None or Path(output).resolve() == source.resolve():
+                return {**entry, "project": details["project_name"], "bytes": source.stat().st_size,
+                        "production_ready": False}
+            if Path(output).resolve().is_relative_to(Path(entry["folder"]).resolve()):
+                raise ValueError("另存的 HTML 请选择当前版目录之外的位置。")
+            return save_export(flow, details, "当前版", source.read_bytes(), output, False)
     selected=select_run(flow,revision=revision,project=project,run=run,allow_empty=True)
     revisions=[revision] if revision is not None else [item['id'] for item in flow.acceptance.revisions(project)]
     candidates=[(p,rev) for rev in revisions for p in registered_dir(flow,rev).glob('*.json') if run is None or p.stem==run]
     if candidates:
         candidate,rev=max(candidates,key=lambda item:item[0].stem)
         if selected is None or candidate.stem>selected[0].name:
-            card=read(candidate);source=Path(card['report']);info=flow.revision(rev)
+            info=flow.revision(rev);card=local_receipt(info,read(candidate));source=Path(card['report'])
             if (card['revision']!=rev or card['run']!=candidate.stem or sha256(source)!=card['report_sha256']
                     or sha256(Path(card['package']))!=card['package_sha256']):raise ValueError('已登记板级报告或验证包发生变化。')
             if output is None:return dict(report=str(source),project=info['project_name'],revision=info['code'],run=card['run'],
@@ -408,6 +453,10 @@ def save_export(flow,info,run,content,output,production_ready):
     filename=report_name(info) if b'name="hwflow-power-template"' in content[:1024] else safe+"项目报告.html"
     target=(flow.library.root/"项目报告"/str(info["project"])/run/filename if default else Path(output)).resolve()
     if target.suffix.lower()!=".html":raise ValueError("请选择 .html 文件。")
+    if output and info.get("root"):
+        from current_delivery import CURRENT
+        if target.is_relative_to((Path(info["root"]) / CURRENT).resolve()):
+            raise ValueError("请通过发布已完成版更新当前交付。")
     if target.is_relative_to((flow.library.root/"产品流程").resolve()):
         raise ValueError("请将导出文件保存在冻结运行目录之外。")
     target.parent.mkdir(parents=True,exist_ok=True)

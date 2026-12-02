@@ -86,6 +86,28 @@ class FixedReportTests(unittest.TestCase):
         write(data,self.data)
         self.assertEqual(self.cli("--input",data),2)
 
+    def test_template_sidebar_and_legacy_rendering(self):
+        legacy=report.guide_for_version(self.guide,"1.0")
+        older={**self.data,"template_version":"1.0"}
+        old_html,old_audit=report.render(legacy,older,self.root)
+        self.assertEqual(report.verify_html(old_html,self.guide),old_audit)
+        self.assertNotIn('id="report-sidebar"',old_html)
+        rendered,audit=report.render(self.guide,older,self.root)
+        template=workflow.report_template(self.guide)
+        for html in (rendered,template):
+            mark=report.Markup()
+            mark.feed(html)
+            self.assertEqual(mark.tocs,[("report-toc",True)])
+            self.assertEqual(mark.links,["#"+p["id"] for p in self.guide["report_sections"]])
+            self.assertEqual(len(mark.nav_scripts),1)
+            self.assertLess(html.index('<aside'),html.index('<main'))
+        self.assertEqual(audit["template_version"],"1.1")
+        self.assertEqual(audit["counts"],old_audit["counts"])
+        with self.assertRaisesRegex(ValueError,"左侧章节导航"):
+            report.verify_html(rendered.replace('id="report-sidebar"','id="moved-sidebar"',1),self.guide)
+        with self.assertRaisesRegex(ValueError,"左侧章节导航"):
+            report.verify_html(rendered.replace('<script id="report-navigation">','<script id="report-navigation"> ',1),self.guide)
+
     def test_evidence_identity_and_receipt(self):
         self.data["sections"]["heat"]["figures"]["8-1b"]["coordinates"]="底视"
         with self.assertRaisesRegex(ValueError,"坐标"):report.render(self.guide,self.data,self.root)
@@ -145,6 +167,265 @@ class FixedReportTests(unittest.TestCase):
         finally:
             dialog.close()
             app.processEvents()
+
+    def delivery_project(self):
+        from hub import Library
+        from engineering import Engineering
+        from acceptance import Acceptance
+        self.lib = Library(self.root / "平台数据", self.root)
+        self.addCleanup(self.lib.db.close)
+        self.ledger = Acceptance(self.lib.db)
+        self.flow = Engineering(self.lib, self.ledger)
+        self.owner = self.lib.add_project("格式回归")
+        self.home = Path(self.lib.projects()[0]["path"])
+
+    def delivery_candidate(self, code):
+        from current_delivery import REPORT
+        rev = self.ledger.new_revision(self.owner, code)
+        cad = self.home / "改版" / code / "电源.kicad_pro"
+        cad.parent.mkdir(parents=True)
+        cad.write_text("{}", encoding="utf-8")
+        cad.with_suffix(".kicad_sch").write_text("(kicad_sch)", encoding="utf-8")
+        board = cad.with_suffix(".kicad_pcb")
+        board.write_text(f'(kicad_pcb (version "{code}"))', encoding="utf-8")
+        self.flow.bind(rev, cad)
+        ref = dict(revision=code, board_sha256=sha256(board))
+        self.data.update(ref)
+        self.data["joint"].update(ref)
+        receipt = self.root / "receipt.json"
+        write(receipt, {**read(receipt), **ref})
+        self.data["evidence"]["receipt"]["sha256"] = sha256(receipt)
+        data, html = self.root / "report.json", self.root / REPORT
+        write(data, self.data)
+        report.render_file(self.guide, data, html)
+        return rev, cad, html, data
+
+    def test_current_replaces_whole_delivery_and_rejects_incomplete_or_unrelated_inputs(self):
+        from current_delivery import publish, current, CURRENT, CARD, CONTROL, make_evidence
+        from project_report import export
+        self.delivery_project()
+        rev1, cad1, html, data = self.delivery_candidate("A01")
+        cad1.with_suffix(".kicad_dru").write_text("(version 1)", encoding="utf-8")
+        first = publish(self.flow, rev1, html, data)
+        live = self.home / CURRENT
+        self.assertEqual(first["folder"], str(live))
+        self.assertTrue(Path(first["cad"]).with_suffix(".kicad_dru").is_file())
+        first_hash = sha256(live / CARD)
+        # A changed working board must not alter the delivered snapshot.
+        cad1.with_suffix(".kicad_pcb").write_text("edited", encoding="utf-8")
+        self.assertEqual(current(self.home, self.owner, verify=True), first)
+        old_evidence = self.root / "old.zip"
+        make_evidence(data, old_evidence)
+        rev2, _, html, data = self.delivery_candidate("A02")
+        with self.assertRaisesRegex(ValueError, "不一致"):
+            publish(self.flow, rev2, html, old_evidence)
+        self.data["checks"][0]["maximum"] = 900
+        write(data, self.data)
+        report.render_file(self.guide, data, html)
+        with self.assertRaisesRegex(ValueError, "待关闭"):
+            publish(self.flow, rev2, html, data, initial_review=True)
+        self.assertEqual(sha256(live / CARD), first_hash)
+        self.data["checks"][0]["maximum"] = 1100
+        write(data, self.data)
+        report.render_file(self.guide, data, html)
+        rename = Path.rename
+        def fail_install(path, destination):
+            if path.name == CURRENT and path.parent.parent == self.home / CONTROL:
+                raise PermissionError("文件占用")
+            return rename(path, destination)
+        with patch.object(Path, "rename", fail_install), self.assertRaises(PermissionError):
+            publish(self.flow, rev2, html, data)
+        self.assertEqual(current(self.home, self.owner, verify=True), first)
+        second = publish(self.flow, rev2, html, data)
+        self.assertEqual(first["report"], second["report"])
+        self.assertFalse(Path(second["cad"]).with_suffix(".kicad_dru").exists())
+        self.assertEqual(export(self.flow, project=self.owner)["revision"], "A02")
+        self.assertEqual(publish(self.flow, rev2, html, data), second)
+        with self.assertRaisesRegex(ValueError, "早于"):
+            publish(self.flow, rev1, html, data)
+        live.rename(self.home / CONTROL / "替换前")
+        self.assertEqual(current(self.home, self.owner, verify=True), second)
+
+    def test_layout_update_preserves_evidence_and_board_and_can_be_retried(self):
+        from current_delivery import CARD,CURRENT,REPORT,EVIDENCE,publish,refresh_report_layout
+        from project_versions import FOLDER,JSON
+        self.delivery_project()
+        rev,cad,html,source=self.delivery_candidate("A01")
+        legacy=report.guide_for_version(self.guide,"1.0")
+        self.data["template_version"]="1.0"
+        self.data["checks"][0]["maximum"]=900
+        write(source,self.data)
+        report.render_file(legacy,source,html)
+        first=publish(self.flow,rev,html,source,initial_review=True)
+        folder=self.home/CURRENT
+        before=read(folder/CARD)
+        self.assertFalse(first["complete"])
+        cad.with_suffix(".kicad_pcb").write_text("new revision in progress",encoding="utf-8")
+        result=refresh_report_layout(self.flow,rev)
+        after=read(folder/CARD)
+        self.assertEqual(after["template_version"],"1.1")
+        self.assertEqual(result["board_sha256"],first["board_sha256"])
+        self.assertEqual(after["files"][EVIDENCE],before["files"][EVIDENCE])
+        self.assertEqual({p for p,h in after["files"].items() if before["files"][p]!=h},{REPORT})
+        self.assertEqual(after["publication"]["diff"]["修改"],[REPORT])
+        self.assertFalse(result["complete"])
+        self.assertEqual(refresh_report_layout(self.flow,rev),result)
+        self.assertEqual(after,read(folder/CARD))
+        changes=read(self.home/FOLDER/JSON)["changes"]
+        self.assertEqual([e["key"] for e in changes].count(after["publication"]["key"]),1)
+
+    def test_stackup_enrichment_of_a_draft_keeps_engineering_evidence_and_is_idempotent(self):
+        from current_delivery import add_current_stackup, make_evidence, publish, CARD, CURRENT, REPORT, EVIDENCE
+        from pcb_stackup import SCHEMA
+        from project_versions import FOLDER, JSON
+        from zipfile import ZipFile
+        self.delivery_project()
+        rev,cad,html,data = self.delivery_candidate("A01")
+        self.data["checks"][0]["maximum"] = 900
+        write(data,self.data)
+        report.render_file(self.guide,data,html)
+        source=self.root/"original.zip"
+        make_evidence(data, source)
+        with ZipFile(source,"a") as archive:
+            archive.writestr("未在报告引用的原始证据.bin",b"source")
+        original=publish(self.flow,rev,html,source,initial_review=True)
+        old_audit=report.verify_html(html.read_text(encoding="utf-8"),self.guide)
+        live=self.home/CURRENT
+        digest=original["board_sha256"]
+        self.assertFalse(original["complete"])
+        model=dict(schema=SCHEMA,board_sha256=digest,size_mm=[10,6],nominal_mm=1.6,
+                   outline=[[[0,0],[10,0],[10,6],[0,6]]],paths=["M0,0 10,0 10,6 0,6Z"],
+                   layers=[dict(kind="copper",name="F.Cu",type="copper",material="",thickness_mm=None,shape=0)])
+        cad.with_suffix(".kicad_pcb").write_text("new working design",encoding="utf-8")
+        with patch("pcb_stackup.from_board",return_value=dict(model,board_sha256="0"*64)):
+            with self.assertRaisesRegex(ValueError,"图板与交付摘要"):
+                add_current_stackup(self.flow,rev)
+        self.assertEqual(sha256(live/REPORT),original["sha256"])
+        with patch("pcb_stackup.from_board",return_value=model) as derive:
+            upgraded=add_current_stackup(self.flow,rev)
+            self.assertEqual(derive.call_args.args[2],Path(original["cad"]).with_suffix(".kicad_pcb"))
+            first=sha256(live/CARD)
+            again=add_current_stackup(self.flow,rev)
+            self.assertEqual(again,upgraded)
+            self.assertEqual(sha256(live/CARD),first)
+            derive.assert_called_once()
+        self.assertEqual(upgraded["board_sha256"],digest)
+        text=(live/REPORT).read_text(encoding="utf-8")
+        new_audit=report.verify_html(text,self.guide)
+        self.assertEqual(old_audit["counts"],new_audit["counts"])
+        self.assertEqual(old_audit["gaps"],new_audit["gaps"])
+        self.assertIn('id="pcb-stackup"',text)
+        self.assertIn("未登记",text)
+        with self.assertRaisesRegex(ValueError,"层叠模型"):
+            report.verify_html(text.replace("M0,0 10,0","M3,0 10,0",1),self.guide)
+        with ZipFile(source) as before,ZipFile(live/EVIDENCE) as after:
+            self.assertTrue(all(before.read(n)==after.read(n) for n in before.namelist() if n!="report.json"))
+        changes=read(self.home/FOLDER/JSON)["changes"]
+        upgrades=[c for c in changes if c["kind"]=="同版报告更新"]
+        self.assertEqual(len(upgrades),1)
+        self.assertEqual(set(upgrades[0]["diff"]["修改"]),{REPORT,EVIDENCE})
+
+    def test_owned_history_projects_board_parent_and_retains_evidence(self):
+        from project_versions import record_change, refresh, FOLDER, JSON
+        self.delivery_project()
+        a,cad,_,_=self.delivery_candidate("A01")
+        b=self.ledger.new_revision(self.owner,"A02","修改补偿",previous=a)
+        step=("替换补偿电阻","提高带宽","1 kHz",cad)
+        record_change(self.flow,b,*step)
+        result=record_change(self.flow,b,*step)
+        records=read(Path(result["json"]))
+        self.assertEqual(records["versions"][1]["previous"],"A01")
+        self.assertEqual(records["versions"][1]["note"],"修改补偿")
+        manual=[c for c in records["changes"] if c["kind"]=="工程变更"]
+        self.assertEqual(len(manual),1)
+        self.assertEqual(manual[0]["evidence"]["sha256"],sha256(cad))
+        with self.assertRaisesRegex(ValueError,"工程目录"):
+            record_change(self.flow,b,"错误证据",evidence=self.root/"outside")
+        self.flow.bind(a,cad)
+        self.assertEqual(result["changes"],refresh(self.lib.db,self.owner)["changes"])
+        cad.write_text("changed",encoding="utf-8")
+        result=refresh(self.lib.db,self.owner)
+        self.assertIn("原件待核对",Path(result["history"]).read_text(encoding="utf-8"))
+        self.assertEqual(read(self.home/FOLDER/JSON)["changes"],records["changes"])
+
+    def test_stackup_layers_without_fabrication_parameters_and_multi_ply(self):
+        from runpy import run_path
+        from pcb_stackup import ASSETS
+        layers=run_path(str(ASSETS/"export_stackup.py"))["layers_from_file"]
+        names=["F.Cu","B.Cu"]
+        implicit=layers("(kicad_pcb (setup))", names,{})
+        self.assertEqual([r["kind"] for r in implicit],["copper","dielectric","copper"])
+        self.assertTrue(all(r["thickness_mm"] is None for r in implicit))
+        src='(kicad_pcb (setup (stackup (layer "Top" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "prepreg") (thickness 0.3) addsublayer (thickness 0.8)) (layer "B.Cu" (type "copper") (thickness 0.07)))))'
+        rows=layers(src,names,{"Top":"F.Cu"})
+        self.assertEqual([r["thickness_mm"] for r in rows],[.035,.3,.8,.07])
+
+    def test_history_indexes_prior_board_without_changing_active_revision(self):
+        from project_versions import historical_board
+        from project_report import local_receipt
+        self.delivery_project()
+        rev,cad,_,_=self.delivery_candidate("A02")
+        proof=self.home/"修改记录.md"
+        proof.write_text("原始记录",encoding="utf-8")
+        archived=self.home/"原始板.kicad_pcb"
+        archived.write_text("historical",encoding="utf-8")
+        def archive(code,parent,pcb):
+            return historical_board(self.lib.db,self.owner,code,parent,pcb.relative_to(self.home),"变更","复核",proof.name)
+        archive("A01",None,archived)
+        entry=archive("A02","A01",cad.with_suffix(".kicad_pcb"))
+        data=read(Path(entry["json"]))
+        self.assertEqual([r["code"] for r in data["versions"]],["A01","A02"])
+        self.assertTrue(data["versions"][0]["archived"])
+        self.assertEqual(data["versions"][1]["previous"],"A01")
+        self.assertEqual(self.ledger.selected_revision(self.owner),rev)
+        with self.assertRaisesRegex(ValueError,"摘要与该板次"):
+            archive("A02","A01",archived)
+        stale=self.root/"moved-project"
+        card={"report":str(stale/proof.name),"package":str(stale/archived.name),
+              "report_sha256":sha256(proof),"package_sha256":sha256(archived)}
+        local=local_receipt(self.flow.revision(rev),card)
+        self.assertEqual([Path(local[key]) for key in ("report","package")],[proof,archived])
+
+    def test_completed_native_run_uses_frozen_board_and_verified_archive(self):
+        from current_delivery import publish_finished_run, current
+        from product_engine import history
+        from zipfile import ZipFile
+        from project_report import render as render_run
+        self.delivery_project()
+        rev, cad, _, _ = self.delivery_candidate("A01")
+        folder = history(self.flow, rev) / "native-01"
+        source = folder / "inputs" / "spec"
+        source.mkdir(parents=True)
+        for entry in self.data["evidence"].values():
+            shutil.copyfile(self.root / entry["path"], source / entry["path"])
+        write(source / "report.json", self.data)
+        shutil.copytree(cad.parent, folder / "work" / "board")
+        workflow.freeze(folder)
+        validation = dict(matrix=[], gates=[], board_sha256=self.data["board_sha256"], production_ready=True)
+        e = "validation/evidence.json"
+        write(folder / e, validation)
+        info = self.flow.revision(rev)
+        run = dict(id=folder.name, state="finished", revision=info, profile=dict(report_input="spec/report.json", template="kicad"),
+                   cad_relative="board/" + cad.name, workflow_files={workflow.SNAPSHOT: sha256(folder / workflow.SNAPSHOT)},
+                   stages={"validation": {"result": validation, "hashes": {e: sha256(folder / e)}}})
+        html = folder / "工程验证报告.html"
+        html.write_text(render_run(folder, run), encoding="utf-8")
+        self.assertTrue(report.verify_html(html.read_text("utf-8"), self.guide)["complete"])
+        files = {p.relative_to(folder).as_posix(): sha256(p) for p in folder.rglob("*") if p.is_file()}
+        index = dict(schema="hwflow.package.v1", run=run["id"], revision=info, report=html.name,
+                     board_sha256=validation["board_sha256"], report_complete=True, files=files)
+        write(folder / "manifest.json", index)
+        archive = folder / "工程评审包.zip"
+        with ZipFile(archive, "w") as output:
+            for name in [*files, "manifest.json"]:
+                output.write(folder / name, name)
+        run["stages"]["release"] = {"state": "done", "result": {"archive": archive.name, "archive_sha256": sha256(archive)}}
+        write(folder / "product.json", run)
+        cad.with_suffix(".kicad_pcb").write_text("new work in progress", encoding="utf-8")
+        result = publish_finished_run(self.lib.root, folder, run)
+        self.assertTrue(result["complete"])
+        self.assertEqual(result, current(self.home, self.owner, verify=True))
+        self.assertEqual(sha256(Path(result["cad"]).with_suffix(".kicad_pcb")), validation["board_sha256"])
 
     def test_pending_measurement_and_exemption_cannot_hide_exceedance(self):
         row=self.data["checks"][0]

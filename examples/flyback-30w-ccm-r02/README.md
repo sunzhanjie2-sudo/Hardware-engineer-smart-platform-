@@ -9,7 +9,9 @@
 | 磁件 | PQ20/20，原边 10 匝，主副边 10+10 匝，辅助 8 匝 |
 | 开关 | 250 kHz，固定频率 CCM |
 
-[下载完整报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-30w-ccm-r02-report.html) · [下载报告数据与证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-30w-ccm-r02-evidence.zip)
+[下载完整报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-30w-ccm-r02-report.html) · [下载报告数据与证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-30w-ccm-r02-evidence.zip)
+
+本次发布沿用 r02 图板与核查记录，报告模板升至 V1.1。左栏第 04 章可逐层查看本板的四层布线，第 08 章可对照铜区与温度场，附录 A 可展开所采用的开关电源设计软件联合报告。工程评审稿列有 47 项待关闭。
 
 ## 电气与热验证
 
@@ -28,6 +30,7 @@
 | --- | --- |
 | [kicad/Flyback30_Aux12.kicad_pro](kicad/Flyback30_Aux12.kicad_pro) | 可编辑工程、分级原理图、四层 PCB、项目符号/封装库、规则和原理图 PDF |
 | [design/](design/) | 设计软件输入、工况、BOM、电路定义、PCB 寄生 |
+| [design/primary-loop/](design/primary-loop/) | 本版初级换流路径与回流标注图、RCD 钳位比与器件应力对照、候选立式电阻封装。各输入端点的 LTspice 网表与日志在证据包的“功率回路专项”目录。 |
 | [spice/](spice/) | 低线、高线各自的冷启动、轻载、加载与卸载。每个目录的入口为 `Flyback.cir`，配套文件在同目录。 |
 | [mechanical/](mechanical/) · [fabrication/](fabrication/) | 两套散热件 STEP 和装配条件，Gerber、钻孔及贴装坐标 |
 | [checks/](checks/) | 板级检查及原版核查矩阵 |

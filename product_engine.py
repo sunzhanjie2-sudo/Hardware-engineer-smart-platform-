@@ -168,7 +168,7 @@ def history(flow, revision):
 
 
 @contextlib.contextmanager
-def exclusive(path):
+def exclusive(path, *, wait=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+b") as f:
         if f.tell() == 0:
@@ -178,12 +178,12 @@ def exclusive(path):
         if os.name == "nt":
             import msvcrt
             try:
-                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                msvcrt.locking(f.fileno(), msvcrt.LK_LOCK if wait else msvcrt.LK_NBLCK, 1)
             except OSError as exc:
                 raise ValueError("该次运行仍在执行。") from exc
         else:
             import fcntl
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(f, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
 

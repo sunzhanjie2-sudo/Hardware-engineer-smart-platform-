@@ -8,7 +8,7 @@ from PySide6.QtCore import QSize, Qt, QTimer
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QButtonGroup, QComboBox, QDialog, QFileDialog,
-    QFrame, QGridLayout, QHBoxLayout, QHeaderView, QMainWindow, QMenu, QMessageBox,
+    QFrame, QGridLayout, QHBoxLayout, QHeaderView, QInputDialog, QMainWindow, QMenu, QMessageBox,
     QScrollArea, QSizePolicy, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
@@ -313,6 +313,7 @@ class Window(QMainWindow):
 
     def project_page(self, layout):
         heading(layout, "项目工作台", button("新建项目", self.new_project, "primary", "plus"), True)
+        from current_delivery import current
         projects = self.library.projects()
         if not projects:
             panel = frame("panel")
@@ -337,6 +338,7 @@ class Window(QMainWindow):
         combo.currentIndexChanged.connect(lambda index: self.choose_project(combo.itemData(index)))
         project_bar.addWidget(combo, 1)
         project_bar.addWidget(button("打开工程目录", lambda: self.open_path(self.project["path"]), "", "folder"))
+        project_bar.addWidget(button("项目总目录", self.open_catalog))
         layout.addLayout(project_bar)
         layout.addWidget(path_label(self.project["path"]))
         engineering = frame("panel")
@@ -347,6 +349,21 @@ class Window(QMainWindow):
         report_row.addWidget(button("AI 电源设计流程",self.open_power_workflow))
         report_row.addWidget(button("项目 HTML 报告",self.open_project_report,"soft"))
         engineering_layout.addLayout(report_row)
+        location_error = None
+        try:
+            entry = current(self.project["path"], self.project_id)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            entry, location_error = None, str(error)
+        delivery = QHBoxLayout()
+        if entry:
+            delivery.addWidget(label("当前版　" + entry["revision"] + " · " + entry["status"], "muted"), 1)
+            delivery.addWidget(button("打开当前版", lambda: self.open_path(entry["folder"]), "", "folder"))
+        elif location_error:
+            delivery.addWidget(label("当前版待核对　" + location_error, "muted", True), 1)
+        else:
+            delivery.addStretch()
+        delivery.addWidget(button("发布已完成版", self.publish_current))
+        engineering_layout.addLayout(delivery)
         layout.addWidget(engineering)
         review = frame("panel")
         review_layout = panel_layout(review)
@@ -354,7 +371,7 @@ class Window(QMainWindow):
                 button("进入验收", lambda: self.open_page("acceptance"), "soft"))
         layout.addWidget(review)
         layout.addWidget(self.flow_card(True))
-        heading(layout, "工程文件", button("关联文件", self.attach_menu, "", "plus"))
+        heading(layout, "关联文件与历史记录" if entry else "工程文件", button("关联文件", self.attach_menu, "", "plus"))
         files = self.library.files(self.project_id)
         self.table = QTableWidget(len(files), 3)
         self.table.setHorizontalHeaderLabels(["环节", "文件", "所在目录"])
@@ -416,6 +433,41 @@ class Window(QMainWindow):
         except (ValueError,KeyError,OSError,sqlite3.Error) as exc:
             QMessageBox.information(self,"项目 HTML 报告",str(exc))
 
+    def open_catalog(self):
+        from current_delivery import catalog
+        try:
+            self.open_path(catalog(self.library))
+        except (ValueError, OSError) as error:
+            QMessageBox.information(self, "项目总目录", str(error))
+
+    def publish_current(self):
+        from current_delivery import catalog, publish
+        from zipfile import BadZipFile
+        revisions = self.acceptance.revisions(self.project_id)
+        if not revisions:
+            QMessageBox.information(self, "发布已完成版", "请先在版本与验收中建立板次，绑定同版图板。")
+            return
+        codes = [r["code"] for r in revisions]
+        active = self.acceptance.selected_revision(self.project_id)
+        index = next((i for i, row in enumerate(revisions) if row["id"] == active), 0)
+        code, ok = QInputDialog.getItem(self, "发布已完成版", "选择已完成的板次", codes, index, False)
+        if not ok:
+            return
+        report, _ = QFileDialog.getOpenFileName(self, "选择本版工程报告", self.project["path"], "工程报告 (*.html)")
+        if not report:
+            return
+        evidence, _ = QFileDialog.getOpenFileName(self, "选择本版报告数据或证据包", str(Path(report).parent),
+                                                  "报告数据与证据 (*.json *.zip)")
+        if not evidence:
+            return
+        try:
+            entry = publish(self.engineering, revisions[codes.index(code)]["id"], report, evidence)
+            catalog(self.library)
+            self.open_page("project")
+            self.statusBar().showMessage("当前版已更新　" + entry["folder"], 9000)
+        except (ValueError, OSError, KeyError, TypeError, BadZipFile) as error:
+            QMessageBox.information(self, "发布已完成版", str(error))
+
     def engineering_page(self, layout):
         project = next((p for p in self.library.projects() if p["id"] == self.project_id), None)
         if project is None:
@@ -437,7 +489,7 @@ class Window(QMainWindow):
         tool = next((item for item in self.library.tools() if Path(item["path"]).name.casefold() == "autotesthost.exe"
                      and Path(item["path"]).is_file()), None)
         open_test = (lambda: self.start_tool(tool)) if tool is not None else None
-        layout.addWidget(AcceptancePanel(self.acceptance, project, self.open_path, open_test))
+        layout.addWidget(AcceptancePanel(self.acceptance, project, self.open_path, open_test, self.engineering))
 
     def attach_menu(self):
         menu = QMenu(self)

@@ -2,6 +2,7 @@
 from engineering import range_text
 from power_report import blank, render
 from product_engine import inside, read
+from kicad_review import sha256
 
 
 def from_run(guide, folder, run, native):
@@ -21,6 +22,24 @@ def from_run(guide, folder, run, native):
     else:
         data=blank(guide,{"project_name":info["project_name"],"revision_code":info["code"],"board_sha256":board})
         data["date"]=run["started"][:10]
+    from pcb_stackup import VIEW
+    from power_report import NAVIGATION
+    nav_hash=run.get("workflow_files",{}).get("workflow/"+NAVIGATION)
+    if nav_hash:
+        nav_file=folder/"workflow"/NAVIGATION
+        if not nav_file.is_file() or sha256(nav_file)!=nav_hash:
+            raise ValueError("冻结的章节导航脚本摘要不符。")
+    script=folder/"workflow"/VIEW
+    expected_script=run.get("workflow_files",{}).get("workflow/"+VIEW)
+    if expected_script and (not script.is_file() or sha256(script)!=expected_script):
+        raise ValueError("冻结的 PCB 层叠显示程序摘要不符。")
+    if not expected_script:script=None
+    model=folder/"validation"/"pcb-stackup.json"
+    if script and model.is_file() and not data.get("pcb_stackup"):
+        data["pcb_stackup"]="平台原生/PCB层叠"
+        if data["pcb_stackup"] in data["evidence"]:
+            raise ValueError("报告数据已占用原生 PCB 层叠证据键。")
+        data["evidence"][data["pcb_stackup"]]={"path":"validation/pcb-stackup.json","sha256":sha256(model)}
     rails=run["profile"].get("rails",[])
     def rail_text(items):
         return "，".join(f'{x["id"]} {x["voltage_V"]} V' for x in items)
@@ -78,7 +97,7 @@ def from_run(guide, folder, run, native):
         sec["fabrication"]["rows"].append([row["id"],info["code"],row["state"],row["description"]])
     awaiting=[g["description"] for g in validation["gates"] if g["state"]=="待关闭"]
     if awaiting:sec["fabrication"]["missing"]="。".join(filter(None,[sec["fabrication"].get("missing"),*awaiting]))
-    if source:return render(guide,data,folder,css=css)
+    if source:return render(guide,data,folder,css=css,stack_script=script)
     mapping={"design":("architecture","design","parts"),"layout":("cad","parasitics"),"electrical":("simulation",),
              "heat":("thermal",),"fabrication":("fabrication","mechanical","validation")}
     for key,source_stages in mapping.items():
@@ -116,4 +135,4 @@ def from_run(guide, folder, run, native):
         key=part["id"]
         chunks=[body for old,_,body in native if old in {key,*part["matches"]} and old not in ("decision","joint","heat","criteria","sources")]
         if chunks:details[key]="<details><summary>查看同版原生计算与工程记录</summary>"+"".join(chunks)+"</details>"
-    return render(guide,data,folder,native=details,css=css)
+    return render(guide,data,folder,native=details,css=css,stack_script=script)

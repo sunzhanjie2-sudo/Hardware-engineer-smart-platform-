@@ -102,11 +102,23 @@ class Engineering:
             "SELECT * FROM board_requirements WHERE revision=? ORDER BY code COLLATE NOCASE", (revision,))]
 
     def put_requirements(self, revision, items):
-        self.revision(revision)
+        from project_versions import event, now, refresh
+        from uuid import uuid4
+        info = self.revision(revision)
         values = [checked_requirement(item) for item in items]
         if not values or len({v["code"].casefold() for v in values}) != len(values):
             raise ValueError("请提供至少一项规格，同一批次的编号须唯一。")
         with self.db:
+            # Take the SQLite writer lock before reading the previous values.
+            if not self.db.in_transaction:
+                self.db.execute("BEGIN IMMEDIATE")
+            before = {r["code"].casefold(): r for r in self.requirements(revision)}
+            for item in values:
+                prior = before.get(item["code"].casefold())
+                if prior:
+                    item["code"] = prior["code"]
+            changes = [{"before": before.get(r["code"].casefold()), "after":r} for r in values
+                       if before.get(r["code"].casefold()) != r]
             self.db.executemany("""
                 INSERT INTO board_requirements(revision,code,title,point,condition,unit,minimum,maximum,source,method)
                 VALUES(:revision,:code,:title,:point,:condition,:unit,:minimum,:maximum,:source,:method)
@@ -114,14 +126,32 @@ class Engineering:
                 condition=excluded.condition,unit=excluded.unit,minimum=excluded.minimum,maximum=excluded.maximum,
                 source=excluded.source,method=excluded.method
             """, [dict(item, revision=revision) for item in values])
+            if changes:
+                codes = "、".join(c["after"]["code"] for c in changes)
+                event(self.db,info["project"],"requirements-"+uuid4().hex,"更新规格",info["code"],
+                      "更新规格 " + codes, when=now(), requirements=changes)
+        if changes:
+            refresh(self.db,info["project"])
         return len(values)
 
     def bind(self, revision, path):
         info = self.revision(revision)
         path = full_path(path)
         inputs(info["root"], path)
+        from project_versions import event, now, refresh
+        from kicad_review import sha256
+        from uuid import uuid4
+        fingerprint = sha256(path.with_suffix(".kicad_pcb"))
+        relative = path.relative_to(Path(info["root"]).resolve()).as_posix()
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO engineering_cad VALUES(?,?)", (revision, str(path)))
+            last = self.db.execute("SELECT body FROM project_changes WHERE project=? AND identity LIKE ? ORDER BY id DESC LIMIT 1",
+                                   (info["project"], f"cad-{revision}-%")).fetchone()
+            prior = json.loads(last[0]) if last else {}
+            if (relative, fingerprint) != (prior.get("cad"), prior.get("board_sha256")):
+                event(self.db, info["project"], f"cad-{revision}-"+uuid4().hex, "绑定图板", info["code"],
+                      relative, when=now(), cad=relative, board_sha256=fingerprint)
+        refresh(self.db, info["project"])
         if path.stem=="QR_Flyback":
             import product_flow
             from product_qr import TEMPLATE

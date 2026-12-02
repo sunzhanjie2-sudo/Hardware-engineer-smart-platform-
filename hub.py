@@ -167,6 +167,9 @@ class Library:
                 path TEXT NOT NULL COLLATE NOCASE UNIQUE, takes_file INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS projects(
                 id INTEGER PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL COLLATE NOCASE UNIQUE);
+            CREATE TABLE IF NOT EXISTS project_changes(
+                id INTEGER PRIMARY KEY, project INTEGER NOT NULL REFERENCES projects(id),
+                identity TEXT NOT NULL, body TEXT NOT NULL, UNIQUE(project, identity));
             CREATE TABLE IF NOT EXISTS files(
                 id INTEGER PRIMARY KEY, project INTEGER NOT NULL REFERENCES projects(id),
                 kind TEXT NOT NULL, path TEXT NOT NULL COLLATE NOCASE, UNIQUE(project,kind,path));
@@ -226,6 +229,8 @@ class Library:
             path = full_path(folder)
             if not path.is_dir():
                 raise ValueError("请选择已经存在的项目文件夹。")
+            if any(Path(p["path"]).resolve() == path for p in self.projects()):
+                raise ValueError("这个项目目录已经登记，可直接从项目列表进入。")
         else:
             if name in (".", "..") or name.endswith((".", " ")) or os.path.isreserved(name) or any(c in name for c in "/\\:"):
                 raise ValueError("项目名不能用作 Windows 文件夹名称。请另选已有目录或修改名称。")
@@ -238,8 +243,13 @@ class Library:
             created = True
         try:
             with self.db:
-                return self.db.execute("INSERT INTO projects(name,path) VALUES(?,?)",
-                                       (name, str(path))).lastrowid
+                project = self.db.execute("INSERT INTO projects(name,path) VALUES(?,?)",
+                                          (name, str(path))).lastrowid
+                from current_delivery import catalog
+                from project_versions import event, now, refresh
+                event(self.db, project, "project-registered", "登记项目", None, name, when=now())
+                refresh(self.db, project)
+                catalog(self)
         except Exception as error:
             if created:
                 try:
@@ -249,6 +259,7 @@ class Library:
             if isinstance(error, sqlite3.IntegrityError):
                 raise ValueError("这个项目目录已经登记，可直接从项目列表进入。") from error
             raise
+        return project
 
     def files(self, project_id):
         return self.db.execute("SELECT * FROM files WHERE project=? ORDER BY id DESC", (project_id,)).fetchall()

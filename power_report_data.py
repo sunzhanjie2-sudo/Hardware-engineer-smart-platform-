@@ -48,12 +48,14 @@ def schema(guide):
                  "not_applicable": name, "waiver": waive}, ["id","section","item","case","level","use"])
     joint = obj({"html": name, "input": name, "run": name, "revision": name, "board_sha256": digest,
                  "fra_evidence": text, "fra_anchor": text,"receipt":text}, ["html","input","run","revision","board_sha256"])
-    fields = {"schema": {"const":contract["schema"]}, "template_version":{"const":contract["version"]},
+    versions = [contract["version"], *contract.get("compatible_inputs", [])]
+    fields = {"schema": {"const":contract["schema"]}, "template_version":options(versions),
               "project":text, "revision":text, "date":text, "board_sha256": {"anyOf":[digest,{"const":""}]},
               "input":text, "outputs":text, "sections":obj(content), "checks":array(check),
               "evidence":{"type":"object","propertyNames":name,"additionalProperties":record},
               "joint":{"anyOf":[joint,{"type":"null"}]}}
     required = list(fields)
+    fields["pcb_stackup"] = {**name, "description":"第 04 章离线 PCB 层叠模型的 evidence 键，几何导出格式须为 hwflow.pcb-stackup.v1，板卡摘要须与本版一致。"}
     samples = {**array(number), "minItems":2}
     pair = {**samples,"maxItems":2}
     def cases(keys, fields, optional=()):

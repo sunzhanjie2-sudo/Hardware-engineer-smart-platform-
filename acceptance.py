@@ -96,8 +96,13 @@ class Acceptance:
                         FROM startup_criteria WHERE revision=?
                     """, (revision, previous))
                 self._remember_revision(project, revision)
+                from project_versions import event, now
+                event(self.db, project, "revision-"+code, "登记板次", code,
+                      note.strip() or "新建板次。", when=now())
         except sqlite3.IntegrityError as error:
             raise ValueError("当前项目已使用该板卡版本名称，或项目目录已取消关联。") from error
+        from project_versions import refresh
+        refresh(self.db, project)
         return revision
 
     def criteria(self, revision):
@@ -168,6 +173,8 @@ class Acceptance:
                         self.db.execute("UPDATE startup_results SET sources=? WHERE id=?",
                                         (json.dumps({kind: asdict(file) for kind, file in original.items()},
                                                     ensure_ascii=False), duplicate["id"]))
+                        from project_versions import refresh
+                        refresh(self.db,version["project"])
                     return item["id"], duplicate["id"]
                 raise ValueError(f"这份波形已登记在「{duplicate['code']}」的样机「{duplicate['sample']}」。"
                                  "请使用本版样机的复测记录。")
@@ -177,4 +184,6 @@ class Acceptance:
             """, (item["id"], sample, datetime.now().astimezone().isoformat(timespec="seconds"), data.captured_at,
                   data.wave.maximum, data.wave.peak_time, data.wave.count, data.scope_identity, data.case.step,
                   data.case.reported_status, digest, payload)).lastrowid
+        from project_versions import refresh
+        refresh(self.db,version["project"])
         return item["id"], record

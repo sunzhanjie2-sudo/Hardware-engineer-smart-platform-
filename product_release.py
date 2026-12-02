@@ -260,21 +260,30 @@ def release(r):
     for name,digest in r.data.get("workflow_files",{}).items():
         if sha256(inside(r.folder,name))!=digest:raise ValueError("冻结的电源设计流程或报告模板摘要不符。")
         files.add(name)
-    from power_workflow import SPEC,SNAPSHOT
-    approved=SPEC in r.data.get("workflow_files",{})
+    from power_workflow import SNAPSHOT
+    workflow_files=r.data.get("workflow_files",{})
+    guide=read(r.folder/SNAPSHOT) if SNAPSHOT in workflow_files else {}
+    specification=guide.get("report_format",{}).get("specification")
+    approved=bool(specification and "workflow/"+specification in workflow_files)
     if not approved or not v.get("board_sha256"):
         report.write_text(markup(r,v),encoding="utf-8")
         files.add(r.rel(report))
     portable=r.folder/(project_report.report_name(r.data["revision"]) if approved else project_report.NAME)
     audit=None
     if v.get("board_sha256"):
+        from pcb_stackup import extract, VIEW
+        if approved and "workflow/"+VIEW in r.data.get("workflow_files",{}) and r.data.get("tools",{}).get("pcb_python"):
+            path=r.cad.with_suffix(".kicad_pcb")
+            if path.is_file() and Path(r.data["tools"]["pcb_python"]).is_file():
+                model=extract(path,r.data["tools"]["pcb_python"])
+                files.add(r.output("validation/pcb-stackup.json",model))
         if r.data['profile']['template']=='qr92-r06' and not r.data["profile"].get("report_input"):
             from qr_report_annex import stage
             files.update(stage(r.folder,r.data))
         html=project_report.render(r.folder,r.data)
         if approved:
             from power_report import verify_html
-            audit=verify_html(html,read(r.folder/SNAPSHOT),v["board_sha256"],r.data["revision"]["code"])
+            audit=verify_html(html,guide,v["board_sha256"],r.data["revision"]["code"])
             files.add(r.output("validation/报告格式核查.json",audit))
         portable.write_text(html,encoding="utf-8")
         files.add(r.rel(portable))

@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="hwflow-power-template" content="1.1"><link rel="icon" href="data:,"><title>［项目名称］（［板次］）工程验证报告</title><style>:root{color-scheme:light;--ink:#172431;--muted:#44596b;--line:#cbd6df;--head:#eaf0f5;--link:#14516d}
+*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:17px/1.65 Cambria,SimSun,"Songti SC",serif}
+main{max-width:1040px;padding:34px 32px 60px;margin:auto;overflow-wrap:anywhere}h1,h2,h3,nav,button,label,th,summary,.meta{font-family:Cambria,"Microsoft YaHei","PingFang SC",sans-serif}
+h1,h2,h3{color:#101c27;line-height:1.35;break-after:avoid}h1{font-size:clamp(29px,4.4vw,44px);margin:.3em 0}h2{font-size:clamp(23px,3vw,30px);margin:0 0 .6em}h3{font-size:19px;margin:.85em 0 .25em}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;scroll-margin:10px}p{margin:.4em 0}a,summary{color:var(--link);text-underline-offset:.2em}
+.board-tools{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0}
+.meta,figcaption,caption,footer{color:var(--muted);font-size:.89em}.decision,.pending{padding:8px 12px;border-inline-start:3px solid #4d6e83;background:#f1f5f8}.pending{border-color:#9a641d;background:#fcf6ec}
+.scroll{max-width:100%;overflow-x:auto;margin:8px 0 12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95em}th,td{padding:7px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--head)}caption{text-align:left;padding-bottom:4px}
+.wide{min-width:780px}figure{margin:12px 0}img,figure svg{display:block;width:100%;height:auto}figcaption{padding-top:4px}.board-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.board-tools button,.joint-html button{font:inherit;color:var(--link);border:1px solid var(--line);background:white;padding:3px 10px;cursor:pointer}
+.board-comparison.overlay .board-pair{grid-template-columns:minmax(0,1fr);max-width:690px;margin:auto}.overlay .board-pair figure{grid-area:1/1}.overlay .board-pair figure:last-child img{opacity:var(--map-opacity,.55)}.overlay .board-pair figcaption{visibility:hidden}.board-comparison:not(.overlay) .overlay-note{display:none}
+.board-placeholder{padding:12px;border:1px dashed var(--line);color:var(--muted)}.joint-html iframe{width:100%;height:75vh;border:1px solid var(--line)}details{margin:.65em 0}summary{cursor:pointer}footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}:focus-visible{outline:2px solid #146c94;outline-offset:3px}code{overflow-wrap:anywhere}
+@media(max-width:680px){body{font-size:16px}main{padding:20px 16px 35px}.board-pair{grid-template-columns:1fr}td,th{padding:5px}nav{gap:4px 12px}}
+.plot-scroll{max-width:100%;overflow-x:auto}
+@media screen and (max-width:680px){.plot-scroll svg{min-width:640px}}
+@media print{.plot-scroll{overflow:visible}}
+@page{size:A4 portrait;margin:20mm 15mm 19mm;@bottom-center{content:counter(page) " / " counter(pages);font:9pt Cambria,SimSun,serif}}
+@media print{body{font-size:11pt;line-height:1.45;print-color-adjust:exact}main{max-width:none;padding:0}nav,.board-tools,.joint-html,.overlay-note{display:none!important}h1{font-size:26pt}h2{font-size:18pt}h3{font-size:13pt}thead{display:table-header-group}figure,tr{break-inside:avoid}figure img,figure svg{max-height:175mm;object-fit:contain}.scroll{overflow:visible}.wide{min-width:0;font-size:8pt}th,td{padding:3px}.board-pair,.board-comparison.overlay .board-pair{grid-template-columns:1fr 1fr;max-width:none}.overlay .board-pair figure{grid-area:auto}.overlay .board-pair figure:last-child img{opacity:1}.overlay .board-pair figcaption{visibility:visible}section{margin-top:14px;padding-top:10px}}
+
+.report-skip {
+  position: fixed; top: .4rem; left: .5rem; z-index: 20; transform: translateY(-180%);
+  padding: .45rem .8rem; background: white; border: 1px solid var(--link); border-radius: .25rem;
+}
+.report-skip:focus { transform: none; }
+.report-sidebar {
+  color: #253c4d; background: #f4f7f9; border-inline-end: 1px solid var(--line);
+  font: 15px/1.45 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+.toc-title, .toc-toggle {
+  margin: 0; color: #182f40; font: 600 1rem/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+.toc-title { padding: 0 .65rem .85rem; }
+.toc-toggle { display: none; }
+.report-toc ul { list-style: none; padding: 0; margin: 0; }
+.report-toc li + li { margin-top: 2px; }
+.report-toc .toc-appendices { border-top: 1px solid var(--line); margin-top: .65rem; padding-top: .65rem; }
+.report-toc a {
+  display: grid; grid-template-columns: 2.55em minmax(0,1fr); column-gap: .35em; align-items: baseline;
+  padding: .53rem .55rem; border-inline-start: 3px solid transparent; border-radius: .22rem;
+  color: #344c5b; text-decoration: none; font: inherit;
+}
+.toc-number { color: #586e7d; font-size: .81em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.report-toc a:hover { background: #e7eef2; color: #123e52; }
+.report-toc a[aria-current="location"] { color: #104d65; border-inline-start-color: #1b6682; background: #dfeef2; font-weight: 650; }
+.report-toc a[aria-current="location"] .toc-number { color: #14516d; }
+.report-toc a:focus-visible, .toc-toggle:focus-visible { outline-offset: -3px; }
+.report-page :where(section, tr[id], #pcb-stackup) { scroll-margin-block-start: 1rem; }
+
+@media screen and (min-width: 720px) {
+  .report-page { display: grid; grid-template-columns: clamp(14.5rem,19.5vw,17.5rem) minmax(0,1fr); align-items: start; }
+  .report-sidebar {
+    position: sticky; top: 0; display: flex; flex-direction: column;
+    height: 100vh; height: 100dvh; padding: 2rem .8rem 1rem; min-width: 0;
+  }
+  .report-toc { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .report-page > main { width: 100%; min-width: 0; margin: 0 auto; padding-inline: clamp(1.25rem,3.1vw,2.6rem); }
+}
+@media screen and (min-width: 720px) and (max-width: 959px) {
+  .report-page { grid-template-columns: clamp(11.75rem,23.5vw,14rem) minmax(0,1fr); }
+  .report-sidebar { padding: 1.4rem .45rem .7rem; font-size: 14px; }
+  .report-toc a { padding-inline: .35rem; }
+}
+@media screen and (width < 720px) {
+  .report-sidebar { padding: .65rem 1rem; border: 0; border-bottom: 1px solid var(--line); }
+  .report-ready .report-sidebar { position: sticky; top: 0; z-index: 5; padding: 0; background: #f4f7f9; }
+  .report-ready .toc-title { display: none; }
+  .report-ready .toc-toggle {
+    display: flex; align-items: center; gap: .65rem; width: 100%; min-height: 3rem; padding: .5rem 1rem;
+    border: 0; background: transparent; text-align: start; cursor: pointer;
+  }
+  .toc-icon { width: 1.05rem; height: .78rem; display: inline-block; position: relative; border-block: 1.5px solid currentColor; }
+  .toc-icon::after { content: ""; position: absolute; inset: calc(50% - .7px) 0 auto; border-top: 1.5px solid; }
+  .toc-location { margin-inline-start: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-weight: 400; font-size: .82rem; }
+  .report-ready .report-toc {
+    position: absolute; inset: 100% auto auto 0; width: min(20rem,100%); padding: .45rem .65rem .7rem;
+    max-height: calc(100vh - 3rem); max-height: calc(100dvh - 3rem); overflow-y: auto; overscroll-behavior: contain;
+    background: #f4f7f9; border: 1px solid var(--line); border-inline-start: 0; border-radius: 0 0 .45rem 0;
+    box-shadow: 2px 8px 20px #17364a22;
+  }
+  .report-ready .toc-toggle[aria-expanded="false"] + .report-toc { display: none; }
+  .report-ready .report-toc a { min-height: 44px; align-items: center; }
+  .report-ready :where(section, tr[id], #pcb-stackup) { scroll-margin-block-start: 3.85rem; }
+}
+@media print {
+  .report-sidebar, .report-skip { display: none !important; }
+  .report-page { display: block; }
+  .report-page > main { width: auto; margin: 0; }
+}
+</style></head><body class="report-page"><a class="report-skip" href="#report-content">跳到正文</a><aside class="report-sidebar" id="report-sidebar"><p class="toc-title">报告目录</p><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="report-toc" aria-label="报告目录"><span class="toc-icon" aria-hidden="true"></span>报告目录<span class="toc-location" aria-hidden="true"></span></button><nav class="report-toc" id="report-toc" aria-label="报告目录"><ul><li><a href="#decision"><span class="toc-number">01</span> <span>工程结论</span></a></li><li><a href="#requirements"><span class="toc-number">02</span> <span>规格、测点与工况</span></a></li><li><a href="#design"><span class="toc-number">03</span> <span>电路、磁件与器件计算</span></a></li><li><a href="#layout"><span class="toc-number">04</span> <span>原理图、PCB 与寄生回填</span></a></li><li><a href="#electrical"><span class="toc-number">05</span> <span>冷启动、稳态与器件应力</span></a></li><li><a href="#fra"><span class="toc-number">06</span> <span>环路稳定性</span></a></li><li><a href="#step"><span class="toc-number">07</span> <span>双向负载阶跃</span></a></li><li><a href="#heat"><span class="toc-number">08</span> <span>损耗、PCB 温度场与热点</span></a></li><li><a href="#iteration"><span class="toc-number">09</span> <span>超限分析与改版复验</span></a></li><li><a href="#fabrication"><span class="toc-number">10</span> <span>制造、样机验证与放行</span></a></li><li class="toc-appendices"><a href="#joint"><span class="toc-number">附录 A</span> <span>本版软件联合报告</span></a></li><li><a href="#sources"><span class="toc-number">附录 B</span> <span>逐项核查与证据索引</span></a></li></ul></nav></aside><main id="report-content" tabindex="-1"><header><p class="meta">硬件工程师智能平台　·　待填模板</p><h1>［项目名称］（［板次］）工程验证报告</h1><p>［输入］　·　［各输出］</p><p class="meta">［报告日期］　·　报告模板 V1.1　·　设计流程 V2.0</p></header><section id="decision" tabindex="-1"><h2>01　工程结论</h2><p class="decision">数字设计　待填模板。待取得可按正式判据核查的结果。<br>样机放行　待同版实测与放行决定。</p><div class="scroll"><table><caption>表 1-1　正式核查范围</caption><thead><tr><th scope="col">核查范围</th><th scope="col">通过</th><th scope="col">超限</th><th scope="col">其中已豁免</th><th scope="col">待补</th></tr></thead><tbody><tr><td>板级</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>联合软件</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>样机</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><p>数字设计与样机放行各写一行。汇总本版适用项、最小裕量、未闭环项，标明统计范围。摘要数值可跳到对应核查行。</p></section><section id="requirements" tabindex="-1"><h2>02　规格、测点与工况</h2><p>输入边界、对外输出与辅助供电、负载、环境和冷却。列出端口与参考端、工况编号、正式限值、设计对照及各自来源。</p><div class="scroll"><table><caption>表 2-1　规格、测点与工况</caption><thead><tr><th scope="col">指标</th><th scope="col">测点与参考端</th><th scope="col">工况及窗口</th><th scope="col">单位及判据</th><th scope="col">来源</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="design" tabindex="-1"><h2>03　电路、磁件与器件计算</h2><p>功率路径、控制与偏置回路、磁件绕组及引脚、实装补偿网络、关键器件降额。用同一套硬件列低线与高线的计算，写清模型假设。全表见附录 A。 采用反激 RCD 时，同表给出 Kc=2 的端点试算、反射电压、相对母线的钳位电压、总损耗、推导阻容，以及实装阻容、串并联与单颗负荷。</p><figure data-power-figure="3-1"><div class="board-placeholder">图 3-1　功率、反馈与辅助供电路径　待补图及数据来源</div></figure><div class="scroll"><table><caption>表 3-1　电路、磁件与器件计算</caption><thead><tr><th scope="col">功能或位号</th><th scope="col">采用值与型号</th><th scope="col">低线计算</th><th scope="col">高线计算</th><th scope="col">依据</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="layout" tabindex="-1"><h2>04　原理图、PCB 与寄生回填</h2><p>本版可读原理图、PCB 顶视及关键电流回路。列提取端口、寄生值、单位、适用模型、回填去向。给出图板一致性结果。 在图 4-1 后嵌入可旋转的 PCB 层叠图。报告输入 pcb_stackup 引用 evidence 中的几何 JSON，核对其 PCB SHA-256 与本版一致。图旁列物理层序、材料与设计厚度。 反激图 4-1 标出本地输入陶瓷电容的正负焊盘、T1 初级、主开关、分流回程及 RCD 充电支路。表内登记去回程铜长、最窄线宽、过孔和回路面积的量法、提取的 L/R 与回填节点。若比较立式电阻，给出两种封装的装配占地、净高和待确认条件。</p><figure data-power-figure="4-1"><div class="board-placeholder">图 4-1　同版 PCB 顶视与关键回路　待补图及数据来源</div></figure><p>PCB 层叠 3D 预览使用本版图板导出的铜形、钻孔、介质与设计厚度。</p><div class="scroll"><table><caption>表 4-1　原理图、PCB 与寄生回填</caption><thead><tr><th scope="col">网络或回路</th><th scope="col">提取端口</th><th scope="col">寄生与单位</th><th scope="col">回填去向</th><th scope="col">证据</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="electrical" tabindex="-1"><h2>05　冷启动、稳态与器件应力</h2><p>两端输入的启动全过程、首次驱动、辅助接管、过冲与稳态纹波。列关键开关管、整流器、电容、控制器的最坏应力、降额线和裕量。按项目覆盖保护工况。</p><figure data-power-figure="5-1"><div class="board-placeholder">图 5-1　低线与高线冷启动、辅助接管及峰值　待补图及数据来源</div></figure><div class="scroll"><table><caption>表 5-1　冷启动、稳态与器件应力</caption><thead><tr><th scope="col">测点</th><th scope="col">工况与窗口</th><th scope="col">实测或仿真值</th><th scope="col">限值</th><th scope="col">裕量</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="fra" tabindex="-1"><h2>06　环路稳定性</h2><p>各适用闭环给出频率响应扫描（FRA）的波特图、0 dB 穿越频率、相位裕度、注入条件与有效性复核。分析计算、软件通用模型、板级模型、样机扫频分别署明来源。</p><figure data-power-figure="6-1"><div class="board-placeholder">图 6-1　同版环路增益与相位、0 dB 穿越频率与裕度　待补图及数据来源</div></figure><div class="scroll"><table><caption>表 6-1　环路稳定性</caption><thead><tr><th scope="col">输入与负载</th><th scope="col">模型与注入点</th><th scope="col">穿越频率 / Hz</th><th scope="col">相位裕度 / °</th><th scope="col">扫描与复核</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="step" tabindex="-1"><h2>07　双向负载阶跃</h2><p>低线加载、低线卸载、高线加载、高线卸载。命令、输出和限值同图对时，表列极值与恢复时间。按项目补充交叉调整或其他关键工作点。</p><figure data-power-figure="7-1"><div class="board-placeholder">图 7-1　低线与高线分别加载及卸载，命令与输出共用时间轴　待补图及数据来源</div></figure><div class="scroll"><table><caption>表 7-1　双向负载阶跃</caption><thead><tr><th scope="col">工况与方向</th><th scope="col">边沿与观察窗</th><th scope="col">最低值</th><th scope="col">最高值</th><th scope="col">带宽或恢复判据与时间</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="heat" tabindex="-1"><h2>08　损耗、PCB 温度场与热点</h2><p>按位号给出损耗、散热边界、同坐标 PCB 与热图以及热点表。标明本版求解、经验证的参考场上界或实测，以及对应的适用条件。</p><div class="board-comparison"><div class="board-tools"><button type="button" aria-pressed="false"
+onclick="const box=this.closest('.board-comparison');const enabled=box.classList.toggle('overlay');this.setAttribute('aria-pressed',String(enabled));this.textContent=enabled?'分图对照':'叠加对照';box.querySelector('label').hidden=!enabled">叠加对照</button>
+<label hidden>热图不透明度 <input type="range" min="0" max="100" value="55" aria-label="热图不透明度" oninput="this.closest('.board-comparison').style.setProperty('--map-opacity',this.value/100);this.nextElementSibling.value=this.value+'%'"><output>55%</output></label></div><div class="board-pair"><figure data-power-figure="8-1a"><div class="board-placeholder">图 8-1a　同版 KiCad 顶视　待补图及数据来源</div></figure><figure data-power-figure="8-1b"><div class="board-placeholder">图 8-1b　同坐标板面绝对温度场　待补图及数据来源</div></figure></div><p class="overlay-note">叠加视图与分图采用相同板边和坐标。调节滑块可对照铜层、位号和顶面温度。</p></div><div class="scroll"><table><caption>表 8-1　损耗、PCB 温度场与热点</caption><thead><tr><th scope="col">位号与工况</th><th scope="col">损耗 / W</th><th scope="col">评价点与绝对温度 / °C</th><th scope="col">温升 / K</th><th scope="col">裕量 / K</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="iteration" tabindex="-1"><h2>09　超限分析与改版复验</h2><p>逐轮写原始超限、原因证据、器件或 PCB 改动、同工况复验和关联项回归。无超限且无改版时填本轮核查范围与结果。</p><div class="scroll"><table><caption>表 9-1　超限分析与改版复验</caption><thead><tr><th scope="col">轮次与核查项</th><th scope="col">原值及限值</th><th scope="col">原因与对照证据</th><th scope="col">器件或 PCB 改动</th><th scope="col">同工况复验与裕量</th><th scope="col">关联回归及证据</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="fabrication" tabindex="-1"><h2>10　制造、样机验证与放行</h2><p>列 ERC、DRC、未连接、豁免、BOM 与制造文件。列样机序号、测量条件、仿真实测差异、适用的安规及 EMC 项、放行条件和剩余动作。</p><div class="scroll"><table><caption>表 10-1　制造、样机验证与放行</caption><thead><tr><th scope="col">交付或试验项</th><th scope="col">条件与版本</th><th scope="col">结果</th><th scope="col">尚待完成的动作</th></tr></thead><tbody><tr><td>［填写］</td><td>［填写］</td><td>［填写］</td><td>［填写］</td></tr></tbody></table></div></section><section id="joint" tabindex="-1"><h2>附录 A　本版软件联合报告</h2><p>内嵌本版唯一采用的联合 HTML，按需展开。显示来源版次、运行编号和输入摘要，保留原生目录、曲线与计算。Word、Excel 同次导出时列为工程包附件。</p><p class="pending">待补本版采用的原生联合 HTML、输入及运行编号。</p></section><section id="sources" tabindex="-1"><h2>附录 B　逐项核查与证据索引</h2><p>全量矩阵、项目处置、数据定位及复跑证据。每一项连接工况、测点、判据、结果和归档文件，并可返回正文。</p><h3>待闭环事项</h3><ul><li>附录 B 缺本版逐项核查记录。</li><li>首页待补项目名。</li><li>首页待补板次。</li><li>首页待补图板摘要。</li><li>首页待补日期。</li><li>首页待补输入。</li><li>首页待补输出。</li><li>附录 A 缺本版采用的联合 HTML 及输入运行记录。</li><li>02 规格、测点与工况 待补结论。</li><li>规格、测点与工况待补工况、测点或核查范围。</li><li>规格、测点与工况缺少同版证据引用。</li><li>03 电路、磁件与器件计算 待补结论。</li><li>电路、磁件与器件计算待补工况、测点或核查范围。</li><li>图 3-1　功率、反馈与辅助供电路径待补。</li><li>电路、磁件与器件计算缺少同版证据引用。</li><li>04 原理图、PCB 与寄生回填 待补结论。</li><li>原理图、PCB 与寄生回填待补工况、测点或核查范围。</li><li>图 4-1　同版 PCB 顶视与关键回路待补。</li><li>原理图、PCB 与寄生回填缺少同版证据引用。</li><li>05 冷启动、稳态与器件应力 待补结论。</li><li>冷启动、稳态与器件应力待补工况、测点或核查范围。</li><li>图 5-1　低线与高线冷启动、辅助接管及峰值待补。</li><li>冷启动、稳态与器件应力缺少同版证据引用。</li><li>06 环路稳定性 待补结论。</li><li>环路稳定性待补工况、测点或核查范围。</li><li>图 6-1　同版环路增益与相位、0 dB 穿越频率与裕度待补。</li><li>环路稳定性缺少同版证据引用。</li><li>07 双向负载阶跃 待补结论。</li><li>双向负载阶跃待补工况、测点或核查范围。</li><li>图 7-1　低线与高线分别加载及卸载，命令与输出共用时间轴待补。</li><li>双向负载阶跃缺少同版证据引用。</li><li>08 损耗、PCB 温度场与热点 待补结论。</li><li>损耗、PCB 温度场与热点待补工况、测点或核查范围。</li><li>图 8-1a　同版 KiCad 顶视待补。</li><li>图 8-1b　同坐标板面绝对温度场待补。</li><li>损耗、PCB 温度场与热点缺少同版证据引用。</li><li>09 超限分析与改版复验 待补结论。</li><li>超限分析与改版复验待补工况、测点或核查范围。</li><li>超限分析与改版复验缺少同版证据引用。</li><li>10 制造、样机验证与放行 待补结论。</li><li>制造、样机验证与放行待补工况、测点或核查范围。</li><li>制造、样机验证与放行缺少同版证据引用。</li></ul></section><footer>本版 PCB SHA-256　待定</footer><script id="report-navigation">(() => {
+  "use strict";
+  const rail = document.getElementById("report-sidebar");
+  const nav = document.getElementById("report-toc");
+  const toggle = rail.querySelector(".toc-toggle");
+  const locationLabel = toggle.querySelector(".toc-location");
+  const links = Array.from(nav.querySelectorAll("a[href^='#']"));
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const desktop = window.matchMedia("(min-width: 720px)");
+  if (!links.length || sections.some(section => !section)) return;
+
+  let active = -1;
+  let frame = 0;
+  function revealActive() {
+    if (active === -1 || !nav.clientHeight) return;
+    const link = links[active].getBoundingClientRect();
+    const bounds = nav.getBoundingClientRect();
+    if (link.top < bounds.top) nav.scrollTop += link.top - bounds.top;
+    else if (link.bottom > bounds.bottom) nav.scrollTop += link.bottom - bounds.bottom;
+  }
+  function readPosition() {
+    frame = 0;
+    const marker = desktop.matches ? 26 : rail.getBoundingClientRect().height + 20;
+    let index = 0;
+    for (let i = 1; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top > marker) break;
+      index = i;
+    }
+    const doc = document.scrollingElement;
+    if (doc && doc.scrollTop > 0 && doc.scrollHeight - doc.clientHeight - doc.scrollTop < 2) {
+      index = sections.length - 1;
+    }
+    if (index === active) return;
+    if (active >= 0) links[active].removeAttribute("aria-current");
+    active = index;
+    links[index].setAttribute("aria-current", "location");
+    locationLabel.textContent = sections[index].querySelector("h2").textContent;
+    revealActive();
+  }
+  function scheduleRead() {
+    if (!frame) frame = requestAnimationFrame(readPosition);
+  }
+  function setOpen(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) revealActive();
+  }
+  function isOpen() {
+    return !desktop.matches && toggle.getAttribute("aria-expanded") === "true";
+  }
+  toggle.addEventListener("click", () => setOpen(!isOpen()));
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (isOpen()) {
+      setOpen(false);
+      document.getElementById(link.hash.slice(1)).focus({preventScroll: true});
+    }
+    scheduleRead();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle.focus({preventScroll: true});
+    }
+  });
+  function closeOutside(event) {
+    if (isOpen() && !rail.contains(event.target)) setOpen(false);
+  }
+  document.addEventListener("pointerdown", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  desktop.addEventListener("change", () => { setOpen(false); scheduleRead(); });
+  window.addEventListener("scroll", scheduleRead, {passive: true});
+  window.addEventListener("resize", scheduleRead);
+  window.addEventListener("hashchange", scheduleRead);
+  window.addEventListener("pageshow", scheduleRead);
+  window.addEventListener("load", scheduleRead);
+  if (window.ResizeObserver) {
+    new ResizeObserver(scheduleRead).observe(document.getElementById("report-content"));
+  }
+  document.body.classList.add("report-ready");
+  readPosition();
+})();
+</script><script type="application/json" id="power-report-audit">{"template_version": "1.1", "workflow_version": "2.0", "project": "", "revision": "", "board_sha256": "", "complete": false, "status": "待填模板", "counts": {"板级": {}, "联合软件": {}, "样机": {}}, "gaps": ["附录 B 缺本版逐项核查记录。", "首页待补项目名。", "首页待补板次。", "首页待补图板摘要。", "首页待补日期。", "首页待补输入。", "首页待补输出。", "附录 A 缺本版采用的联合 HTML 及输入运行记录。", "02 规格、测点与工况 待补结论。", "规格、测点与工况待补工况、测点或核查范围。", "规格、测点与工况缺少同版证据引用。", "03 电路、磁件与器件计算 待补结论。", "电路、磁件与器件计算待补工况、测点或核查范围。", "图 3-1　功率、反馈与辅助供电路径待补。", "电路、磁件与器件计算缺少同版证据引用。", "04 原理图、PCB 与寄生回填 待补结论。", "原理图、PCB 与寄生回填待补工况、测点或核查范围。", "图 4-1　同版 PCB 顶视与关键回路待补。", "原理图、PCB 与寄生回填缺少同版证据引用。", "05 冷启动、稳态与器件应力 待补结论。", "冷启动、稳态与器件应力待补工况、测点或核查范围。", "图 5-1　低线与高线冷启动、辅助接管及峰值待补。", "冷启动、稳态与器件应力缺少同版证据引用。", "06 环路稳定性 待补结论。", "环路稳定性待补工况、测点或核查范围。", "图 6-1　同版环路增益与相位、0 dB 穿越频率与裕度待补。", "环路稳定性缺少同版证据引用。", "07 双向负载阶跃 待补结论。", "双向负载阶跃待补工况、测点或核查范围。", "图 7-1　低线与高线分别加载及卸载，命令与输出共用时间轴待补。", "双向负载阶跃缺少同版证据引用。", "08 损耗、PCB 温度场与热点 待补结论。", "损耗、PCB 温度场与热点待补工况、测点或核查范围。", "图 8-1a　同版 KiCad 顶视待补。", "图 8-1b　同坐标板面绝对温度场待补。", "损耗、PCB 温度场与热点缺少同版证据引用。", "09 超限分析与改版复验 待补结论。", "超限分析与改版复验待补工况、测点或核查范围。", "超限分析与改版复验缺少同版证据引用。", "10 制造、样机验证与放行 待补结论。", "制造、样机验证与放行待补工况、测点或核查范围。", "制造、样机验证与放行缺少同版证据引用。"], "joint_sha256": null, "document_sha256": "73058454ff6e6f2683999e57c2dce42b5a84d9265d499f6eaa871318d6c2c5da"}</script></main></body></html>

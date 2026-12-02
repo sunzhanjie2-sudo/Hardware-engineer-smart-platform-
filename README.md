@@ -2,7 +2,7 @@
 
 面向 Windows 的本地硬件研发工作台。把 KiCad、LTspice、Elmer、Blender、开关电源设计软件和测试工具放进同一个项目入口，按板次管理工程文件、工况、仿真、实测和交付。工程师用桌面界面，AI 用同一套流程和本地命令行。
 
-[Windows x64 便携版](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/Hardware-Engineer-Smart-Platform-Windows-x64.zip) · [发行文件与校验值](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/tag/v1.0.0) · [工作台操作手册](WORKBENCH.md)
+[Windows x64 便携版](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/Hardware-Engineer-Smart-Platform-Windows-x64.zip) · [V1.1 空白报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/power-report-template-v1.1.html) · [发行文件与校验值](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/tag/v1.1.0) · [工作台操作手册](WORKBENCH.md)
 
 ![硬件工程师智能平台界面](界面预览.png)
 
@@ -19,10 +19,12 @@
 
 | 项目 | 工况与主要结果 | 交付 |
 | --- | --- | --- |
-| 30 W CCM 反激 r02 | 20–30 V DC → 30 V / 30 W，12 V 辅助绕组给 MP6005 供电，480 Ω 假负载在 12 V 下消耗 0.30 W。TL431 快车道。设计软件开关模型的两端点穿越为 1.891、2.188 kHz，最小相位裕度 64.37°。 | [项目与 KiCad 源文件](examples/flyback-30w-ccm-r02/) · [报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-30w-ccm-r02-report.html) · [报告数据和证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-30w-ccm-r02-evidence.zip) |
-| 92 W QR 反激 r08 | 252–442 V DC → 60 V / 92 W，L6565 准谐振。含实际 PCB 寄生的板级模型两端点穿越为 927、1,078 Hz，达到本版 900–1,100 Hz 设计窗，最小相位裕度 71.24°。 | [项目与 KiCad 源文件](examples/flyback-92w-qr-r08/) · [报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-92w-qr-r08-report.html) · [报告数据和证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-92w-qr-r08-evidence.zip) |
+| 30 W CCM 反激 r02 | 20–30 V DC → 30 V / 30 W，12 V 辅助绕组给 MP6005 供电，480 Ω 假负载在 12 V 下消耗 0.30 W。TL431 快车道。设计软件开关模型的两端点穿越为 1.891、2.188 kHz，最小相位裕度 64.37°。 | [项目与 KiCad 源文件](examples/flyback-30w-ccm-r02/) · [报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-30w-ccm-r02-report.html) · [报告数据和证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-30w-ccm-r02-evidence.zip) |
+| 92 W QR 反激 r08 | 252–442 V DC → 60 V / 92 W，L6565 准谐振。含实际 PCB 寄生的板级模型两端点穿越为 927、1,078 Hz，达到本版 900–1,100 Hz 设计窗，最小相位裕度 71.24°。 | [项目与 KiCad 源文件](examples/flyback-92w-qr-r08/) · [报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-92w-qr-r08-report.html) · [报告数据和证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-92w-qr-r08-evidence.zip) |
 
-下载 HTML 后用浏览器打开。两份采用固定模板 V1.0，可直接对照第 05 章冷启动、第 06 章环路、第 07 章四组阶跃、第 08 章 PCB 与温度场，以及附录 A 的本版联合软件报告。它们均为工程评审稿。30 W 的独立板级 FRA 待补，两版均待同版样机实测与放行。
+下载 HTML 后即可离线阅读。V1.1 的桌面左栏可跳转十章与两个附录，手机点左上角“报告目录”展开。第 04 章可旋转 PCB 层叠、拉开各层或单看一层。第 06 章看环路，第 07 章看四组负载阶跃，第 08 章对照 PCB 与温度场，附录 A 展开本版联合报告。
+
+两份报告均为工程评审稿。30 W r02 有 47 项待关闭，包括独立板级 FRA。92 W r08 有 39 项待关闭。各版的样机验证与放行条件见第 10 章。证据包可用于逐字节复现对应的发布版 HTML。[复现步骤与校验方法](docs/report-reproduction.md)
 
 ## 工程流程和接口
 
@@ -46,7 +48,7 @@
 .\hwflow.exe power-workflow --format specification --output 规范.html
 ```
 
-用示例证据包中的 `report.json` 生成报告并核对版式、内容及证据。具体命令、退出码和历史数据处理见[报告复现说明](docs/report-reproduction.md)。固定格式见[工程报告正式规范](recipes/power-supply/开关电源工程报告格式规范-v1.0.html)。其他 AI 检索本目录的 [AGENTS.md](AGENTS.md) 即可沿用同一套流程。
+用示例证据包中的 `report.json` 生成报告并核对版式、内容及证据。具体命令、退出码和历史数据处理见[报告复现说明](docs/report-reproduction.md)。固定格式见[工程报告正式规范](recipes/power-supply/开关电源工程报告格式规范-v1.1.html)。其他 AI 检索本目录的 [AGENTS.md](AGENTS.md) 即可沿用同一套流程。
 
 ## 从源码运行
 
@@ -63,7 +65,7 @@ py -3.13 -m venv .venv
 | --- | --- |
 | `workbench.py`、`hwflow.py` | 桌面和命令行入口 |
 | `product_flow.py`、`product_engine.py` | 阶段执行、输入冻结与记录 |
-| `power_workflow.py`、`power_report*.py` | V2.0 设计流程及 V1.0 报告生成、校验 |
+| `power_workflow.py`、`power_report*.py` | V2.0 设计流程及 V1.1 报告生成、校验 |
 | [recipes/](recipes/) | 电源流程模板与工程配方 |
 | [examples/](examples/) | 可编辑的反激项目及其他接口算例 |
 | [tests/](tests/) | 平台、图板接口、工程验收与报告格式回归 |

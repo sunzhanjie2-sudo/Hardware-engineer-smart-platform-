@@ -52,7 +52,7 @@ class BoardRevisionDialog(QDialog):
     def save(self):
         try:
             self.acceptance.new_revision(self.project, self.code.text(), self.note.text(), self.previous.currentData())
-        except (ValueError, sqlite3.Error) as error:
+        except (ValueError, OSError, sqlite3.Error) as error:
             QMessageBox.warning(self, "版本未创建", str(error))
             return
         self.accept()
@@ -293,9 +293,10 @@ class EvidenceDialog(QDialog):
 
 
 class AcceptancePanel(QWidget):
-    def __init__(self, acceptance, project, open_path, open_test_software):
+    def __init__(self, acceptance, project, open_path, open_test_software, engineering=None):
         super().__init__()
         self.acceptance, self.project, self.open_path = acceptance, project, open_path
+        self.engineering = engineering
         self.versions, self.items = [], []
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -308,6 +309,15 @@ class AcceptancePanel(QWidget):
         layout.addLayout(version_bar)
         self.version_note = label("", "muted", True)
         layout.addWidget(self.version_note)
+        if engineering is not None:
+            history_bar = QHBoxLayout()
+            self.change_button = button("记录变更", self.add_change)
+            self.stack_button = button("预览 PCB 层叠", self.view_stackup)
+            history_bar.addWidget(button("版本与变更记录", self.show_history, "soft"))
+            history_bar.addWidget(self.change_button)
+            history_bar.addWidget(self.stack_button)
+            history_bar.addStretch()
+            layout.addLayout(history_bar)
         actions = QHBoxLayout()
         self.import_button = button("导入测试报告", self.import_report, "primary")
         actions.addWidget(self.import_button)
@@ -365,11 +375,71 @@ class AcceptancePanel(QWidget):
         if dialog.exec():
             self.refresh_versions()
 
+    def show_history(self):
+        from project_versions import refresh
+        try:
+            self.open_path(refresh(self.acceptance.db,self.project["id"])["history"])
+        except (ValueError, OSError, sqlite3.Error) as error:
+            QMessageBox.warning(self,"版本与变更记录",str(error))
+
+    def add_change(self):
+        from project_versions import record_change
+        form = QDialog(self)
+        form.setWindowTitle("记录变更 · "+self.version.currentText())
+        layout = QVBoxLayout(form)
+        fields = QFormLayout()
+        summary, reason, verification, evidence = (QLineEdit() for _ in range(4))
+        def browse():
+            name,_ = QFileDialog.getOpenFileName(form,"选择本项目内的证据",self.project["path"])
+            if name:evidence.setText(name)
+        for name,widget in (("变更内容",summary),("原因",reason),("验证结果",verification)):
+            fields.addRow(name,widget)
+        fields.addRow("证据文件",row(evidence,button("选择",browse)))
+        layout.addLayout(fields)
+        def save():
+            try:
+                record_change(self.engineering,self.version.currentData(),summary.text(),reason.text(),verification.text(),evidence.text())
+            except (ValueError,OSError,sqlite3.Error) as error:
+                QMessageBox.warning(form,"记录变更",str(error))
+                return
+            form.accept()
+        layout.addWidget(footer(form,"保存记录",save))
+        form.exec()
+
+    def view_stackup(self):
+        from current_delivery import current
+        from pcb_stackup import export, view_name
+        from project_versions import FOLDER
+        from kicad_review import sha256
+        try:
+            rev = self.version.currentData()
+            active = current(self.project["path"],self.project["id"])
+            if active and active["revision_id"]==rev and active["has_stackup"]:
+                from PySide6.QtCore import QUrl
+                from PySide6.QtGui import QDesktopServices
+                url=QUrl.fromLocalFile(current(self.project["path"],self.project["id"],verify=True)["report"])
+                url.setFragment("pcb-stackup")
+                if not QDesktopServices.openUrl(url):
+                    self.open_path(active["report"])
+                return
+            cad=self.engineering.plan(rev)["cad"]
+            if cad and Path(cad).with_suffix(".kicad_pcb").is_file():
+                cached=Path(self.project["path"])/FOLDER/view_name(sha256(Path(cad).with_suffix(".kicad_pcb")))
+                if cached.is_file():
+                    self.open_path(cached)
+                    return
+            self.open_path(export(self.engineering,rev)["file"])
+        except (ValueError,OSError,sqlite3.Error) as error:
+            QMessageBox.warning(self,"PCB 层叠",str(error))
+
     def show_version(self, index):
         self.items = []
         self.table.setRowCount(0)
         self.summary_label.setStyleSheet("")
         current = self.versions[index] if index >= 0 else None
+        if self.engineering is not None:
+            self.change_button.setEnabled(current is not None)
+            self.stack_button.setEnabled(current is not None and bool(self.engineering.plan(current["id"])["cad"]))
         self.import_button.setEnabled(current is not None)
         self.table.setVisible(current is not None)
         if current is None:

@@ -9,7 +9,9 @@
 | 磁件 | PQ32/30，60:30:7 匝，辅助绕组供 VCC 和 ZCD |
 | 带宽 | 本版目标 1 kHz，900–1100 Hz 设计窗 |
 
-[下载完整报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-92w-qr-r08-report.html) · [下载报告数据与证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.0.0/flyback-92w-qr-r08-evidence.zip)
+[下载完整报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-92w-qr-r08-report.html) · [下载报告数据与证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-92w-qr-r08-evidence.zip)
+
+本次发布沿用 r08 图板与核查记录，报告模板升至 V1.1。左栏第 04 章可展开实际 PCB 层叠，第 06 章可比较两端点的板级环路，第 08 章可对照 PCB 与温度场，附录 A 可展开本版联合报告。工程评审稿列有 39 项待关闭。
 
 ## 板级结果
 
@@ -28,6 +30,7 @@
 | --- | --- |
 | [kicad/QR_Flyback.kicad_pro](kicad/QR_Flyback.kicad_pro) | 可编辑原理图与 PCB、项目符号/封装库、规则和原理图 PDF |
 | [design/](design/) | 设计软件输入、装配 BOM、电路与 PCB 寄生 |
+| [design/primary-loop/](design/primary-loop/) | 本版初级换流路径与回流标注图、RCD 钳位比与器件应力对照、候选立式电阻封装。各输入端点的 LTspice 网表与日志在证据包的“功率回路专项”目录。 |
 | [spice/板级验证/](spice/板级验证/) | 两端点冷启动和四组动态的 `Flyback.cir` 与工程模型 |
 | [spice/扫频工程/](spice/扫频工程/) | 双端点主扫、半幅和高线加长积分的网表 |
 | [mechanical/](mechanical/) · [checks/](checks/) | 本版沿用的散热组件及其装配条件，板级 FRA、图板检查、原版矩阵 |

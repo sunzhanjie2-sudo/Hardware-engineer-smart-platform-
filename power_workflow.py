@@ -15,7 +15,7 @@ from product_engine import RECIPE, read
 GUIDE = RECIPE.parent / "power-supply" / "workflow.json"
 SNAPSHOT = "workflow/power-supply.json"
 TEMPLATE = "workflow/电源工程报告模板.html"
-SPEC = "workflow/开关电源工程报告格式规范-v1.0.html"
+SPEC = "workflow/开关电源工程报告格式规范-v1.1.html"
 CSS = "workflow/report.css"
 BRIEF = "workflow/AI设计流程.md"
 DATA = "workflow/报告数据模板.json"
@@ -121,7 +121,11 @@ def freeze(folder):
         (folder/name).write_text(content,encoding="utf-8")
     (folder/SPEC).write_bytes(specification(guide).read_bytes())
     (folder/CSS).write_bytes((GUIDE.parent/"report.css").read_bytes())
-    return {name: sha256(folder / name) for name in (SNAPSHOT,*documents,SPEC,CSS)}
+    from pcb_stackup import VIEW
+    from power_report import NAVIGATION
+    for script in (VIEW,NAVIGATION):
+        (folder/"workflow"/script).write_bytes((GUIDE.parent/script).read_bytes())
+    return {name: sha256(folder / name) for name in (SNAPSHOT,*documents,SPEC,CSS,"workflow/"+VIEW,"workflow/"+NAVIGATION)}
 
 
 def specification(guide):
@@ -134,7 +138,7 @@ def specification(guide):
 
 def revision_guide(flow, revision):
     from product_flow import profile
-    from project_report import registered_dir, select_run
+    from project_report import local_receipt, registered_dir, select_run
     info = flow.revision(revision)
     config = profile(flow, revision)
     cad = flow.plan(revision)["cad"]
@@ -143,10 +147,14 @@ def revision_guide(flow, revision):
     context = dict(project_id=info["project"], project_name=info["project_name"], revision_id=revision,
                    revision_code=info["code"], board_sha256=board, recipe=config["template"],
                    workflow_enabled=enabled(config), requirements=flow.requirements(revision), dispositions=[])
+    from project_versions import FOLDER, JSON
+    history_file=Path(info["root"])/FOLDER/JSON
+    if history_file.is_file():
+        context["project_history"]=str(history_file)
     run = select_run(flow, revision=revision, allow_empty=True)
     cards = sorted(registered_dir(flow, revision).glob("*.json"), reverse=True)
     if cards:
-        card = read(cards[0])
+        card = local_receipt(info,read(cards[0]))
         context["review"] = {"run":card["run"], "status":"图板已变化"}
         files_present=all(Path(card[key]).is_file() for key in ("report","package"))
         if not files_present:context["review"]["status"]="归档路径待重新关联"
@@ -177,6 +185,12 @@ def revision_guide(flow, revision):
                         context["disposition_run"] = card["run"]
     if run and (not cards or run[0].name >= cards[0].stem):
         context["review"] = {"run":run[1]["id"], "record":str(run[0] / "product.json")}
+    from current_delivery import current
+    entry = current(info["root"], info["project"])
+    if entry and entry["revision_id"] == revision:
+        if "review" in context:
+            context["archived_review"] = context["review"]
+        context["review"] = current(info["root"], info["project"], verify=True)
     return {**read(GUIDE), "project_context":context}
 
 

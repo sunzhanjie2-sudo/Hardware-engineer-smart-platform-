@@ -22,6 +22,20 @@ from qr_report_annex import compare_boards, html_report_section
 RESOURCES = RECIPE.parent / "power-supply"
 STYLE = RESOURCES / "report.css"
 AUDIT_TAG = '<script type="application/json" id="power-report-audit">'
+NAVIGATION = "report-navigation-v1.1.js"
+
+
+def guide_for_version(guide, version):
+    contract = guide["report_format"]
+    if version == contract["version"]:
+        return guide
+    if version == "1.0" and version in contract.get("compatible_inputs", []):
+        return read(RESOURCES / "v1.0" / "workflow.json")
+    raise ValueError("不支持的工程报告模板版本　" + str(version))
+
+
+def text_digest(text):
+    return sha256(text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")).hexdigest()
 
 
 def document_digest(prefix, audit):
@@ -31,6 +45,20 @@ def document_digest(prefix, audit):
 
 def esc(value):
     return escape(str(value), quote=True)
+
+
+def sidebar(parts, label="报告目录"):
+    links = []
+    for part in parts:
+        group = ' class="toc-appendices"' if part["number"] == "附录 A" else ""
+        links.append(f'<li{group}><a href="#{esc(part["id"])}"><span class="toc-number">{esc(part["number"])}</span>'
+                     f' <span>{esc(part["title"])}</span></a></li>')
+    return ('<a class="report-skip" href="#report-content">跳到正文</a>'
+            '<aside class="report-sidebar" id="report-sidebar">'
+            f'<p class="toc-title">{esc(label)}</p><button class="toc-toggle" type="button" aria-expanded="false" '
+            f'aria-controls="report-toc" aria-label="{esc(label)}"><span class="toc-icon" aria-hidden="true"></span>'
+            f'{esc(label)}<span class="toc-location" aria-hidden="true"></span></button>'
+            f'<nav class="report-toc" id="report-toc" aria-label="{esc(label)}"><ul>{"".join(links)}</ul></nav></aside>')
 
 
 def table(caption, columns, rows, *, wide=False):
@@ -47,6 +75,8 @@ class Markup(HTMLParser):
         self.payloads=[]; self.payload=False
         self.nav=False; self.links=[]; self.section=""; self.headings=[]; self.heading=False
         self.styles=[];self.styling=False;self.figures=[];self.inapplicable=set()
+        self.stack_models=[]; self.stack_recording=False
+        self.in_sidebar=False; self.tocs=[]; self.nav_scripts=[]; self.reading_nav_script=False
 
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
@@ -59,10 +89,20 @@ class Markup(HTMLParser):
         if tag=="figure" and "data-power-figure" in a:self.figures.append((self.section,a["data-power-figure"]))
         if tag=="p" and a.get("data-not-applicable")=="true":self.inapplicable.add(self.section)
         if tag=="h2":self.heading=True; self.headings.append("")
-        if tag=="nav" and a.get("aria-label")=="报告目录":self.nav=True
+        if tag=="aside" and a.get("id")=="report-sidebar":self.in_sidebar=True
+        if tag=="nav" and a.get("aria-label")=="报告目录":
+            self.nav=True
+            self.tocs.append((a.get("id"),self.in_sidebar))
+        if tag=="script" and a.get("id")=="report-navigation":
+            self.reading_nav_script=True;self.nav_scripts.append("")
         if tag=="a" and self.nav:self.links.append(a.get("href"))
         if tag=="iframe":self.frames.append(self.section)
         if tag=="script" and a.get("id")=="power-report-audit":self.recording=True
+        if tag=="script" and a.get("id")=="pcb-stackup-model":
+            if self.section!="layout" or a.get("type")!="application/json":
+                raise ValueError("PCB 层叠模型必须在第 04 章。")
+            self.stack_models.append("")
+            self.stack_recording=True
         if tag=="script" and a.get("type")=="application/octet-stream":
             self.payload=True;self.payloads.append("")
         src=a.get("src") if tag in ("script","img","iframe","source","video","audio","embed") else None
@@ -70,7 +110,9 @@ class Markup(HTMLParser):
         if src and not src.startswith(("data:","about:","#")):self.references.append(src)
 
     def handle_endtag(self, tag):
-        if tag=="script":self.recording=False;self.payload=False
+        if tag=="script":self.recording=False;self.payload=False;self.stack_recording=False
+        if tag=="script":self.reading_nav_script=False
+        if tag=="aside":self.in_sidebar=False
         if tag=="nav":self.nav=False
         if tag=="h2":self.heading=False
         if tag=="style":self.styling=False
@@ -80,10 +122,13 @@ class Markup(HTMLParser):
         if self.heading:self.headings[-1]+=data
         if self.payload:self.payloads[-1]+=data
         if self.styling:self.styles[-1]+=data
+        if self.stack_recording:self.stack_models[-1]+=data
+        if self.reading_nav_script:self.nav_scripts[-1]+=data
 
 
 def verify_html(html, guide, board=None, revision=None):
     page=Markup();page.feed(html)
+    guide=guide_for_version(guide,page.meta.get("hwflow-power-template"))
     slots=guide["report_sections"]
     ids=[s["id"] for s in slots]
     if (page.meta.get("hwflow-power-template")!=guide["report_format"]["version"] or page.sections!=ids or
@@ -91,8 +136,11 @@ def verify_html(html, guide, board=None, revision=None):
         raise ValueError("工程报告的正式模板版本、章节标题、顺序或导航不符。")
     if page.references:raise ValueError("主报告含未内嵌资源　"+page.references[0])
     style_sha=guide["report_format"]["stylesheet_sha256"]
-    if len(page.styles)!=1 or sha256(page.styles[0].replace("\r\n","\n").replace("\r","\n").encode()).hexdigest()!=style_sha:
+    if len(page.styles)!=1 or text_digest(page.styles[0])!=style_sha:
         raise ValueError("报告样式与冻结模板不符。")
+    if navigation:=guide["report_format"].get("navigation"):
+        if page.tocs!=[("report-toc", True)] or len(page.nav_scripts)!=1 or text_digest(page.nav_scripts[0])!=navigation["script_sha256"]:
+            raise ValueError("报告左侧章节导航与冻结模板不符。")
     expected_figures=[(p["id"],f) for p in slots if p["id"] not in page.inapplicable for f in p["figures"]]
     if page.figures!=expected_figures:raise ValueError("规定图位数量、章节或顺序不符。")
     audit=json.loads("".join(page.audit) or "{}")
@@ -106,6 +154,11 @@ def verify_html(html, guide, board=None, revision=None):
     if len(page.payloads)!=len(page.frames) or (page.payloads and sha256(base64.b64decode(page.payloads[0],validate=True)).hexdigest()!=audit["joint_sha256"]):
         raise ValueError("内嵌联合 HTML 与采用的文件摘要不符。")
     if audit["complete"] and (not page.frames or not audit["board_sha256"]):raise ValueError("完整工程报告缺少联合原件或板卡摘要。")
+    if page.stack_models or "pcb_stackup_sha256" in audit:
+        from pcb_stackup import validate
+        if len(page.stack_models)!=1 or sha256(page.stack_models[0].encode()).hexdigest()!=audit.get("pcb_stackup_sha256"):
+            raise ValueError("内嵌 PCB 层叠模型与登记摘要不一致。")
+        validate(json.loads(page.stack_models[0]), audit["board_sha256"])
     prefix,marker,trailer=html.rpartition(AUDIT_TAG)
     if marker!=AUDIT_TAG or trailer.strip()!="".join(page.audit)+'</script></main></body></html>':
         raise ValueError("报告正文或核查记录的结束位置不符。")
@@ -182,7 +235,7 @@ def _format_value(value):
     return "—" if value is None else str(value)
 
 
-def render(guide, data, root, *, template=False, native=None, css=None):
+def render(guide, data, root, *, template=False, native=None, css=None, stack_script=None):
     validate_shape(guide,data)
     paths=evidence_paths(root,data)
     parts=guide["report_sections"]; version=guide["report_format"]["version"]
@@ -201,7 +254,7 @@ def render(guide, data, root, *, template=False, native=None, css=None):
     for field,label in (("project","项目名"),("revision","板次"),("board_sha256","图板摘要"),("date","日期"),("input","输入"),("outputs","输出")):
         if not data[field].strip():gaps.append("首页待补"+label+"。")
     joint=_joint(data,paths,gaps)
-    chapter_body={}; ref_rows=[]
+    chapter_body={}; ref_rows=[]; stack_digest=None
     for key,entry in data["evidence"].items():ref_rows.append((key,entry["path"],entry["sha256"]))
     for part in parts:
         key=part["id"]; sec=data["sections"].get(key,{})
@@ -209,6 +262,8 @@ def render(guide, data, root, *, template=False, native=None, css=None):
         numbers={}; figures={}
         appendix=key in ("decision","sources","joint")
         if why:=sec.get("not_applicable"):
+            if key=="layout" and data.get("pcb_stackup"):
+                raise ValueError("已有 PCB 层叠证据的图板章节应适用。")
             if appendix or key=="requirements" or sec.get("figures") or key in charts or entry_rows or any(r["section"]==key and st!="不适用" for r,st,*_ in facts):
                 raise ValueError("不适用与必备章节或现有结果冲突　"+part["title"])
             chapter_body[key]='<p data-not-applicable="true">不适用　'+esc(why)+"</p>"
@@ -242,6 +297,15 @@ def render(guide, data, root, *, template=False, native=None, css=None):
                 raise ValueError("PCB 与温度场的像素尺寸、原点、方向及坐标登记不一致。")
             content+=compare_boards(figures["8-1a"],figures["8-1b"]) if len(numbers)==2 or template else "".join(figures.values())
         else:content+="".join(figures.values())
+        if key=="layout" and data.get("pcb_stackup"):
+            from pcb_stackup import component
+            ref=data["pcb_stackup"]
+            if ref not in paths:
+                raise ValueError("层叠模型必须引用已登记的证据。")
+            widget,stack_digest=component(read(paths[ref]),data["board_sha256"],stack_script)
+            content+=widget
+        elif key=="layout" and template:
+            content+="<p>PCB 层叠 3D 预览使用本版图板导出的铜形、钻孔、介质与设计厚度。</p>"
         rows=(charts[key][2] if key in charts else [])+entry_rows
         if key in ("fra","step","electrical") and key not in charts and numbers and len(rows)<(4 if key=="step" else 2):
             gaps.append(part["title"]+"待补各输入端点与适用方向的量化结果。")
@@ -300,20 +364,34 @@ def render(guide, data, root, *, template=False, native=None, css=None):
     overview=f'<p class="decision">数字设计　{esc(status)}。{scope}<br>样机放行　{esc(sample)}。</p>'
     if gaps and not template:overview+="<p>优先复核　"+esc("　".join(gaps[:3]))+'　<a href="#sources">查看全部待办</a></p>'
     chapter_body["decision"]=overview+summary+chapter_body["decision"]
-    nav='<nav aria-label="报告目录">'+"".join(f'<a href="#{p["id"]}">{p["number"]}　{esc(p["title"])}</a>' for p in parts)+"</nav>"
-    chapter_body["decision"]+=nav
-    body="".join(f'<section id="{p["id"]}"><h2>{p["number"]}　{esc(p["title"])}</h2>{chapter_body[p["id"]]}</section>' for p in parts)
+    navigation=guide["report_format"].get("navigation")
+    behavior=""
+    if navigation:
+        layout='<body class="report-page">'+sidebar(parts)+'<main id="report-content" tabindex="-1">'
+        section_attrs=' tabindex="-1"'
+        style_path=css or STYLE
+        frozen=Path(style_path).with_name(NAVIGATION)
+        script=(frozen if frozen.is_file() else RESOURCES/NAVIGATION).read_text(encoding="utf-8")
+        behavior=f'<script id="report-navigation">{script}</script>'
+    else:
+        layout="<body><main>"
+        section_attrs=""
+        style_path=css or RESOURCES/"v1.0"/"report.css"
+        nav='<nav aria-label="报告目录">'+"".join(f'<a href="#{p["id"]}">{p["number"]}　{esc(p["title"])}</a>' for p in parts)+"</nav>"
+        chapter_body["decision"]+=nav
+    body="".join(f'<section id="{p["id"]}"{section_attrs}><h2>{p["number"]}　{esc(p["title"])}</h2>{chapter_body[p["id"]]}</section>' for p in parts)
     audit={"template_version":version,"workflow_version":guide["version"],"project":data["project"],"revision":data["revision"],
            "board_sha256":data["board_sha256"],"complete":not gaps and not template,"status":status,"counts":counts,"gaps":gaps,
            "joint_sha256":data["evidence"][data["joint"]["html"]]["sha256"] if joint else None}
+    if stack_digest:audit["pcb_stackup_sha256"]=stack_digest
     title=(data["project"] or "［项目名称］")+"（"+(data["revision"] or "［板次］")+"）工程验证报告"
-    style=(css or STYLE).read_text(encoding="utf-8")
+    style=Path(style_path).read_text(encoding="utf-8")
     html=('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
           f'<meta name="hwflow-power-template" content="{esc(version)}"><link rel="icon" href="data:,"><title>{esc(title)}</title>'
-          f'<style>{style}</style></head><body><main><header><p class="meta">硬件工程师智能平台　·　{esc(status)}</p><h1>{esc(title)}</h1>'
+          f'<style>{style}</style></head>{layout}<header><p class="meta">硬件工程师智能平台　·　{esc(status)}</p><h1>{esc(title)}</h1>'
           f'<p>{esc(data["input"] or "［输入］")}　·　{esc(data["outputs"] or "［各输出］")}</p>'
           f'<p class="meta">{esc(data["date"] or "［报告日期］")}　·　报告模板 V{esc(version)}　·　设计流程 V{esc(guide["version"])}</p>'
-          f'</header>{body}<footer>本版 PCB SHA-256　{esc(data["board_sha256"] or "待定")}</footer>')
+          f'</header>{body}<footer>本版 PCB SHA-256　{esc(data["board_sha256"] or "待定")}</footer>{behavior}')
     audit["document_sha256"]=document_digest(html,audit)
     metadata=json.dumps(audit,ensure_ascii=False,allow_nan=False).replace("<","\\u003c")
     html+=AUDIT_TAG+metadata+'</script></main></body></html>'

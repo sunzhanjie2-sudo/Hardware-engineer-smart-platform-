@@ -33,10 +33,14 @@ def build(dist, *, public_windows=False):
             z.write(workflow.GUIDE,workflow.SNAPSHOT)
             z.write(workflow.specification(guide),workflow.SPEC)
             z.write(workflow.GUIDE.parent/"report.css",workflow.CSS)
+            from power_report import NAVIGATION
+            z.write(workflow.GUIDE.parent/NAVIGATION,"workflow/"+NAVIGATION)
             for fmt,path in (("markdown",workflow.BRIEF),("html",workflow.TEMPLATE),("input",workflow.DATA),("schema",workflow.SCHEMA)):
                 z.writestr(path,workflow.format_guide(guide,fmt).encode("utf-8"))
             z.write(here/"power_board_figures.py","workflow/绘图/power_board_figures.py")
             z.write(workflow.GUIDE.parent/"kicad_board_view.py","workflow/绘图/kicad_board_view.py")
+            z.write(workflow.GUIDE.parent/"export_stackup.py","workflow/绘图/export_stackup.py")
+            z.write(workflow.GUIDE.parent/"stackup-view-v1.js","workflow/stackup-view-v1.js")
         with ZipFile(tmp) as z:
             if bad:=z.testzip():raise ValueError("便携包校验失败　"+bad)
         tmp.replace(target)

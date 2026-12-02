@@ -275,7 +275,7 @@ def current_result(record, root, bound_cad):
         return data
     reason = ""
     try:
-        if not bound_cad or Path(data["cad"]) != Path(bound_cad):
+        if not bound_cad or Path(data["cad"]).resolve() != Path(bound_cad).resolve():
             reason = "本版绑定的 KiCad 工程已变更。"
         else:
             files = inputs(root, bound_cad)

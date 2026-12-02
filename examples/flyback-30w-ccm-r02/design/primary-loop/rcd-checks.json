@@ -1,0 +1,303 @@
+{
+  "board_sha256": "8169077d31991d0601cb0f05c7ec5f6fc3bf11dfb4f4638a49690613389b2a11",
+  "date": "2026-12-01",
+  "mode": "同一冻结铜路与器件模型，单变量试算放电等效电阻。立装与新输入电容的寄生另待改板提取。",
+  "Kc": "稳态窗口中钳位电容电压时间均值 / 同工况额定反射电压基准。卸载末窗仍引用额定 Vr，结果作为参照比。",
+  "power": "电容端电压有效值平方 / 支路总阻值，按串并联均分。",
+  "cases": {
+    "20V-2200ohm": {
+      "bus_V": 20,
+      "R_ohm": 2200,
+      "C_nF": 56,
+      "Vr_ref_V": 15.3595,
+      "window_s": [
+        0.011,
+        0.012
+      ],
+      "previous_window_s": [
+        0.01,
+        0.011
+      ],
+      "stop_s": 0.012,
+      "excitation": "cold start into rated load",
+      "source_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "1b851e2097ad2bee6b4ca7cc6535b5ba0658fe30152af1337d41697b0ca11700",
+        "Flyback.cir": "df220edfe8d13b013b807e5742608e7a88afceef4f31319c5396f9707698e242",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9088fc54ba86276a0b8f81e177d04013815abdfd8fb2206028f3c93482c625fd",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "run_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "1b851e2097ad2bee6b4ca7cc6535b5ba0658fe30152af1337d41697b0ca11700",
+        "Flyback.cir": "5747767c68db5362fa31de49f907f53151ad52fbdc97fb829b82585d4f85a354",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9088fc54ba86276a0b8f81e177d04013815abdfd8fb2206028f3c93482c625fd",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "log_sha256": "dd8958710186f5dd221586280c05989d11da39ee5a962ca4756e581db2449643",
+      "results": {
+        "vc_mean": 28.7643864643,
+        "vc_pre": 28.768548987,
+        "vc_min": 28.2741641998,
+        "vc_max": 29.2994422913,
+        "vc_peak_all": 65.2161254883,
+        "vc_rms": 28.7657874669,
+        "vds_max": 117.089831829,
+        "vds_tail": 61.8770421743,
+        "diode_reverse_peak": 118.568328857,
+        "out_mean": 29.9970081053,
+        "out_pre": 29.9969375209,
+        "kc": 1.8727423721019563,
+        "P_total_W": 0.37612296754130053,
+        "P_each_W": 0.18806148377065027
+      }
+    },
+    "30V-2200ohm": {
+      "bus_V": 30,
+      "R_ohm": 2200,
+      "C_nF": 56,
+      "Vr_ref_V": 15.3595,
+      "window_s": [
+        0.011,
+        0.012
+      ],
+      "previous_window_s": [
+        0.01,
+        0.011
+      ],
+      "stop_s": 0.012,
+      "excitation": "cold start into rated load",
+      "source_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "df220edfe8d13b013b807e5742608e7a88afceef4f31319c5396f9707698e242",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9088fc54ba86276a0b8f81e177d04013815abdfd8fb2206028f3c93482c625fd",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "run_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "5747767c68db5362fa31de49f907f53151ad52fbdc97fb829b82585d4f85a354",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9088fc54ba86276a0b8f81e177d04013815abdfd8fb2206028f3c93482c625fd",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "log_sha256": "3755c31d9703949d03945f936302dcebed816ddab449b9680192d8d1a592d0d3",
+      "results": {
+        "vc_mean": 23.3276140867,
+        "vc_pre": 23.3287970907,
+        "vc_min": 22.9126777649,
+        "vc_max": 23.7631664276,
+        "vc_peak_all": 63.1120281219,
+        "vc_rms": 23.3288206544,
+        "vds_max": 125.111563921,
+        "vds_tail": 64.6452983618,
+        "diode_reverse_peak": 136.69367981,
+        "out_mean": 29.9970033109,
+        "out_pre": 29.9969912643,
+        "kc": 1.5187743147042545,
+        "P_total_W": 0.24737903323870916,
+        "P_each_W": 0.12368951661935458
+      }
+    },
+    "20V-2600ohm": {
+      "bus_V": 20,
+      "R_ohm": 2600,
+      "C_nF": 56,
+      "Vr_ref_V": 15.3595,
+      "window_s": [
+        0.011,
+        0.012
+      ],
+      "previous_window_s": [
+        0.01,
+        0.011
+      ],
+      "stop_s": 0.012,
+      "excitation": "cold start into rated load",
+      "source_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "1b851e2097ad2bee6b4ca7cc6535b5ba0658fe30152af1337d41697b0ca11700",
+        "Flyback.cir": "df220edfe8d13b013b807e5742608e7a88afceef4f31319c5396f9707698e242",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9088fc54ba86276a0b8f81e177d04013815abdfd8fb2206028f3c93482c625fd",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "run_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "1b851e2097ad2bee6b4ca7cc6535b5ba0658fe30152af1337d41697b0ca11700",
+        "Flyback.cir": "5747767c68db5362fa31de49f907f53151ad52fbdc97fb829b82585d4f85a354",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9797b6963a7e457341a8c8e308cf44efa9dc46eb7a633e515ce41896b772aeec",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "log_sha256": "7a34b19d1f0ef609f0e5d5072c86c7f90156e514ac31f5be96a690d3311a640d",
+      "results": {
+        "vc_mean": 30.1425098593,
+        "vc_pre": 30.1460769552,
+        "vc_min": 29.7045860291,
+        "vc_max": 30.6202869415,
+        "vc_peak_all": 69.8618659973,
+        "vc_rms": 30.1435763317,
+        "vds_max": 121.447133064,
+        "vds_tail": 63.2032366991,
+        "diode_reverse_peak": 122.804046631,
+        "out_mean": 29.9970049137,
+        "out_pre": 29.9969351316,
+        "kc": 1.962466868016537,
+        "P_total_W": 0.349475074640394,
+        "P_each_W": 0.174737537320197
+      }
+    },
+    "30V-2600ohm": {
+      "bus_V": 30,
+      "R_ohm": 2600,
+      "C_nF": 56,
+      "Vr_ref_V": 15.3595,
+      "window_s": [
+        0.011,
+        0.012
+      ],
+      "previous_window_s": [
+        0.01,
+        0.011
+      ],
+      "stop_s": 0.012,
+      "excitation": "cold start into rated load",
+      "source_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "df220edfe8d13b013b807e5742608e7a88afceef4f31319c5396f9707698e242",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9088fc54ba86276a0b8f81e177d04013815abdfd8fb2206028f3c93482c625fd",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "run_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "5747767c68db5362fa31de49f907f53151ad52fbdc97fb829b82585d4f85a354",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9797b6963a7e457341a8c8e308cf44efa9dc46eb7a633e515ce41896b772aeec",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "log_sha256": "70c17dab0bdca917ca00616c85ac788ecb699bb29c2e53d772de5e2cb7f5f5c7",
+      "results": {
+        "vc_mean": 24.4123444913,
+        "vc_pre": 24.4099726481,
+        "vc_min": 24.0396003723,
+        "vc_max": 24.8037185669,
+        "vc_peak_all": 67.5201969147,
+        "vc_rms": 24.413266803,
+        "vds_max": 129.325121164,
+        "vds_tail": 65.4092693329,
+        "diode_reverse_peak": 140.872413635,
+        "out_mean": 29.9969981365,
+        "out_pre": 29.9970018898,
+        "kc": 1.589397082671962,
+        "P_total_W": 0.22923369076710068,
+        "P_each_W": 0.11461684538355034
+      }
+    },
+    "30V-2310ohm": {
+      "bus_V": 30,
+      "R_ohm": 2310,
+      "C_nF": 56,
+      "Vr_ref_V": 15.3595,
+      "window_s": [
+        0.011,
+        0.012
+      ],
+      "previous_window_s": [
+        0.01,
+        0.011
+      ],
+      "stop_s": 0.012,
+      "excitation": "cold start into rated load",
+      "source_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "df220edfe8d13b013b807e5742608e7a88afceef4f31319c5396f9707698e242",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "9088fc54ba86276a0b8f81e177d04013815abdfd8fb2206028f3c93482c625fd",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "run_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "5747767c68db5362fa31de49f907f53151ad52fbdc97fb829b82585d4f85a354",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "edcd444b90b39e520e8516d19c9ec4887234a774d4b4cfd5f89e4d130d120062",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "log_sha256": "fe3b03a3b43195da0b779b84d8dab0dd87dc50da7345e34bd1f1ecead8315b18",
+      "results": {
+        "vc_mean": 23.647527511,
+        "vc_pre": 23.647741219,
+        "vc_min": 23.2441692352,
+        "vc_max": 24.072435379,
+        "vc_peak_all": 64.2983570099,
+        "vc_rms": 23.6486422497,
+        "vds_max": 126.256641865,
+        "vds_tail": 64.8788547516,
+        "diode_reverse_peak": 137.771282196,
+        "out_mean": 29.9970036929,
+        "out_pre": 29.9969982296,
+        "kc": 1.5396026896057813,
+        "P_total_W": 0.2421031516252363,
+        "P_each_W": 0.12105157581261815
+      }
+    },
+    "30V-2310ohm-down": {
+      "bus_V": 30,
+      "R_ohm": 2310,
+      "C_nF": 56,
+      "Vr_ref_V": 15.3595,
+      "window_s": [
+        0.02,
+        0.021
+      ],
+      "previous_window_s": [
+        0.019,
+        0.02
+      ],
+      "stop_s": 0.021,
+      "excitation": "cold start and 90 to 10 percent unload",
+      "source_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "e58fe2f155a02116114709a019db8fee197b1a8b3fe9855dd6faacccfd9780c9",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "36fe6879509526a0bebe70d3a44035662fc69adf182be56031aa151d33e7a21c",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "run_sha256": {
+        "coupling.inc": "f583efbf74ba7ceb8784278af0aaad9fb556e486cc1d8a3f73af0d89a8abbb03",
+        "design_params.inc": "9cb03baa7deedfd73e7103cbca3945ad8ad02a86cca718df299b6780dd7a77dc",
+        "Flyback.cir": "12ade3a688e72ab4f48c7b5d4538b5c12f8b8b43862fa4794cb2d67aa94f9088",
+        "GenericFlybackPWM.lib": "91b76cf56c589b00974cbdcccb4a3828da4364b77b08788040188c8d376ddfa1",
+        "power_stage.inc": "ee3f9902a727bdd63ea221477ba82970152978afedc527910b10f472d42fccf3",
+        "support.inc": "7b065430f3ea479e3a2fc2da204f2097baf67814a7b0cbde3df51df96b5d39cc"
+      },
+      "log_sha256": "338f9050cb58b649f3d82cd8224c8a337848c44654425e0b3ef191361d02cb5b",
+      "results": {
+        "vc_mean": 16.2794748645,
+        "vc_pre": 16.2793112081,
+        "vc_min": 15.9979457855,
+        "vc_max": 16.56291008,
+        "vc_peak_all": 64.300403595,
+        "vc_rms": 16.280277282,
+        "vds_max": 126.260254383,
+        "vds_tail": 49.0706673712,
+        "diode_reverse_peak": 137.722122192,
+        "out_mean": 30.0077999305,
+        "out_pre": 30.0077914577,
+        "kc": 1.0598961466519092,
+        "P_total_W": 0.1147391464843313,
+        "P_each_W": 0.05736957324216565
+      }
+    }
+  }
+}

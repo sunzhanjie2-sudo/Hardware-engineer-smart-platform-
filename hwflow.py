@@ -37,12 +37,42 @@ def parser():
     render.add_argument("--output",type=Path,help="保存单文件 HTML，省略时仅检查")
     render.add_argument("--require-complete",action="store_true",help="资料待补或有未关闭超限时返回 3")
     actions.add_parser("projects", help="列出本机项目及板卡版次")
+    actions.add_parser("project-library", help="更新并返回统一工程目录的离线索引")
+    layout = actions.add_parser("refresh-report-layout", help="用原报告数据与证据更新当前交付的 HTML 模板")
+    layout.add_argument("--revision", required=True, type=int)
+    journal = actions.add_parser("project-history", help="更新项目内的版本与变更 HTML、JSON 记录")
+    journal.add_argument("--project", required=True, type=int)
+    archive = actions.add_parser("archive-board", help="按工程内原件补录历史 PCB 与变更依据")
+    archive.add_argument("--project", required=True, type=int)
+    archive.add_argument("--code", required=True)
+    archive.add_argument("--from-code")
+    archive.add_argument("--pcb", required=True, help="PCB 相对工程根目录的路径")
+    archive.add_argument("--summary", required=True)
+    archive.add_argument("--verification", default="")
+    archive.add_argument("--evidence", required=True, help="改版依据相对工程根目录的路径")
+    change = actions.add_parser("record-change", help="登记当前板次的改动、原因、验证与工程内证据")
+    change.add_argument("--revision", required=True, type=int)
+    change.add_argument("--summary", required=True)
+    change.add_argument("--reason", default="")
+    change.add_argument("--verification", default="")
+    change.add_argument("--evidence", type=Path)
+    stack = actions.add_parser("pcb-stackup", help="从同版 PCB 导出离线层叠预览或补入当前报告")
+    stack.add_argument("--revision", required=True, type=int)
+    dest = stack.add_mutually_exclusive_group()
+    dest.add_argument("--output", type=Path, help="独立 HTML 或用于报告的几何 JSON")
+    dest.add_argument("--update-current", action="store_true", help="为本版当前报告补充已核对的层叠视图")
+    publish = actions.add_parser("publish-current", help="核对同版图板、工程报告和证据，整套替换项目当前版")
+    publish.add_argument("--revision", required=True, type=int)
+    publish.add_argument("--report", required=True, type=Path)
+    publish.add_argument("--evidence", required=True, type=Path, help="报告数据 JSON 或包含 report.json 的 ZIP")
+    publish.add_argument("--initial-review", action="store_true", help="首次接管项目时允许登记已核对的工程评审稿")
     project = actions.add_parser("new-project", help="登记已有工程，或新建工程目录")
     project.add_argument("--name", required=True)
     project.add_argument("--folder", default="")
     version = actions.add_parser("new-revision", help="建立新的板卡版次")
     version.add_argument("--project", required=True, type=int)
     version.add_argument("--code", required=True)
+    version.add_argument("--note", default="", help="本版的目的与主要变化")
     version.add_argument("--from-revision", type=int)
     version.add_argument("--power-supply",action="store_true",help="普通 KiCad 电源项目采用正式电源流程")
     for command, help_text in (("bind-cad", "绑定本版 KiCad 工程"), ("requirements", "批量导入或更新规格"),
@@ -92,6 +122,32 @@ def parser():
 def dispatch(args, lib):
     acceptance = Acceptance(lib.db)
     flow = Engineering(lib, acceptance)
+    if args.action == "refresh-report-layout":
+        from current_delivery import refresh_report_layout
+        return refresh_report_layout(flow,args.revision),0
+    if args.action == "project-history":
+        from project_versions import refresh
+        return refresh(lib.db,args.project),0
+    if args.action == "archive-board":
+        from project_versions import historical_board
+        return historical_board(lib.db,args.project,args.code,args.from_code,args.pcb,args.summary,args.verification,args.evidence),0
+    if args.action == "record-change":
+        from project_versions import record_change
+        return record_change(flow,args.revision,args.summary,args.reason,args.verification,args.evidence),0
+    if args.action == "pcb-stackup":
+        if args.update_current:
+            from current_delivery import add_current_stackup
+            return add_current_stackup(flow,args.revision),0
+        from pcb_stackup import export
+        return export(flow,args.revision,args.output),0
+    if args.action == "project-library":
+        from current_delivery import catalog
+        return {"folder": str(lib.root / "工程"), "index": str(catalog(lib))}, 0
+    if args.action == "publish-current":
+        from current_delivery import catalog, publish
+        item = publish(flow, args.revision, args.report, args.evidence, initial_review=args.initial_review)
+        item["index"] = str(catalog(lib))
+        return item, 0
     if args.action=="power-workflow":
         return power_workflow.revision_guide(flow,args.revision),0
     if args.action=="use-power-workflow":
@@ -136,12 +192,14 @@ def dispatch(args, lib):
                 "production_ready":release.get("production_ready",gate.get("production_ready")),"open_gates":gate.get("gaps",[])},(
                 130 if d["state"]=="cancelled" else 2 if faults else 0)
     if args.action == "projects":
+        from current_delivery import current
         return [{"id": p["id"], "name": p["name"], "path": p["path"],
+                 "current": current(p["path"], p["id"]),
                  "revisions": [dict(b) for b in acceptance.revisions(p["id"])]} for p in lib.projects()], 0
     if args.action == "new-project":
         return {"project_id": lib.add_project(args.name, args.folder)}, 0
     if args.action == "new-revision":
-        revision=acceptance.new_revision(args.project,args.code,previous=args.from_revision)
+        revision=acceptance.new_revision(args.project,args.code,args.note,previous=args.from_revision)
         if args.power_supply:product_flow.use_power_workflow(flow,revision)
         return {"revision_id":revision},0
     if args.action == "requirements":
@@ -172,7 +230,12 @@ def main(argv=None):
                          "enable":"hwflow use-power-workflow --revision <ID>","html":"待填单项目报告模板"},
                         {"id":"power-report","template_version":read(power_workflow.GUIDE)["report_format"]["version"],"render":"hwflow power-report --input report.json --output 工程验证报告.html","verify":"hwflow power-report --check-html 文件.html --require-complete"},
                         {"id":"develop","stages":{k:{"name":v[0],"requires":v[1]} for k,v in product_flow.STAGES.items()},
-                         "templates":["buck48-r04","qr92-r06","kicad"]},{"id":"project-report","format":"standalone-html"}],
+                         "templates":["buck48-r04","qr92-r06","kicad"]},{"id":"project-report","format":"standalone-html"},
+                        {"id":"project-library","publish":"hwflow publish-current --revision <ID> --report <HTML> --evidence <JSON/ZIP>",
+                         "refresh_report":"hwflow refresh-report-layout --revision <ID>"},
+                        {"id":"project-history","record":"hwflow record-change --revision <ID> --summary <变更>",
+                         "archive":"hwflow archive-board --help"},
+                        {"id":"pcb-stackup","current":"hwflow pcb-stackup --revision <ID> --update-current"}],
                         "requirement_fields": FIELDS, "methods": METHODS,
                         "run_exit_codes": {"0": "检查通过", "2": "输入或执行错误", "3": "有问题或需复核", "130": "已取消"}}, 0
     elif args.action=="product-template":

@@ -153,7 +153,7 @@ def arguments(flow, revision):
     prior=[]
     if previous:
         prior=sorted(history(flow,previous).glob("*/product.json"),reverse=True)
-    return {"info":info,"profile":config,"cad":cad,"history":str(history(flow,revision)),
+    return {"info":info,"profile":config,"cad":cad,"history":str(history(flow,revision)),"data_root":str(flow.library.root),
             "previous_run":str(prior[0].parent) if prior else None,"tools":tool_paths(flow.library,plan["cli"]),"requirements":flow.requirements(revision),
             "evidence":records_snapshot(flow,revision)}
 
@@ -300,6 +300,12 @@ def execute(args, resume=None, until="release", progress=lambda title: None, can
             "finished" if "release" in data["stages"] else "checkpoint")
         data["ended"]=timestamp()
         r.save()
+        if data["state"] == "finished" and args.get("data_root") and not data.get("current_delivery"):
+            from current_delivery import publish_finished_run
+            entry = publish_finished_run(args["data_root"], folder, data)
+            if entry:
+                data["current_delivery"] = entry
+                r.save()
     return folder/"product.json"
 
 
@@ -319,6 +325,7 @@ def refresh_evidence(args, run, progress=lambda title:None, cancelled=lambda:Fal
             skip.add(read(old/"manifest.json").get("report","项目报告.html"))
         shutil.copytree(old,target,ignore=lambda path,names: (skip if Path(path)==old else {"__pycache__"}).intersection(names))
         for k in ("validation","release"):data["stages"].pop(k,None)
+        data.pop("current_delivery", None)
         data.update(id=target.name,started=timestamp(),state="checkpoint",evidence=args["evidence"],digital_parent=run)
         write(target/"product.json",data)
     return execute(args,resume=target.name,progress=progress,cancelled=cancelled)
