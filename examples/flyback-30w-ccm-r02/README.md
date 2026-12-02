@@ -9,7 +9,7 @@
 | 磁件 | PQ20/20，原边 10 匝，主副边 10+10 匝，辅助 8 匝 |
 | 开关 | 250 kHz，固定频率 CCM |
 
-[下载完整报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-30w-ccm-r02-report.html) · [下载报告数据与证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-30w-ccm-r02-evidence.zip)
+[本版回路图与 RCD 核查](design/primary-loop/) · [V1.1 模板与平台下载](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/tag/v1.1.0)
 
 本次发布沿用 r02 图板与核查记录，报告模板升至 V1.1。左栏第 04 章可逐层查看本板的四层布线，第 08 章可对照铜区与温度场，附录 A 可展开所采用的开关电源设计软件联合报告。工程评审稿列有 47 项待关闭。
 

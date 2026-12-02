@@ -9,7 +9,7 @@
 | 磁件 | PQ32/30，60:30:7 匝，辅助绕组供 VCC 和 ZCD |
 | 带宽 | 本版目标 1 kHz，900–1100 Hz 设计窗 |
 
-[下载完整报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-92w-qr-r08-report.html) · [下载报告数据与证据](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/flyback-92w-qr-r08-evidence.zip)
+[本版回路图与 RCD 核查](design/primary-loop/) · [V1.1 模板与平台下载](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/tag/v1.1.0)
 
 本次发布沿用 r08 图板与核查记录，报告模板升至 V1.1。左栏第 04 章可展开实际 PCB 层叠，第 06 章可比较两端点的板级环路，第 08 章可对照 PCB 与温度场，附录 A 可展开本版联合报告。工程评审稿列有 39 项待关闭。
 

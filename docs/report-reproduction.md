@@ -1,6 +1,6 @@
 # 按归档证据复现工程报告
 
-每个示例的 Release 资产包括一份可离线阅读的 HTML 及一份证据 ZIP。ZIP 中的 `report.json` 记录板次、PCB 摘要、工况、核查值、判据和图表引用。按原目录解压后，平台验证证据摘要，再按同一份正式模板排版。
+本节供持有对应板次报告数据与证据 ZIP 的工程师复现离线 HTML。ZIP 中的 `report.json` 记录板次、PCB 摘要、工况、核查值、判据和图表引用。按原目录解压后，平台验证证据摘要，再按同一份正式模板排版。
 
 v1.1.0 使用报告模板 V1.1。证据包保留兼容的 V1.0 输入结构及本版 PCB 层叠几何。复现这次发布时，请取同一版便携程序与证据包。单独查看版式可下载[空白报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/power-report-template-v1.1.html)。
 
@@ -16,7 +16,7 @@ Expand-Archive -LiteralPath 'C:\Downloads\flyback-30w-ccm-r02-evidence.zip' -Des
 .\hwflow.exe power-report --check-html '.\30w-reproduced.html' --require-complete
 ```
 
-前两个检查验证数据、版式及内容摘要。公开的两份报告均为工程评审稿，最后一条严格检查返回 **3**，表示仍有待闭环事项。退出码 **2** 表示输入、摘要或模板错误。模板校验通过只说明报告及证据与当前版次相符，样机签发依赖工程决定和实物记录。
+前两个检查验证数据、版式及内容摘要。两份示例的报告均为工程评审稿，最后一条严格检查返回 **3**，表示仍有待闭环事项。退出码 **2** 表示输入、摘要或模板错误。模板校验通过只说明报告及证据与当前版次相符，样机签发依赖工程决定和实物记录。
 
 在桌面也可操作。进入「项目工作台 → AI 电源设计流程 → 从数据生成报告」，选择解压后的 `report.json`。重新生成归档 HTML 可直接使用包内输入。重新扫描 KiCad 或运行 SPICE、Elmer 时需要安装原生工具和模型。
 
