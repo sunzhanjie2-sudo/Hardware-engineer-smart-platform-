@@ -16,6 +16,7 @@ import power_workflow as workflow
 from kicad_review import sha256
 from product_engine import read, write
 from power_report_native import from_run
+from report_figure_fixture import prepare,legacy_input
 
 
 class FixedReportTests(unittest.TestCase):
@@ -44,10 +45,6 @@ class FixedReportTests(unittest.TestCase):
             sec.update(summary="规定格式回归",conditions="同一测试工况",evidence=["proof"])
             if k in ("decision","joint","sources"):continue
             sec["rows"]=[["测试"]*len(part["columns"])]
-            if k in ("fra","electrical","step"):continue
-            for slot in part["figures"]:
-                sec["figures"][slot]=dict(evidence="heat" if slot.endswith("b") else "pcb",case="测试工况",
-                                          source="测试图",caption="验证模板",coordinates="顶视 0–8 / 0–5 mm")
         common=dict(case="额定",evidence="proof")
         d["plots"]["fra"]={k:dict(common,frequency_Hz=[100,1000,10000],gain_dB=[10,0,-12],
                              phase_deg=[-80,-120,-170],injection="FB 0.1 Vpp",verification="半幅") for k in ("low","high")}
@@ -58,6 +55,7 @@ class FixedReportTests(unittest.TestCase):
             for k in ("low_up","low_down","high_up","high_down")}
         d["checks"]=[dict(id="cross",section="fra",item="穿越",case="低线",level="板级",use="正式判据",point="R1",
                           window="100–10000 Hz",unit="Hz",source="测试规格",minimum=900,maximum=1100,plot_metric="fra.low.fc_Hz")]
+        prepare(self.root,self.guide,self.data)
 
     def cli(self,*args):
         with redirect_stdout(io.StringIO()):
@@ -88,7 +86,7 @@ class FixedReportTests(unittest.TestCase):
 
     def test_template_sidebar_and_legacy_rendering(self):
         legacy=report.guide_for_version(self.guide,"1.0")
-        older={**self.data,"template_version":"1.0"}
+        older=legacy_input(self.data)
         old_html,old_audit=report.render(legacy,older,self.root)
         self.assertEqual(report.verify_html(old_html,self.guide),old_audit)
         self.assertNotIn('id="report-sidebar"',old_html)
@@ -101,7 +99,7 @@ class FixedReportTests(unittest.TestCase):
             self.assertEqual(mark.links,["#"+p["id"] for p in self.guide["report_sections"]])
             self.assertEqual(len(mark.nav_scripts),1)
             self.assertLess(html.index('<aside'),html.index('<main'))
-        self.assertEqual(audit["template_version"],"1.1")
+        self.assertEqual(audit["template_version"],"1.2")
         self.assertEqual(audit["counts"],old_audit["counts"])
         with self.assertRaisesRegex(ValueError,"左侧章节导航"):
             report.verify_html(rendered.replace('id="report-sidebar"','id="moved-sidebar"',1),self.guide)
@@ -120,11 +118,83 @@ class FixedReportTests(unittest.TestCase):
         self.data["evidence"]["proof"]["sha256"]="0"*64
         with self.assertRaisesRegex(ValueError,"摘要"):report.render(self.guide,self.data,self.root)
 
+    def test_r08_golden_figure_layout_and_substitutions(self):
+        from power_report import text_digest
+        import json
+        contract=self.guide["report_format"]["figure_profile"]
+        reference=read(workflow.GUIDE.parent/contract["reference"])
+        for name,digest in reference["renderer_sha256"].items():
+            self.assertEqual(text_digest((Path(report.__file__).parent/name).read_text("utf-8")),digest,name)
+        html,_=report.render(self.guide,self.data,self.root)
+        page=report.Markup();page.feed(html)
+        self.assertEqual(page.headings,reference["headings"])
+        self.assertEqual(page.links,reference["navigation"])
+        self.assertEqual(page.tables,reference["tables"])
+        self.assertEqual(json.loads(json.dumps(page.figure_media)),reference["figures"])
+        with self.assertRaisesRegex(ValueError,"表位"):
+            report.verify_html(html.replace("表 附录 A-1　","表 附录 A-2　",1),self.guide)
+        self.data["plots"]["electrical"]["low"]["output_V"][1]+=.1
+        with self.assertRaisesRegex(ValueError,"5-1.*固定图式"):
+            report.render(self.guide,self.data,self.root)
+        self.data["plots"]["electrical"]["low"]["output_V"][1]-=.1
+        # Even an image with exactly the reference dimensions cannot replace a registered schematic.
+        screenshot=self.root/"screenshot.png"
+        Image.new("RGB",tuple(reference["figures"]["3-1"][1]),"white").save(screenshot)
+        self.data["evidence"]["截图"]={"path":screenshot.name,"sha256":sha256(screenshot)}
+        self.data["sections"]["design"]["figures"]["3-1"]["evidence"]="截图"
+        with self.assertRaisesRegex(ValueError,"3-1.*固定图式"):
+            report.render(self.guide,self.data,self.root)
+
+    def test_freeze_and_replay_from_cli(self):
+        from copy import deepcopy
+        d=deepcopy(self.data)
+        for sec in d["sections"].values():sec["figures"]={}
+        d["evidence"]={k:e for k,e in d["evidence"].items() if not k.startswith("固定图 ")}
+        source=self.root/"source.json";frozen=self.root/"frozen.json";html=self.root/"frozen.html"
+        write(source,d)
+        self.assertEqual(self.cli("--input",source,"--freeze-input",frozen,"--output",html),0)
+        before=html.read_bytes()
+        with patch("power_report_r08.startup",side_effect=AssertionError("缓存应直接离线复用")):
+            self.assertEqual(self.cli("--input",frozen,"--output",html),0)
+        self.assertEqual(html.read_bytes(),before)
+        self.assertEqual(read(source),d)
+
+    def test_inapplicable_and_missing_sections_keep_their_positions(self):
+        d=self.data
+        d["sections"]["heat"]={"not_applicable":"测试工况不含热模型"}
+        del d["figure_inputs"]["heat"]
+        d["sections"]["design"]={}
+        del d["figure_inputs"]["design"]
+        html,audit=report.render(self.guide,d,self.root)
+        self.assertFalse(audit["complete"])
+        p=report.Markup();p.feed(html)
+        self.assertEqual(len(p.tables),13)
+        self.assertEqual(len(p.figures),7)
+        self.assertEqual(p.inapplicable,{"heat"})
+        for slot in ("3-1","8-1a","8-1b"):
+            self.assertEqual(p.figure_media[slot],("missing",None))
+
+    def test_joint_board_scan_keeps_the_r08_table_and_inline_bode(self):
+        from power_joint_fra import panel,PanelShape,verify_native
+        sweep={"f":[100,1000,3000],"db":[12,0,-8],"phase":[-81,-117,-150]}
+        case=dict(case="测试工况",working_point_valid=True,full=sweep,half=sweep)
+        model=dict(anchor="board-fra",revision="T",point="FB",target_Hz=1000,band_Hz=[900,1100],
+                   minimum_pm_deg=45,half_max_dB=1,half_max_deg=8,cases={"low":case,"high":case},
+                   conditions="同板",review="半幅复查",model="闭环",provenance="测试证据")
+        raw=panel(model);shape=PanelShape("board-fra");shape.feed(raw);shape.verify()
+        native='<select id="chart-choice"></select>'+raw
+        scope=dict(board_sha256="a"*64,revision="T",joint_sha256="b"*64)
+        profile=self.guide["report_format"]["figure_profile"]
+        verify_native(native,"board-fra",profile,scope)
+        with self.assertRaisesRegex(ValueError,"六列表"):
+            verify_native(native.replace("<figure>","<aside>").replace("</figure>","</aside>"),"board-fra",profile,scope)
+
     def test_run_merges_platform_exceedances_and_gates_into_supplied_report(self):
         runfolder=self.root/"run"
         source=runfolder/"inputs/spec"
         source.mkdir(parents=True)
         for entry in self.data["evidence"].values():
+            (source/entry["path"]).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(self.root/entry["path"],source/entry["path"])
         write(source/"report.json",self.data)
         (runfolder/"workflow").mkdir()
@@ -195,6 +265,7 @@ class FixedReportTests(unittest.TestCase):
         receipt = self.root / "receipt.json"
         write(receipt, {**read(receipt), **ref})
         self.data["evidence"]["receipt"]["sha256"] = sha256(receipt)
+        prepare(self.root,self.guide,self.data)
         data, html = self.root / "report.json", self.root / REPORT
         write(data, self.data)
         report.render_file(self.guide, data, html)
@@ -252,7 +323,7 @@ class FixedReportTests(unittest.TestCase):
         self.delivery_project()
         rev,cad,html,source=self.delivery_candidate("A01")
         legacy=report.guide_for_version(self.guide,"1.0")
-        self.data["template_version"]="1.0"
+        self.data=legacy_input(self.data)
         self.data["checks"][0]["maximum"]=900
         write(source,self.data)
         report.render_file(legacy,source,html)
@@ -263,7 +334,7 @@ class FixedReportTests(unittest.TestCase):
         cad.with_suffix(".kicad_pcb").write_text("new revision in progress",encoding="utf-8")
         result=refresh_report_layout(self.flow,rev)
         after=read(folder/CARD)
-        self.assertEqual(after["template_version"],"1.1")
+        self.assertEqual(after["template_version"],"1.2")
         self.assertEqual(result["board_sha256"],first["board_sha256"])
         self.assertEqual(after["files"][EVIDENCE],before["files"][EVIDENCE])
         self.assertEqual({p for p,h in after["files"].items() if before["files"][p]!=h},{REPORT})
@@ -397,6 +468,7 @@ class FixedReportTests(unittest.TestCase):
         source = folder / "inputs" / "spec"
         source.mkdir(parents=True)
         for entry in self.data["evidence"].values():
+            (source/entry["path"]).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(self.root / entry["path"], source / entry["path"])
         write(source / "report.json", self.data)
         shutil.copytree(cad.parent, folder / "work" / "board")

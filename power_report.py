@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 from power_report_data import assess, blank, evidence_paths, limits, number, schema, validate_shape
-from power_report_plots import draw
+from power_report_digital import draw
 from product_engine import RECIPE, read
 from qr_report_annex import compare_boards, html_report_section
 
@@ -23,14 +23,17 @@ RESOURCES = RECIPE.parent / "power-supply"
 STYLE = RESOURCES / "report.css"
 AUDIT_TAG = '<script type="application/json" id="power-report-audit">'
 NAVIGATION = "report-navigation-v1.1.js"
+CHECK_COLUMNS=["指标","工况与层级","测点与窗口","结果","单位","判据","来源","裕量","用途与状态","证据","处置或下一步"]
 
 
-def guide_for_version(guide, version):
+def guide_for_version(guide, version, workflow_version=None):
     contract = guide["report_format"]
+    if version=="1.2" and workflow_version=="2.0" and guide.get("qualification"):
+        return read(RESOURCES/"v2.0"/"workflow.json")
     if version == contract["version"]:
         return guide
-    if version == "1.0" and version in contract.get("compatible_inputs", []):
-        return read(RESOURCES / "v1.0" / "workflow.json")
+    if version in ("1.0", "1.1") and version in contract.get("compatible_inputs", []):
+        return read(RESOURCES / ("v"+version) / "workflow.json")
     raise ValueError("不支持的工程报告模板版本　" + str(version))
 
 
@@ -77,9 +80,34 @@ class Markup(HTMLParser):
         self.styles=[];self.styling=False;self.figures=[];self.inapplicable=set()
         self.stack_models=[]; self.stack_recording=False
         self.in_sidebar=False; self.tocs=[]; self.nav_scripts=[]; self.reading_nav_script=False
+        self.figure_slot=None; self.figure_media={}; self.image_origins={}; self.tables=[]; self.cell_kind=None; self.details_depth=0
 
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
+        if tag=="details":self.details_depth+=1
+        if tag=="figure":self.figure_slot=a.get("data-power-figure")
+        if self.figure_slot and tag in ("img","svg","div") and self.figure_slot not in self.figure_media:
+            if tag=="img":
+                src=a.get("src","")
+                if src.startswith("data:image/png;base64,"):
+                    import struct
+                    header=base64.b64decode(src.split(",",1)[1][:32],validate=True)
+                    if header[:8]!=b"\x89PNG\r\n\x1a\n":raise ValueError("报告的图位含无效 PNG。")
+                    self.figure_media[self.figure_slot]=("img",list(struct.unpack(">II",header[16:24])))
+                    if self.meta.get("hwflow-power-template")=="1.2":
+                        raw=base64.b64decode(src.split(",",1)[1],validate=True)
+                        with Image.open(BytesIO(raw)) as img:
+                            token=img.info.get("hwflow-figure")
+                            if token and img.info.get("hwflow-pixels")!=sha256(img.convert("RGB").tobytes()).hexdigest():
+                                raise ValueError("固定图位像素已改变　"+self.figure_slot)
+                            self.image_origins[self.figure_slot]=(token,sha256(raw).hexdigest())
+            elif tag=="svg":self.figure_media[self.figure_slot]=("svg",a.get("viewbox"))
+            elif a.get("class")=="board-placeholder":self.figure_media[self.figure_slot]=("missing",None)
+        if not self.details_depth:
+            if tag=="table":self.tables.append([self.section,"",[]])
+            if self.tables and tag in ("caption","th"):
+                self.cell_kind=tag
+                if tag=="th":self.tables[-1][2].append("")
         if "id" in a:self.ids.add(a["id"])
         if tag=="meta":self.meta[a.get("name")]=a.get("content")
         if tag=="section":
@@ -110,6 +138,9 @@ class Markup(HTMLParser):
         if src and not src.startswith(("data:","about:","#")):self.references.append(src)
 
     def handle_endtag(self, tag):
+        if tag=="figure":self.figure_slot=None
+        if tag=="details":self.details_depth-=1
+        if tag in ("caption","th"):self.cell_kind=None
         if tag=="script":self.recording=False;self.payload=False;self.stack_recording=False
         if tag=="script":self.reading_nav_script=False
         if tag=="aside":self.in_sidebar=False
@@ -118,6 +149,8 @@ class Markup(HTMLParser):
         if tag=="style":self.styling=False
 
     def handle_data(self, data):
+        if self.cell_kind=="caption":self.tables[-1][1]+=data
+        if self.cell_kind=="th":self.tables[-1][2][-1]+=data
         if self.recording:self.audit.append(data)
         if self.heading:self.headings[-1]+=data
         if self.payload:self.payloads[-1]+=data
@@ -141,19 +174,55 @@ def verify_html(html, guide, board=None, revision=None):
     if navigation:=guide["report_format"].get("navigation"):
         if page.tocs!=[("report-toc", True)] or len(page.nav_scripts)!=1 or text_digest(page.nav_scripts[0])!=navigation["script_sha256"]:
             raise ValueError("报告左侧章节导航与冻结模板不符。")
-    expected_figures=[(p["id"],f) for p in slots if p["id"] not in page.inapplicable for f in p["figures"]]
+    fixed_layout=bool(guide["report_format"].get("figure_profile"))
+    expected_figures=[(p["id"],f) for p in slots if fixed_layout or p["id"] not in page.inapplicable for f in p["figures"]]
     if page.figures!=expected_figures:raise ValueError("规定图位数量、章节或顺序不符。")
     audit=json.loads("".join(page.audit) or "{}")
+    if profile:=guide["report_format"].get("figure_profile"):
+        if audit.get("figure_profile")!=profile["id"]:raise ValueError("报告缺 r08 固定图式标识。")
+        original=(RESOURCES/profile["reference"]).read_bytes()
+        if sha256(original).hexdigest()!=profile["reference_sha256"]:raise ValueError("r08 版式基准文件摘要不符。")
+        reference=json.loads(original)
+        if (page.sections!=reference["sections"] or page.headings!=reference["headings"] or page.links!=reference["navigation"]
+                or style_sha!=reference["css"] or text_digest(page.nav_scripts[0])!=reference["navigation_script"]):
+            raise ValueError("报告的章节、目录或外观与 r08 基准不同。")
+        origins=audit.get("figure_sources",{})
+        archive=profile["archived_figures"].get(audit.get("board_sha256"),{})
+        if set(origins)!=set(page.image_origins):raise ValueError("报告图式来源索引不完整。")
+        for slot,(token,raw_sha) in page.image_origins.items():
+            if not token and archive.get("revision")==audit.get("revision") and archive.get("slots",{}).get(slot)==raw_sha:token=raw_sha
+            if not token or token!=origins[slot]:raise ValueError("图 "+slot+" 未经过本版固定绘图流程。")
+        for section,slot in expected_figures:
+            expected=tuple(reference["figures"][slot])
+            media=page.figure_media.get(slot)
+            if media!=expected and not (media==("missing",None) and (not audit.get("complete") or section in page.inapplicable)):
+                raise ValueError("报告图 "+slot+" 的图型或画幅与 r08 不符。")
+        tables=[]
+        for p in slots:
+            key=p["id"]
+            if key=="sources":
+                tables.extend([[key,"表 B-1　逐项核查",CHECK_COLUMNS],[key,"表 B-2　证据索引",p["columns"]]])
+            else:
+                caption="表 1-1　正式核查范围" if key=="decision" else "表 "+p["number"].lstrip("0")+"-1　"+p["title"]
+                tables.append([key,caption,p["columns"]])
+        if page.tables!=tables or page.tables!=reference["tables"]:
+            raise ValueError("表位、表题、表头或章节顺序与 r08 不符。")
     if (not isinstance(audit,dict) or audit.get("template_version")!=guide["report_format"]["version"] or
-            audit.get("workflow_version")!=guide["version"] or not isinstance(audit.get("gaps"),list) or
+            audit.get("workflow_version")!=guide_for_version(guide,audit["template_version"],audit.get("workflow_version"))["version"] or not isinstance(audit.get("gaps"),list) or
             not isinstance(audit.get("counts"),dict) or set(audit["counts"])!=set(guide["report_format"]["statistics"]) or
             type(audit.get("complete")) is not bool or audit["complete"]!=(not audit["gaps"] and audit.get("status")=="工程验证报告") or
             page.frames!=(["joint"] if audit.get("joint_sha256") else []) or
             (board is not None and audit.get("board_sha256")!=board) or (revision is not None and audit.get("revision")!=revision)):
         raise ValueError("工程报告的审核记录、板次或联合原件数量不符。")
-    if len(page.payloads)!=len(page.frames) or (page.payloads and sha256(base64.b64decode(page.payloads[0],validate=True)).hexdigest()!=audit["joint_sha256"]):
+    joint_bytes=base64.b64decode(page.payloads[0],validate=True) if page.payloads else b""
+    if len(page.payloads)!=len(page.frames) or (page.payloads and sha256(joint_bytes).hexdigest()!=audit["joint_sha256"]):
         raise ValueError("内嵌联合 HTML 与采用的文件摘要不符。")
+    if fixed_layout and joint_bytes and "fra" not in page.inapplicable:
+        from power_joint_fra import verify_native
+        verify_native(joint_bytes.decode("utf-8-sig"),audit.get("joint_fra_anchor",""),profile,audit)
     if audit["complete"] and (not page.frames or not audit["board_sha256"]):raise ValueError("完整工程报告缺少联合原件或板卡摘要。")
+    if audit["workflow_version"]=="3.0" and audit["complete"] and not audit.get("qualification",{}).get("complete"):
+        raise ValueError("V3.0 报告缺少完整的同版验证矩阵。")
     if page.stack_models or "pcb_stackup_sha256" in audit:
         from pcb_stackup import validate
         if len(page.stack_models)!=1 or sha256(page.stack_models[0].encode()).hexdigest()!=audit.get("pcb_stackup_sha256"):
@@ -236,10 +305,24 @@ def _format_value(value):
 
 
 def render(guide, data, root, *, template=False, native=None, css=None, stack_script=None):
+    # Existing V1.2 inputs have no qualification fields. Preserve their original document digest.
+    if not template and guide.get("qualification") and not ({"workflow_version","qualification"}&data.keys()):
+        guide=guide_for_version(guide,guide["report_format"]["version"],"2.0")
     validate_shape(guide,data)
     paths=evidence_paths(root,data)
     parts=guide["report_sections"]; version=guide["report_format"]["version"]
+    fixed=None
+    if guide["report_format"].get("figure_profile"):
+        from power_report_fixed import FixedFigures
+        fixed=FixedFigures(guide["report_format"],data,paths)
     gaps=[]; charts={}; derived={}
+    qa=None
+    qa_detail={}
+    if guide.get("qualification") and not template:
+        from power_qualification import for_report
+        if data.get("workflow_version")!=guide["version"]:
+            raise ValueError("请登记全流程验证对应的设计流程版本。")
+        qa=for_report(data,paths,gaps,qa_detail)
     for key,cases in data.get("plots",{}).items():
         for case in cases.values():
             if case["evidence"] not in paths:raise ValueError("曲线引用未知证据　"+case["evidence"])
@@ -254,7 +337,7 @@ def render(guide, data, root, *, template=False, native=None, css=None, stack_sc
     for field,label in (("project","项目名"),("revision","板次"),("board_sha256","图板摘要"),("date","日期"),("input","输入"),("outputs","输出")):
         if not data[field].strip():gaps.append("首页待补"+label+"。")
     joint=_joint(data,paths,gaps)
-    chapter_body={}; ref_rows=[]; stack_digest=None
+    chapter_body={}; ref_rows=[]; stack_digest=None; figure_sources={}
     for key,entry in data["evidence"].items():ref_rows.append((key,entry["path"],entry["sha256"]))
     for part in parts:
         key=part["id"]; sec=data["sections"].get(key,{})
@@ -262,23 +345,46 @@ def render(guide, data, root, *, template=False, native=None, css=None, stack_sc
         numbers={}; figures={}
         appendix=key in ("decision","sources","joint")
         if why:=sec.get("not_applicable"):
-            if key=="layout" and data.get("pcb_stackup"):
+            if (fixed and key in data.get("figure_inputs",{})) or (key=="layout" and data.get("pcb_stackup")):
                 raise ValueError("已有 PCB 层叠证据的图板章节应适用。")
             if appendix or key=="requirements" or sec.get("figures") or key in charts or entry_rows or any(r["section"]==key and st!="不适用" for r,st,*_ in facts):
                 raise ValueError("不适用与必备章节或现有结果冲突　"+part["title"])
             chapter_body[key]='<p data-not-applicable="true">不适用　'+esc(why)+"</p>"
+            if fixed:
+                empty_figures=[f'<figure data-power-figure="{slot}"><div class="board-placeholder">图 {slot}　{esc(title)}　不适用</div></figure>'
+                               for slot,title in part["figures"].items()]
+                chapter_body[key]+=compare_boards(*empty_figures) if key=="heat" else "".join(empty_figures)
+                chapter_body[key]+=table("表 "+part["number"].lstrip("0")+"-1　"+part["title"],part["columns"],
+                                         [["不适用"]+["—"]*(len(part["columns"])-1)])
             continue
         content=""
-        if sec.get("summary"):content+="<p><strong>"+esc(sec["summary"])+"</strong></p>"
-        if sec.get("conditions"):content+="<p>"+esc(sec["conditions"])+"</p>"
+        if sec.get("summary") or fixed:content+="<p><strong>"+esc(sec.get("summary") or "本章结论待补。")+"</strong></p>"
+        if sec.get("conditions") or fixed:content+="<p>"+esc(sec.get("conditions") or "本章工况与证据范围待补。")+"</p>"
         if template:content+="<p>"+esc(" ".join(part["details"]))+"</p>"
         if not appendix and not sec.get("summary"):gaps.append(f'{part["number"]} {part["title"]} 待补结论。')
         if not appendix and not sec.get("conditions"):gaps.append(part["title"]+"待补工况、测点或核查范围。")
         if sec.get("missing"):gaps.append(part["title"]+"　"+sec["missing"])
         for slot,title in part["figures"].items():
             spec=sec.get("figures",{}).get(slot)
+            if slot=="5-1" and "command_V" in data.get("plots",{}).get("electrical",{}).get("low",{}):
+                title="两端母线就绪后的输出启动、95% 建立时间及峰值"
             label="图 "+slot+"　"+title
-            if key in charts:
+            if fixed and key!="fra":
+                record=fixed.image(key,slot,charts.get(key))
+                if record:
+                    raw,size,coords,case,caption,source=record
+                    numbers[slot]=(size,coords)
+                    figure_sources[slot]=fixed.origin(key,slot)
+                    note=charts[key][1] if key in charts else ""
+                    caption="。".join(x for x in (label,case,caption,note,source) if x)
+                    payload=base64.b64encode(raw).decode("ascii")
+                    figures[slot]=f'<figure data-power-figure="{slot}"><img src="data:image/png;base64,{payload}" alt="{esc(label)}"><figcaption>{esc(caption)}</figcaption></figure>'
+                else:
+                    gaps.append(label+"待补。")
+                    figures[slot]=f'<figure data-power-figure="{slot}"><div class="board-placeholder">{esc(label)}　待补图及数据来源</div></figure>'
+            elif fixed and spec and key=="fra":
+                raise ValueError("图 6-1 必须由两个端点的实扫数组生成。")
+            elif key in charts:
                 if spec:raise ValueError("同一图位同时填入数值曲线和外部图片　"+slot)
                 svg,note,chart_rows=charts[key]
                 source="、".join(dict.fromkeys(case["evidence"] for case in data["plots"][key].values()))
@@ -295,8 +401,19 @@ def render(guide, data, root, *, template=False, native=None, css=None, stack_sc
         if key=="heat" and figures:
             if len(numbers)==2 and (numbers["8-1a"]!=numbers["8-1b"] or not numbers["8-1a"][1]):
                 raise ValueError("PCB 与温度场的像素尺寸、原点、方向及坐标登记不一致。")
-            content+=compare_boards(figures["8-1a"],figures["8-1b"]) if len(numbers)==2 or template else "".join(figures.values())
+            if fixed and len(numbers)==1:raise ValueError("第 08 章的同坐标 PCB 和温度场必须成对提供。")
+            content+=compare_boards(figures["8-1a"],figures["8-1b"]) if fixed or len(numbers)==2 or template else "".join(figures.values())
         else:content+="".join(figures.values())
+        if key=="heat" and (detail:=sec.get("hotspot_section")):
+            ref=detail["image"]
+            ind=detail.get("component")=="inductor"
+            subject="电感内部热点剖面" if ind else "变压器内部热点剖面"
+            alt="电感线包与磁芯的温升剖面" if ind else "变压器线包与中柱气隙的温升剖面"
+            if ref not in paths:raise ValueError("磁件热点剖面须引用已登记的工程图片。")
+            payload,_=_png(paths[ref],data["evidence"][ref]["sha256"])
+            content+=('<details class="native-records" open><summary>'+subject+'</summary>'
+                      '<p>'+esc(detail["caption"])+'</p><img style="max-width:100%;height:auto" alt="'+alt+'" '
+                      'src="data:image/png;base64,'+payload+'"><p>'+esc(detail["method"])+'</p></details>')
         if key=="layout" and data.get("pcb_stackup"):
             from pcb_stackup import component
             ref=data["pcb_stackup"]
@@ -304,13 +421,20 @@ def render(guide, data, root, *, template=False, native=None, css=None, stack_sc
                 raise ValueError("层叠模型必须引用已登记的证据。")
             widget,stack_digest=component(read(paths[ref]),data["board_sha256"],stack_script)
             content+=widget
+        elif key=="layout" and fixed:
+            content+="<p>PCB 层叠 3D 预览　待提供同版铜层、钻孔与介质数据。</p>"
         elif key=="layout" and template:
             content+="<p>PCB 层叠 3D 预览使用本版图板导出的铜形、钻孔、介质与设计厚度。</p>"
         rows=(charts[key][2] if key in charts else [])+entry_rows
+        if fixed and key=="joint" and not rows and joint:
+            j=data["joint"]
+            rows=[[j["run"],j["revision"]+" · "+j["board_sha256"][:16],j.get("fra_anchor") or "实扫证据待补"]]
         if key in ("fra","step","electrical") and key not in charts and numbers and len(rows)<(4 if key=="step" else 2):
             gaps.append(part["title"]+"待补各输入端点与适用方向的量化结果。")
         if template and not rows and not appendix:rows=[["［填写］"]*len(part["columns"])]
-        if rows:content+=table("表 "+part["number"].lstrip("0")+"-1　"+part["title"],part["columns"],rows)
+        if rows or (fixed and key not in ("decision","sources")):
+            visible_rows=rows or [["待补"]*len(part["columns"])]
+            content+=table("表 "+part["number"].lstrip("0")+"-1　"+part["title"],part["columns"],visible_rows)
         refs=sec.get("evidence",[])
         for ref in refs:
             if ref not in paths:raise ValueError("章节引用未知证据　"+ref)
@@ -322,23 +446,25 @@ def render(guide, data, root, *, template=False, native=None, css=None, stack_sc
         if key=="iteration" and not rows and any(st=="超限" for _,st,*_ in facts):
             gaps.append("第 09 章缺超限原因、设计改动和复验记录。")
         if sec.get("missing"):content+='<p class="pending">'+esc(sec["missing"])+'</p>'
-        if native and key in native:content+=native[key]
+        if native and key in native and not fixed:content+=native[key]
         chapter_body[key]=content
     for row,state,margin,detail,anchor in facts:
         if state in ("待验证","待定限值"):gaps.append(f'{row["id"]} · {row["case"]} · {row["level"]}　{state}　{detail}')
         if state=="超限" and not row.get("waiver"):gaps.insert(0,f'{row["id"]} · {row["case"]}　超限，见第 09 章。')
-    if facts:
+    if facts or fixed:
         rows=[]
         for row,state,margin,detail,anchor in facts:
             cells=(row["id"]+" · "+row["item"],row["case"]+" · "+row["level"],row.get("point","")+" · "+row.get("window",""),
                    _format_value(row.get("value")),row.get("unit",""),limits(row),row.get("source",""),"—" if margin is None else f"{margin:.6g}",
                    row["use"]+" · "+state,row.get("evidence",""),detail)
             rows.append((anchor,cells))
-        cols=["指标","工况与层级","测点与窗口","结果","单位","判据","来源","裕量","用途与状态","证据","处置或下一步"]
+        cols=CHECK_COLUMNS
         heads="".join("<th scope=\"col\">"+esc(c)+"</th>" for c in cols)
         cells="".join(f'<tr id="{anchor}">'+"".join("<td>"+esc(v)+"</td>" for v in line)+"</tr>" for anchor,line in rows)
         chapter_body["sources"]+=f'<div class="scroll"><table class="wide"><caption>表 B-1　逐项核查</caption><thead><tr>{heads}</tr></thead><tbody>{cells}</tbody></table></div>'
-    if ref_rows:chapter_body["sources"]+=table("表 B-2　证据索引",parts[-1]["columns"],ref_rows)
+    if ref_rows or fixed:chapter_body["sources"]+=table("表 B-2　证据索引",parts[-1]["columns"],ref_rows or [["待补"]*len(parts[-1]["columns"])])
+    if fixed and native:
+        chapter_body["sources"]+='<details class="native-records"><summary>同版原生计算与工程记录</summary>'+''.join(native.get(p["id"],"") for p in parts)+'</details>'
     chapter_body["joint"]+=joint or '<p class="pending">待补本版采用的原生联合 HTML、输入及运行编号。</p>'
     summary_rows=[(level,c["通过"],c["超限"],c["其中已豁免"],c["待定限值"]+c["待验证"]) for level,c in counts.items()]
     summary=table("表 1-1　正式核查范围",parts[0]["columns"],summary_rows)
@@ -351,6 +477,11 @@ def render(guide, data, root, *, template=False, native=None, css=None, stack_sc
         if unit not in worst or margin<worst[unit][0]:worst[unit]=(margin,row,anchor)
     if worst:
         summary+="<p>各单位最小裕量　"+"　".join(f'<a href="#{a}">{esc(r["item"])} {m:.5g} {esc(u)}（{esc(r["case"])}）</a>' for u,(m,r,a) in worst.items())+"</p>"
+    if qa:
+        from power_review import chapter
+        from power_qualification import read as read_plan
+        summary+=f'<p>全流程验证　已取得 {qa["observed"]}/{qa["planned"]} 组记录，待闭环 {qa["pending"]} 项。模型 {esc(qa["model_id"][:12])}，<a href="#power-qa-matrix">展开附录 B 逐项复核</a>。</p>'
+        chapter_body["sources"]+=chapter(read_plan(paths[data["qualification"]["plan"]]),qa_detail,table,esc)
     gaps=list(dict.fromkeys(gaps))
     if gaps:chapter_body["sources"]+="<h3>待闭环事项</h3><ul>"+"".join("<li>"+esc(g)+"</li>" for g in gaps)+"</ul>"
     count_exceeded=sum(c["超限"] for c in counts.values())
@@ -383,7 +514,11 @@ def render(guide, data, root, *, template=False, native=None, css=None, stack_sc
     audit={"template_version":version,"workflow_version":guide["version"],"project":data["project"],"revision":data["revision"],
            "board_sha256":data["board_sha256"],"complete":not gaps and not template,"status":status,"counts":counts,"gaps":gaps,
            "joint_sha256":data["evidence"][data["joint"]["html"]]["sha256"] if joint else None}
+    if qa:audit["qualification"]=qa
     if stack_digest:audit["pcb_stackup_sha256"]=stack_digest
+    if fixed:
+        audit.update(figure_profile=fixed.profile["id"],figure_sources=figure_sources)
+        if joint:audit["joint_fra_anchor"]=data["joint"].get("fra_anchor","").lstrip("#")
     title=(data["project"] or "［项目名称］")+"（"+(data["revision"] or "［板次］")+"）工程验证报告"
     style=Path(style_path).read_text(encoding="utf-8")
     html=('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'

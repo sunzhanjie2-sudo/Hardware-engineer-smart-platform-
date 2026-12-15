@@ -11,10 +11,17 @@ def add_notices(bundle, root):
     operator = Path(sys.base_prefix) / "LICENSE.txt"
     bundle.write(operator, "licenses/Python-LICENSE.txt")
     versions = [sys.version.split()[0] + " CPython"]
-    for name in ("PySide6-Essentials", "shiboken6", "Pillow", "fastjsonschema", "openpyxl", "et-xmlfile", "PyInstaller"):
+    for name in ("PySide6-Essentials", "shiboken6", "Pillow", "fastjsonschema", "openpyxl", "et-xmlfile", "PyInstaller",
+                 "numpy", "matplotlib", "contourpy", "cycler", "fonttools", "kiwisolver", "packaging",
+                 "pyparsing", "python-dateutil", "six"):
         package = distribution(name)
         versions.append(f"{package.version} {name}")
         for notice in package.files or ():
-            if "licenses" in notice.parts and "LicenseRef-Qt-Commercial" not in str(notice):
-                bundle.write(notice.locate(), f"licenses/{name}/{notice.name}")
+            if not any(part.endswith(".dist-info") for part in notice.parts):
+                continue
+            if "LicenseRef-Qt-Commercial" in str(notice):
+                continue
+            if "licenses" in notice.parts or notice.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE")):
+                relative = notice.parts[notice.parts.index("licenses")+1:] if "licenses" in notice.parts else (notice.name,)
+                bundle.write(notice.locate(), "/".join(("licenses", name, *relative)))
     bundle.writestr("licenses/versions.txt", "\n".join(versions) + "\n")

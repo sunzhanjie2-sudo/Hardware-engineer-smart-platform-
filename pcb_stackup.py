@@ -1,5 +1,7 @@
 """A board-bound, self-contained interactive view for either a report or a standalone HTML."""
+from base64 import b64decode
 from hashlib import sha256
+import struct
 from html import escape
 import json
 from math import isfinite
@@ -14,6 +16,7 @@ from product_engine import RECIPE, read
 
 ASSETS = RECIPE.parent / "power-supply"
 VIEW = "stackup-view-v1.js"
+ASSEMBLY_VIEW = "stackup-view-v2.js"
 SCHEMA = "hwflow.pcb-stackup.v1"
 
 
@@ -39,7 +42,32 @@ def validate(model, board):
                 or (r["thickness_mm"] is not None and not (number(r["thickness_mm"]) and r["thickness_mm"] >= 0))
                 or (r["kind"] != "surface" and (type(r.get("shape")) is not int or not 0 <= r["shape"] < len(shapes)))):
             raise ValueError("层叠材料、厚度或图形索引无效。")
+    if "assembly" in model:
+        _check_parts(model["assembly"],board)
     return model
+
+
+def _check_parts(data,board):
+    if (not isinstance(data,dict) or data.get("schema")!="hwflow.pcb-parts.v1" or data.get("board_sha256")!=board
+            or not isinstance(data.get("pieces"),list) or not isinstance(data.get("unresolved"),list)):
+        raise ValueError("器件几何与图板不一致。")
+    seen=set()
+    budget=20*1024**2
+    for part in data["pieces"]:
+        if (not isinstance(part,dict) or part.get("side") not in ("F","B") or part.get("source") not in ("kicad","package")
+                or not all(isinstance(part.get(k),str) for k in ("ref","value","footprint","mesh"))
+                or not part["ref"] or part["ref"] in seen or len(part["mesh"])>4*((budget+2)//3)):
+            raise ValueError("器件位号或几何信息无效。")
+        seen.add(part["ref"])
+        raw=b64decode(part["mesh"],validate=True)
+        budget-=len(raw)
+        if not raw or budget<0 or len(raw)%54 or any(not(abs(x)<1e5 and abs(y)<1e5 and abs(z)<1e5)
+                for x,y,z in struct.iter_unpack("<3f6x",raw)):
+            raise ValueError("器件三角网格无效。")
+    for key in data["unresolved"]:
+        if not isinstance(key,str) or not key or key in seen:
+            raise ValueError("缺少模型的位号重复或无效。")
+        seen.add(key)
 
 
 def extract(pcb, interpreter):
@@ -119,7 +147,18 @@ def component(model, board, script=None):
         extras.append("部分结构层厚度未登记，展开视图用于查看层序。")
     if model.get("unfilled_zones"):
         extras.append(f'PCB 有 {int(model["unfilled_zones"])} 个铜区尚未填充。')
-    js = (script or ASSETS / VIEW).read_text(encoding="utf-8")
+    viewer = script or ASSETS / VIEW
+    group = model.get("assembly",{})
+    pieces = group.get("pieces",[])
+    if pieces:
+        viewer = viewer.with_name(ASSEMBLY_VIEW)
+        approx = [p["ref"] for p in pieces if p["source"]=="package"]
+        if approx:
+            extras.append(escape("、".join(approx))+" 按封装示意，高度及细节仅供定位，不能用于装配干涉校核。")
+        extras.append("器件显示范围限于板载器件，不含独立散热组件。")
+    if group.get("unresolved"):
+        extras.append("未取得三维模型的位号有 "+escape("、".join(group["unresolved"]))+"。")
+    js = viewer.read_text(encoding="utf-8")
     html = (f'<div id="pcb-stackup"><h3>PCB 层叠 3D 预览</h3><p><strong>{copper} 层铜 · {w:g} × {h:g} mm'
             f' · 标称板厚 {model["nominal_mm"]:g} mm</strong></p><div class="stackup-host"></div>'
             f'<script id="pcb-stackup-model" type="application/json">{data}</script><script>{js}</script>'

@@ -128,7 +128,7 @@ def verify_pair(folder, work, board, revision):
     guide = read(GUIDE)
     audit = verify_html((folder / REPORT).read_text(encoding="utf-8-sig"), guide, board, revision)
     data = unpack_report(folder / EVIDENCE, work)
-    _, rebuilt = render(guide_for_version(guide, audit["template_version"]), data, work)
+    _, rebuilt = render(guide_for_version(guide, audit["template_version"],audit["workflow_version"]), data, work)
     if rebuilt["document_sha256"] != audit["document_sha256"]:
         raise ValueError("报告与证据包中的数据重新生成的正文不一致。")
     return audit
@@ -260,8 +260,12 @@ def publish(flow, revision, report, evidence, *, initial_review=False):
                 from project_versions import refresh
                 refresh(flow.db, project)
                 return current(root, project)
+            if audit["template_version"]!=read(GUIDE)["report_format"]["version"] and not (initial_review and not old):
+                raise ValueError("新交付须使用当前固定模板。可先从原证据生成新版报告。")
             if not audit["complete"] and (old or not initial_review or audit["status"] != "工程评审稿"):
                 raise ValueError("本版仍有待关闭事项，已保留当前版。首次接管已有评审稿可用 --initial-review。")
+            from power_research import guard_delivery
+            guard_delivery(root,project,revision,audit)
             latest = source_files({**info, "root": str(source_root)}, {"design": "bound", "template": "kicad"}, cad)
             if ((not native and Path(flow.plan(revision)["cad"] or "").resolve() != cad)
                     or sources != latest or any(sha256(src) != digest for src, digest in snapshot.items())):
@@ -310,7 +314,7 @@ def refresh_report_layout(flow, revision):
                     raise ValueError("原报告无法从同版证据复现。")
                 html, updated = render(guide,data,work)
                 def engineering_result(value):
-                    return {k:v for k,v in value.items() if k not in ("template_version","document_sha256")}
+                    return {k:v for k,v in value.items() if k not in ("template_version","document_sha256","figure_profile","figure_sources","joint_fra_anchor")}
                 if engineering_result(updated) != engineering_result(audit):
                     raise ValueError("更新模板会改变工程核查记录。")
                 stage = Path(temp)/CURRENT
@@ -397,6 +401,11 @@ def publish_finished_run(data_root, folder, run):
     index = read(folder / "manifest.json")
     if not index.get("report_complete"):
         return None
+    from power_workflow import QUAL
+    if QUAL in run.get('workflow_files',{}):
+        proof=verify_html(inside(folder,index['report']).read_text('utf-8-sig'),read(GUIDE),
+                          index['board_sha256'],run['revision']['code'])
+        if not proof.get('qualification',{}).get('complete'):return None
     lib = Library(Path(data_root))
     try:
         flow = Engineering(lib, Acceptance(lib.db))
@@ -426,6 +435,17 @@ def catalog(lib):
         except (OSError, ValueError, KeyError, TypeError):
             item, state = None, "当前版待核对"
         location = link(path, "工程目录")
+        from power_research import latest
+        try:
+            study=latest(path,project["id"])
+            research=""
+            if study:
+                research=link(study["report"],study["revision"]+" · "+study["status"])
+                if study.get("dashboard"):
+                    research+="　"+link(study["dashboard"],"验证明细")
+                research+=f'<br><small>有据 {study["observed"]}/{study["planned"]} 组 · 待闭环 {study["pending"]} 项</small>'
+        except (ValueError,KeyError,OSError,TypeError):
+            research="研发证据待核对"
         from project_versions import FOLDER, HTML
         if (path / FOLDER / HTML).is_file():
             location += "　" + link(path / FOLDER / HTML, "版本与变更")
@@ -440,7 +460,7 @@ def catalog(lib):
             files = link(saved, "归档报告") if saved else ""
             if saved and state == "已登记":
                 state = "已有归档"
-        rows.append(f'<tr><th scope="row">{escape(project["name"])}</th><td>{state}</td><td class="files">{files}</td><td>{location}</td></tr>')
+        rows.append(f'<tr><th scope="row">{escape(project["name"])}</th><td class="files">{research}</td><td>{state}</td><td class="files">{files}</td><td>{location}</td></tr>')
     doc = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            '<title>硬件工程项目目录</title><link rel="icon" href="data:,"><style>body{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#18333a;'
            'max-width:62rem;margin:6vh auto;padding:0 1rem}h1{font-size:1.65rem}table{border-collapse:collapse;width:100%}'
@@ -450,7 +470,8 @@ def catalog(lib):
            'border-top:1px solid #ccd9dc}th,td{border:0;padding:0}th,td:nth-child(2){grid-column:1/-1}'
            'td:nth-child(2){color:#4c6268;font-size:.9rem}td a{display:inline-block;padding:.3rem 0}'
            '.files:empty::before{content:none}}</style>'
-           '<h1>硬件工程项目目录</h1><table><thead><tr><th>项目</th><th>当前状态</th><th>当前交付</th><th>工程与记录</th>'
+           '<h1>硬件工程项目目录</h1><p>研发验证保留在研结果和未决项。当前交付单独登记，样机放行以签发记录为准。</p>'
+           '<table><thead><tr><th>项目</th><th>研发验证</th><th>交付状态</th><th>当前交付</th><th>工程与记录</th>'
            '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></html>')
     target = root / "项目目录.html"
     tmp = root / (uuid4().hex + ".tmp")

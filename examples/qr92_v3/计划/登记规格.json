@@ -1,0 +1,151 @@
+{
+  "schema": "hwflow.power-qualification.v1",
+  "project": "92 W QR 反激电源",
+  "revision": "r10",
+  "board_sha256": "55a61a4a39afa7b56f710211d53aedabcaa796be6c84a4870a5d8c81f539dfa7",
+  "model_id": "",
+  "package": {
+    "path": "验证证据.zip",
+    "sha256": ""
+  },
+  "coverage": [
+    "requirements",
+    "design",
+    "layout",
+    "model",
+    "startup",
+    "steady",
+    "step",
+    "loop",
+    "tolerance",
+    "fault",
+    "joint",
+    "thermal",
+    "emi",
+    "manufacturing",
+    "bench",
+    "calibration"
+  ],
+  "exclusions": [],
+  "cases": [],
+  "rules": [],
+  "actions": [],
+  "bench": [],
+  "experiments": [],
+  "alternatives": [],
+  "objectives": [],
+  "regression": [],
+  "bench_file": "",
+  "requirements": [
+    {
+      "code": "QR-D3-COLD",
+      "title": "双端冷启动 D3 反压",
+      "unit": "V",
+      "minimum": null,
+      "maximum": 1020.0,
+      "point": "D3 阴极对阳极",
+      "condition": "252 V 与 442 V，20 ms 母线上升，额定电阻负载，零偏置启动",
+      "method": "measurement",
+      "source": "r06 电压应力降额线，原生仿真并列展示，样机验收"
+    },
+    {
+      "code": "QR-DRC",
+      "title": "PCB DRC",
+      "unit": "项",
+      "minimum": null,
+      "maximum": 0.0,
+      "point": "r07 原生图板",
+      "condition": "KiCad 全严重级检查",
+      "method": "drc",
+      "source": "r06 图板审查基线"
+    },
+    {
+      "code": "QR-ERC",
+      "title": "原理图 ERC",
+      "unit": "项",
+      "minimum": null,
+      "maximum": 0.0,
+      "point": "r07 原生图板",
+      "condition": "KiCad 全严重级检查",
+      "method": "erc",
+      "source": "r06 图板审查基线"
+    },
+    {
+      "code": "QR-LOOP-FC",
+      "title": "满载环路 0 dB 交越频率",
+      "unit": "Hz",
+      "minimum": 900.0,
+      "maximum": 1100.0,
+      "point": "V60_PRE 至 R13 上端",
+      "condition": "252 Vdc 与 442 Vdc，60 V / 92 W 额定等效负载。LTspice 板级 FRA",
+      "method": "simulation",
+      "source": "负责人指定 1 kHz。r08 工程设计对照取 ±10%"
+    },
+    {
+      "code": "QR-PARITY",
+      "title": "图板差异",
+      "unit": "项",
+      "minimum": null,
+      "maximum": 0.0,
+      "point": "r07 原生图板",
+      "condition": "KiCad 全严重级检查",
+      "method": "parity",
+      "source": "r06 图板审查基线"
+    },
+    {
+      "code": "QR-Q1-RISE",
+      "title": "弱散热 Q1 结温升",
+      "unit": "K",
+      "minimum": null,
+      "maximum": 40.0,
+      "point": "Q1 结温对环境",
+      "condition": "442 V 满载，40 °C，等效换热 5 W/(m²·K)",
+      "method": "measurement",
+      "source": "r06 项目温升筛查线"
+    },
+    {
+      "code": "QR-T1-RISE",
+      "title": "低线 T1 绕组热点温升",
+      "unit": "K",
+      "minimum": null,
+      "maximum": 40.0,
+      "point": "T1 绕组热点对环境",
+      "condition": "252 V 满载，成机热稳态",
+      "method": "measurement",
+      "source": "r06 磁件计算验收表"
+    },
+    {
+      "code": "QR-UNCONNECTED",
+      "title": "未连接",
+      "unit": "项",
+      "minimum": null,
+      "maximum": 0.0,
+      "point": "r08 原生图板",
+      "condition": "KiCad 全严重级检查",
+      "method": "unconnected",
+      "source": "项目图板审查基线"
+    },
+    {
+      "code": "QR-VDS-COLD",
+      "title": "双端冷启动 Q1 峰值",
+      "unit": "V",
+      "minimum": null,
+      "maximum": 807.5,
+      "point": "Q1 漏极对源极",
+      "condition": "252 V 与 442 V，20 ms 母线上升，额定电阻负载，零偏置启动",
+      "method": "measurement",
+      "source": "r06 电压应力降额线，原生仿真并列展示，样机验收"
+    },
+    {
+      "code": "QR-VDS-LOAD",
+      "title": "高线加载 Q1 峰值",
+      "unit": "V",
+      "minimum": null,
+      "maximum": 807.5,
+      "point": "Q1 漏极对源极",
+      "condition": "442 V，热态预偏置，10%→90% 电阻负载，命令后 60 ms",
+      "method": "measurement",
+      "source": "r06 电压应力降额线，原生仿真并列展示，样机验收"
+    }
+  ]
+}

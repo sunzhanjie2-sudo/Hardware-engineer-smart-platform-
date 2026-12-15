@@ -5,11 +5,11 @@ from pathlib import Path
 import sqlite3
 from zipfile import BadZipFile
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt,QEventLoop,QThread
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QApplication,QComboBox,QDialog,QFileDialog,QFormLayout,QHBoxLayout,QHeaderView,QInputDialog,
-                               QLineEdit,QMessageBox,QScrollArea,QTableWidget,QTableWidgetItem,QTextBrowser,QVBoxLayout,QWidget)
+                               QLineEdit,QMessageBox,QProgressDialog,QScrollArea,QTableWidget,QTableWidgetItem,QTabWidget,QTextBrowser,QVBoxLayout,QWidget)
 from appearance import button,label
 from dialogs import footer,row
 from engineering_ui import ReviewDialog
@@ -19,6 +19,20 @@ import product_flow as flow_api
 import power_workflow
 from product_records import register,register_data
 from product_release import production
+
+
+class ReviewFileTask(QThread):
+    """Run only file-based checks here. All database and UI access stays on the GUI thread."""
+    def __init__(self,work,parent):
+        super().__init__(parent)
+        self.work=work
+        self.error,self.result=None,None
+
+    def run(self):
+        try:
+            self.result=self.work()
+        except Exception as exc:
+            self.error=str(exc) or type(exc).__name__
 
 
 class PowerWorkflowDialog(QDialog):
@@ -31,7 +45,23 @@ class PowerWorkflowDialog(QDialog):
         context=self.guide.get("project_context",{})
         if context:
             layout.addWidget(label(context["project_name"]+"　·　"+context["revision_code"],"section",True))
+            study=context.get("research")
+            entry=context.get("current_delivery")
+            if study or entry:
+                actions=QHBoxLayout()
+                if study:
+                    suffix="" if study["same_revision"] else " · 其他板次"
+                    actions.addWidget(button("研发验证 "+study["revision"]+suffix,
+                        lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(study["report"]))))
+                    if study.get("dashboard"):actions.addWidget(button("验证明细",
+                        lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(study["dashboard"]))))
+                if entry:actions.addWidget(button("当前交付 "+entry["revision"],
+                    lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(entry["report"]))))
+                actions.addStretch()
+                layout.addLayout(actions)
         view=QTextBrowser()
+        view.setOpenLinks(False)
+        view.anchorClicked.connect(lambda url:self.help_view(url.fileName()))
         view.setMarkdown(power_workflow.as_markdown({k:v for k,v in self.guide.items() if k!="project_context"}))
         layout.addWidget(view,1)
         self.notice=label("","muted",True)
@@ -39,19 +69,279 @@ class PowerWorkflowDialog(QDialog):
         self.copy_button=button("复制给 AI",self.copy_guide,"primary")
         self.template_button=button("导出 HTML 报告模板",self.save_template)
         actions=QHBoxLayout()
-        actions.addWidget(self.copy_button);actions.addWidget(self.template_button)
+        actions.addWidget(self.copy_button)
+        actions.addWidget(button("查看正式规范",self.open_specification))
+        actions.addWidget(button("验证与回填说明",lambda:self.help_view("验证与回填.md")))
         if context:
             self.enable_button=button("本版采用流程",self.enable)
             self.enable_button.setDisabled(context["workflow_enabled"])
             actions.addWidget(self.enable_button)
             decisions=context.get("dispositions",[])
-            self.notice.setText("　".join(item["reason"] for item in decisions))
+            self.notice.setText("　".join([item["reason"] for item in decisions]+[context.get("research_issue","")]).strip())
         actions.addStretch()
         layout.addLayout(actions)
-        layout.addLayout(row(button("查看正式规范",self.open_specification),button("导出报告数据",self.save_input),
-                             button("从数据生成报告",self.render_input)))
+        steps=QTabWidget()
+        def tab(title,hint,*buttons):
+            w=QWidget()
+            box=QVBoxLayout(w)
+            box.addWidget(label(hint,"muted",True))
+            for fields in buttons:
+                line=QHBoxLayout()
+                for field in fields:line.addWidget(field,1)
+                box.addLayout(line)
+            steps.addTab(w,title)
+        tab("01　模型与范围","先填两份模板，用同版原件生成模型标识。确认工况、窗口与限值后再冻结范围。",
+            [button("导出验证计划",self.save_plan),button("导出模型输入",partial(self.save_plan,"model")),
+             button("绑定模型原件",partial(self.model_action,True))],
+            [button("复查模型输入",partial(self.model_action,False)),button("冻结范围",partial(self.run_qualification,"freeze")),
+             button("对比范围",partial(self.run_qualification,"against"))])
+        tab("02　工况与样机","按计划复核仿真记录。样机表可以提前导出，临时对照不会改变已归档的结论。",
+            [button("复核验证包",self.inspect_plan),button("导出工况表",partial(self.run_qualification,"matrix")),
+             button("导出待闭环清单",partial(self.run_qualification,"actions"))],
+            [button("封装验证证据",partial(self.run_qualification,"seal")),button("导出待测表",self.export_bench),button("对照实测",self.preview_bench)])
+        reports=[self.template_button,button("导出报告数据",self.save_input),
+                 button("从数据生成报告",self.render_input)]
+        transfer=[button("导出离线复核包",partial(self.review_package,True)),button("校验复核包",partial(self.review_package,False))]
+        if context:transfer.insert(0,button("登记研发报告",self.register_study))
+        tab("03　报告与交接","研发报告与当前交付分别登记。离线复核从包内原件重建报告，不改变签发状态。",reports,transfer)
+        layout.addWidget(steps)
         screen=self.screen().availableGeometry()
         self.resize(min(850,screen.width()-24),min(660,screen.height()-45))
+
+    def help_view(self,name):
+        if name=="模型输入模板.json":return self.save_plan("model")
+        if name=="资格核查模板.json":return self.save_plan()
+        if name==Path(power_workflow.SPEC).name:return self.open_specification()
+        folder=power_workflow.GUIDE.parent
+        paths=["验证与回填.md",*self.guide.get("pcb_review",{}).values()]
+        doc=next((folder/p for p in paths if Path(p).name==name),None)
+        if not doc or not doc.is_file():
+            self.notice.setText("请通过导出功能或便携版的 workflow 目录查看　"+name)
+            return
+        if doc.suffix.lower()!=".md":
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(doc)))
+            return
+        help_dialog=QDialog(self)
+        help_dialog.setWindowTitle(doc.stem)
+        view=QTextBrowser()
+        view.setSearchPaths([str(doc.parent)])
+        view.setOpenExternalLinks(True)
+        view.setMarkdown(doc.read_text("utf-8-sig"))
+        QVBoxLayout(help_dialog).addWidget(view)
+        help_dialog.resize(self.size())
+        help_dialog.exec()
+        help_dialog.deleteLater()
+
+    def review_package(self,create,*_):
+        from power_package import build,verify
+        context=self.guide.get("project_context",{})
+        study=context.get("research") or {}
+        title="导出离线复核包" if create else "校验复核包"
+        start=study.get("input","") if study.get("same_revision") else ""
+        source,_=QFileDialog.getOpenFileName(self,"选择工程报告输入" if create else "选择离线复核包",
+                start if create else (str(Path(start).parent) if start else ""),"JSON (*.json)" if create else "ZIP (*.zip)")
+        if not source:return
+        path=Path(source)
+        def same(data):
+            return not context or (data['project']==context['project_name'] and data['revision']==context['revision_code']
+                    and (not context.get('board_sha256') or data['board_sha256']==context['board_sha256']))
+        target=None
+        if create:
+            try:
+                from power_qualification import read as report_input
+                if not same(report_input(path)):raise ValueError("报告输入与所选项目、板次或图板不一致。")
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                self.notice.setText(str(exc))
+                return
+            target,_=QFileDialog.getSaveFileName(self,"保存独立复核包",str(path.with_name("工程复核包.zip")),"ZIP (*.zip)")
+            if not target:return
+        data=self.file_task(title,"正在核对证据并逐字节重建报告…",partial(build,path,target) if create else partial(verify,path))
+        if data is None:return
+        current="本版" if context and same(data) else ("其他项目或板次" if context else "离线")
+        result=f"{current}复核包已重建一致　{data['project']} · {data['revision']} · {data['status']}"
+        if data.get("planned") is not None:
+            result+=f"　记录 {data['observed']}/{data['planned']} 组，待闭环 {data['open_count']} 项，待测 {data['missing_bench']} 条"
+        self.notice.setText(result)
+        dialog=QMessageBox(self)
+        dialog.setWindowTitle(title)
+        dialog.setText(result)
+        dialog.setInformativeText("本次只核对归档及报告一致性。未更改在研、交付和签发状态。")
+        dialog.setDetailedText(data['file']+"\nSHA-256　"+data['sha256']+f"\n{data['members']} 个压缩包条目")
+        dialog.exec()
+
+    def file_task(self,title,message,work):
+        busy=QProgressDialog(message,"",0,0,self)
+        busy.setCancelButton(None)
+        busy.setWindowTitle(title)
+        busy.setWindowModality(Qt.WindowModality.ApplicationModal)
+        busy.setWindowFlags(Qt.WindowType.Dialog|Qt.WindowType.CustomizeWindowHint|Qt.WindowType.WindowTitleHint)
+        busy.setMinimumDuration(450)
+        busy.setValue(0)
+        loop=QEventLoop()
+        job=ReviewFileTask(work,self)
+        job.finished.connect(loop.quit,Qt.ConnectionType.QueuedConnection)
+        job.start()
+        loop.exec()
+        job.wait()
+        busy.reset()
+        busy.close()
+        busy.deleteLater()
+        job.deleteLater()
+        if job.error:
+            self.notice.setText("复核失败　"+job.error)
+            return None
+        return job.result
+
+    def save_plan(self,kind=None,*_):
+        is_model=kind=="model"
+        path,_=QFileDialog.getSaveFileName(self,"导出模型输入" if is_model else "导出同版验证计划",
+                                          "模型输入.json" if is_model else "计划草稿.json","JSON (*.json)")
+        if path:
+            try:
+                if Path(path).exists() or Path(path).suffix.lower()!=".json":raise ValueError("请为模板指定未使用的 JSON 文件名。")
+                power_workflow.save_text(path,power_workflow.format_guide(self.guide,"model" if is_model else "qualification"))
+            except (OSError,ValueError) as exc:self.notice.setText(str(exc))
+            else:self.notice.setText("已导出　"+path)
+
+    def model_action(self,create,*_):
+        from types import SimpleNamespace
+        import power_model
+        from power_qualification import read as load_plan
+        source,_=QFileDialog.getOpenFileName(self,"选择验证计划 JSON","","JSON (*.json)")
+        if not source:return
+        try:
+            path=Path(source)
+            data=load_plan(path)
+            context=self.guide.get('project_context',{})
+            if context and (data['project']!=context['project_name'] or data['revision']!=context['revision_code']
+                     or context.get('board_sha256') and data['board_sha256']!=context['board_sha256']):
+                raise ValueError('请导出当前图板对应的计划。')
+            draft=dest=None
+            if create:
+                draft,_=QFileDialog.getOpenFileName(self,"选择已填写原件相对路径的模型输入",str(path.parent),"JSON (*.json)")
+                if not draft:return
+            folder=QFileDialog.getExistingDirectory(self,"选择原件所在证据源目录",str(path.parent))
+            if not folder:return
+            if create:
+                dest,_=QFileDialog.getSaveFileName(self,"另存已绑定的新计划",str(path.with_name("qualification.json")),"JSON (*.json)")
+                if not dest:return
+            info,_=power_model.command(SimpleNamespace(input=path,source=folder,draft=draft,output=dest))
+            label="已绑定" if create else "已复核"
+            self.notice.setText(f"{label} {len(info['references'])} 件模型原件　{info['model_id'][:12]}　{info['plan']}")
+        except (OSError,ValueError,KeyError,TypeError,AttributeError) as exc:self.notice.setText(str(exc))
+
+    def register_study(self):
+        from power_research import register as register_report
+        source,_=QFileDialog.getOpenFileName(self,"选择项目研发验证子目录内的报告输入","","JSON (*.json)")
+        if not source:return
+        try:
+            path=Path(source)
+            data=read(path)
+            item=data.get("evidence",{}).get("验证明细")
+            dashboard=path.parent/item["path"] if item else None
+            result=register_report(self.flow,self.revision,path,dashboard)
+            self.guide=power_workflow.revision_guide(self.flow,self.revision)
+            self.notice.setText(f'已登记研发验证 {result["revision"]}，{result["observed"]}/{result["planned"]} 组。当前交付不变。重新打开本窗口查看最新入口。')
+        except (OSError,ValueError,TypeError,KeyError,sqlite3.Error,BadZipFile) as exc:self.notice.setText(str(exc))
+
+    def scope_action(self,mode,path):
+        from types import SimpleNamespace
+        from power_scope import command
+        if mode=="freeze":
+            file,_=QFileDialog.getSaveFileName(self,"保存新的复验范围快照",str(path.with_name("范围快照.json")),"JSON (*.json)")
+        else:
+            file,_=QFileDialog.getOpenFileName(self,"选择原范围快照",str(path.parent),"JSON (*.json)")
+        if not file:return
+        result,code=command(SimpleNamespace(input=path,freeze=Path(file) if mode=="freeze" else None,
+                                             against=Path(file) if mode=="against" else None))
+        if mode=="freeze":
+            msg=f'已冻结 {result["planned"]} 组，未覆盖工况 {len(result["uncovered"])} 组，未覆盖领域 {len(result["missing_domains"])} 个。'
+            details=[result["sha256"],"工况　"+"、".join(result["uncovered"]),"领域　"+"、".join(result["missing_domains"])]
+        else:
+            msg=("范围已变更" if code else "范围一致")+f'。当前共 {result["planned"]} 组。'
+            details=[result["before"],result["after"],*result["fields"]]
+            for group,d in result["changes"].items():
+                for k,label in (("removed","删除"),("added","增加"),("changed","改动")):
+                    if d[k]:details.append(group+"　"+label+"　"+"、".join(d[k]))
+                if d.get("order_changed"):details.append(group+"　顺序变化")
+        self.notice.setText(msg)
+        dialog=QMessageBox(self)
+        dialog.setWindowTitle("复验范围")
+        dialog.setText(msg)
+        dialog.setDetailedText("\n".join(details))
+        dialog.exec()
+
+    def inspect_plan(self):
+        self.run_qualification("check")
+
+    def export_bench(self):
+        self.run_qualification("template")
+
+    def preview_bench(self):
+        self.run_qualification("preview")
+
+    def run_qualification(self,mode,*_):
+        from power_qualification import qualify,read as plan_data
+        from power_bench import template
+        study=self.guide.get("project_context",{}).get("research") or {}
+        default=study.get("plan","") if study.get("same_revision") else ""
+        source,_=QFileDialog.getOpenFileName(self,"选择验证计划 JSON",default,"JSON (*.json)")
+        if not source:return
+        try:
+            path=Path(source)
+            plan=plan_data(path)
+            context=self.guide.get("project_context",{})
+            if context and (plan["project"]!=context["project_name"] or plan["revision"]!=context["revision_code"]
+                            or context.get("board_sha256") and plan["board_sha256"]!=context["board_sha256"]):
+                raise ValueError("验证计划与所选项目或板次不一致。")
+            if mode in ("freeze","against"):return self.scope_action(mode,path)
+            if mode=="seal":
+                from types import SimpleNamespace
+                from power_qualification import command
+                if plan["package"].get("sha256"):raise ValueError("该计划已封包，请选未归档的计划。")
+                snap,_=QFileDialog.getOpenFileName(self,"选择求解前的范围快照",str(path.parent),"JSON (*.json)")
+                if not snap:return
+                folder=QFileDialog.getExistingDirectory(self,"选择专用证据源目录，核对全部文件并回填计划中的 ZIP 摘要",str(path.parent))
+                if not folder:return
+                args=SimpleNamespace(input=path,expect_plan=Path(snap),seal_source=Path(folder),matrix=None,actions=None,
+                                     output=None,bench=None,bench_template=None,require_complete=False)
+                result=self.file_task("封装验证证据","核对冻结范围、原件、工况和样机记录…",partial(command,args))
+                if result is None:return
+                info=result[0]
+                self.notice.setText(f"证据已封装并回填计划　记录 {info['observed']}/{info['planned']} 组，待闭环 {info['pending']} 项。")
+                return
+            csv=None
+            if mode=="preview":
+                csv,_=QFileDialog.getOpenFileName(self,"选择实测表，仅作预览",str(path.parent),"CSV (*.csv)")
+                if not csv:return
+            if mode=="template":
+                from power_scope import inspect
+                if not inspect(plan)['bench']:raise ValueError("请先在计划中列出样机待测点。")
+            else:
+                a=self.file_task("全流程验证","正在逐项核对判断依据和工况记录…",partial(qualify,path,csv))
+                if a is None:return
+            if mode in ("template","matrix","actions"):
+                import power_review
+                label={"template":"空白待测表","matrix":"工况与裕量","actions":"待闭环清单"}[mode]
+                name,_=QFileDialog.getSaveFileName(self,"保存"+label,str(path.with_name(label+".csv")),"CSV (*.csv)")
+                if not name:return
+                if Path(name).exists() or Path(name).suffix.lower()!=".csv":raise ValueError("请另取新 CSV 文件名。")
+                body=template(plan) if mode=="template" else getattr(power_review,"tasks" if mode=="actions" else "matrix")(plan,a)
+                power_workflow.save_text(name,body)
+                self.notice.setText("已导出"+label+"　"+name)
+                return
+            b=a.get("preview_only",a["bench"])
+            brief=f'{a["observed"]}/{a["planned"]} 组记录 · 待闭环 {len(a["open"])} 项 · 待实测 {len(b["missing"])} 项'
+            if csv:brief+=f' · 实测异常或待判 {len(b["conflicts"])} 项 · 仅预览'
+            self.notice.setText(brief)
+            dialog=QMessageBox(self)
+            dialog.setWindowTitle("全流程验证")
+            dialog.setText(brief)
+            lines=[v["issue"] for v in a["open"]]
+            if csv:lines=[r["id"]+"　"+r["state"] for r in b["rows"]]+[r["group"]+"　"+r["state"] for r in b["calibration"]]+lines
+            dialog.setDetailedText("\n".join(lines) or "本次验证包无待闭环项。样机签发单独办理。")
+            dialog.exec()
+        except (ValueError,OSError,KeyError,TypeError,BadZipFile) as exc:self.notice.setText(str(exc))
 
     def copy_guide(self):
         QApplication.clipboard().setText(power_workflow.format_guide(self.guide,"markdown"))
@@ -91,7 +381,8 @@ class PowerWorkflowDialog(QDialog):
             name=report_name({"project_name":data["project"],"code":data["revision"]})
             target,_=QFileDialog.getSaveFileName(self,"保存单项目工程报告",str(Path(source).with_name(name)),"HTML (*.html)")
             if not target:return
-            audit=render_file(self.guide,source,target)
+            audit=self.file_task("工程报告","正在核对数据并生成报告…",partial(render_file,self.guide,source,target))
+            if audit is None:return
             self.notice.setText(f'{audit["status"]}　待闭环 {len(audit["gaps"])} 项　{target}')
         except (ValueError,OSError,KeyError,TypeError) as exc:self.notice.setText(str(exc))
 

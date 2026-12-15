@@ -1,0 +1,1975 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "开关电源工程报告数据 V1.2",
+  "description": "evidence 使用相对本 JSON 的路径与文件 SHA-256。各章 rows 的列次序见工作流 report_sections。每个图位引用 evidence 编号。图 8-1a、b 的 coordinates 填同一组板边、原点、方向及刻度。核查 value 支持单值、[最小值,最大值] 或与 expected 比较的离散值。联合 HTML 内的实扫证据以 fra_anchor 指向对应原件章节。",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hwflow.power-report.v1"
+    },
+    "template_version": {
+      "type": "string",
+      "enum": [
+        "1.2",
+        "1.1",
+        "1.0"
+      ]
+    },
+    "project": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "board_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "input": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "requirements": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "design": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {
+                "3-1": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "case": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coordinates": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence",
+                    "case",
+                    "caption",
+                    "source"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "layout": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {
+                "4-1": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "case": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coordinates": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence",
+                    "case",
+                    "caption",
+                    "source"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "electrical": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {
+                "5-1": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "case": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coordinates": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence",
+                    "case",
+                    "caption",
+                    "source"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "fra": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {
+                "6-1": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "case": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coordinates": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence",
+                    "case",
+                    "caption",
+                    "source"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "step": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {
+                "7-1": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "case": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coordinates": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence",
+                    "case",
+                    "caption",
+                    "source"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "heat": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 5,
+                "maxItems": 5
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {
+                "8-1a": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "case": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coordinates": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence",
+                    "case",
+                    "caption",
+                    "source"
+                  ]
+                },
+                "8-1b": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "case": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coordinates": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence",
+                    "case",
+                    "caption",
+                    "source"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            },
+            "hotspot_section": {
+              "type": "object",
+              "properties": {
+                "image": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "caption": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "method": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "component": {
+                  "type": "string",
+                  "enum": [
+                    "transformer",
+                    "inductor"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "image",
+                "caption",
+                "method"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "iteration": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 6,
+                "maxItems": 6
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "fabrication": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "joint": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "sources": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "missing": {
+              "type": "string"
+            },
+            "not_applicable": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "figures": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false,
+              "required": []
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "requirements",
+              "design",
+              "layout",
+              "electrical",
+              "fra",
+              "step",
+              "heat",
+              "iteration",
+              "fabrication",
+              "joint",
+              "sources"
+            ]
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "case": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "板级",
+              "联合软件",
+              "样机"
+            ]
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "正式判据",
+              "设计对照",
+              "仅记录"
+            ]
+          },
+          "point": {
+            "type": "string"
+          },
+          "window": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "minimum": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maximum": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "include_min": {
+            "type": "boolean"
+          },
+          "include_max": {
+            "type": "boolean"
+          },
+          "expected": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "plot_metric": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "not_applicable": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "waiver": {
+            "type": "object",
+            "properties": {
+              "board_sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "authority": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "date": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "check_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "case": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "板级",
+                  "联合软件",
+                  "样机"
+                ]
+              },
+              "evidence_sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "board_sha256",
+              "revision",
+              "authority",
+              "date",
+              "reason",
+              "check_id",
+              "case",
+              "level",
+              "evidence_sha256"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "section",
+          "item",
+          "case",
+          "level",
+          "use"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ]
+      }
+    },
+    "joint": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "html": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "input": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "run": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "board_sha256": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{64}$"
+            },
+            "fra_evidence": {
+              "type": "string"
+            },
+            "fra_anchor": {
+              "type": "string"
+            },
+            "receipt": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "html",
+            "input",
+            "run",
+            "revision",
+            "board_sha256"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "workflow_version": {
+      "const": "3.0"
+    },
+    "qualification": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "plan": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "package": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "plan",
+            "package"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "figure_inputs": {
+      "type": "object",
+      "properties": {
+        "design": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "layout": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "heat": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "required": [],
+      "description": "第 03、04、08 章的平台绘图输入，各值为已登记的同版 JSON 证据键。各字段与例子见固定图式说明。"
+    },
+    "pcb_stackup": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "第 04 章离线 PCB 层叠模型的 evidence 键，几何导出格式须为 hwflow.pcb-stackup.v1，板卡摘要须与本版一致。"
+    },
+    "plots": {
+      "type": "object",
+      "properties": {
+        "fra": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "frequency_Hz": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "gain_dB": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "phase_deg": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "injection": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "verification": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "frequency_Hz",
+                "gain_dB",
+                "phase_deg",
+                "injection",
+                "verification"
+              ]
+            },
+            "high": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "frequency_Hz": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "gain_dB": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "phase_deg": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "injection": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "verification": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "frequency_Hz",
+                "gain_dB",
+                "phase_deg",
+                "injection",
+                "verification"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "high"
+          ]
+        },
+        "electrical": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "time_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "bus_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "output_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "vcc_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "gate_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "zoom_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "first_drive_ms": {
+                  "type": "number"
+                },
+                "takeover_ms": {
+                  "type": "number"
+                },
+                "pwm_duty": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "command_V": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "time_ms",
+                "bus_V",
+                "output_V",
+                "vcc_V",
+                "zoom_ms",
+                "first_drive_ms",
+                "point"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "takeover_ms",
+                    "gate_V"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "command_V"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "pwm_duty"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "required": [
+                    "command_V",
+                    "pwm_duty"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "takeover_ms"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "gate_V"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "high": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "time_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "bus_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "output_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "vcc_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "gate_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "zoom_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "first_drive_ms": {
+                  "type": "number"
+                },
+                "takeover_ms": {
+                  "type": "number"
+                },
+                "pwm_duty": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "command_V": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "time_ms",
+                "bus_V",
+                "output_V",
+                "vcc_V",
+                "zoom_ms",
+                "first_drive_ms",
+                "point"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "takeover_ms",
+                    "gate_V"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "command_V"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "pwm_duty"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "required": [
+                    "command_V",
+                    "pwm_duty"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "takeover_ms"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "gate_V"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "high"
+          ]
+        },
+        "step": {
+          "type": "object",
+          "properties": {
+            "low_up": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "time_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "voltage_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load_unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "edge_us": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "repetition": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "band_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "time_ms",
+                "load",
+                "voltage_V",
+                "load_unit",
+                "point",
+                "edge_us",
+                "repetition"
+              ]
+            },
+            "low_down": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "time_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "voltage_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load_unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "edge_us": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "repetition": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "band_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "time_ms",
+                "load",
+                "voltage_V",
+                "load_unit",
+                "point",
+                "edge_us",
+                "repetition"
+              ]
+            },
+            "high_up": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "time_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "voltage_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load_unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "edge_us": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "repetition": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "band_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "time_ms",
+                "load",
+                "voltage_V",
+                "load_unit",
+                "point",
+                "edge_us",
+                "repetition"
+              ]
+            },
+            "high_down": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "case": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "time_ms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "voltage_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2
+                },
+                "load_unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "edge_us": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "repetition": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "band_V": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "case",
+                "time_ms",
+                "load",
+                "voltage_V",
+                "load_unit",
+                "point",
+                "edge_us",
+                "repetition"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "low_up",
+            "low_down",
+            "high_up",
+            "high_down"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "template_version",
+    "project",
+    "revision",
+    "date",
+    "board_sha256",
+    "input",
+    "outputs",
+    "sections",
+    "checks",
+    "evidence",
+    "joint"
+  ]
+}

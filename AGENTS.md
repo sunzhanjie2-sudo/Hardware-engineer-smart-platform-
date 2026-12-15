@@ -1,6 +1,6 @@
 # 开关电源设计与报告
 
-本平台的开关电源项目执行电源设计流程 V2.0，使用工程报告模板 V1.1。桌面、命令行和各类 AI 共用平台内置的规则、结构化输入和渲染器。规则适用于新板、改版及新增的开关电源项目。板次、设计指标、项目例外和样机决定按工程独立登记。
+本平台的开关电源项目执行电源设计流程 V3.0，使用工程报告模板 V1.2。桌面、命令行和各类 AI 共用平台内置的规则、结构化输入和渲染器。规则适用于新板、改版及新增的开关电源项目。板次、设计指标、项目例外和样机决定按工程独立登记。
 
 ## 开始或续作
 
@@ -26,11 +26,21 @@
 
 ## 工程执行
 
+做电源 PCB 布局或评审时，从流程 JSON 的 `pcb_review` 读取设计要点、结构化清单和 Excel 模板。路径相对流程 JSON 所在目录，源码在 `recipes/power-supply/`，便携包和项目快照在 `workflow/`。按具体拓扑选择，先画每个高频闭环，再核对铜路、回流、器件应力、绝缘与热。结果绑定板次、判据及证据，超限留原值并复验。
+
+安全专题见 `pcb_review.safety`。先判定供电边界、市场与适用产品标准，建立能量源、防护措施和可触及端子表。空气间隙、爬电距离、固体绝缘按端点对分别复核。将受控图纸、器件认可条件、型式和生产例行试验分别登记。依据或实物证据不足的适用项列为待验证。
+
 接手项目先读工程内的「版本管理/变更记录.json」。新建板次用 `new-revision --project <项目ID> --code <板次> --from-revision <来源版ID> --note <改动目的>`。每轮工程变更用 `record-change --revision <版本ID> --summary <改动> --reason <原因> --verification <复验结果> --evidence <工程内文件>` 登记。版本记录保留来源板次、图板摘要、交付状态、交付文件差异和证据摘要。
 
 第 04 章在图 4-1 后展示交互式 PCB 层叠。原生流程从冻结图板生成。外部报告用 `pcb-stackup --revision <版本ID> --output pcb-stackup.json` 生成几何文件，加入 evidence，将该证据键填入报告数据的 pcb_stackup 字段。材料与厚度采用原生设计值，缺项保留待核。接管已有报告后用 `pcb-stackup --revision <版本ID> --update-current` 可给同版交付补图。
 
-冻结规格及端口，完成拓扑、器件及磁件设计，核对图板并回填寄生。按固定硬件复算低线和高线的冷启动、稳态、器件应力、闭环扫频及四组负载阶跃。联合软件与实装板级模型分列取证。按位号的损耗交给热模型，用同坐标实际 PCB 与温度场核对热点。归档制造、实测证据及本版放行条件。完整八个环节及所需输入输出见 power-workflow。
+有器件数据时，层叠预览默认显示装配。KiCad 关联的模型按原始变换导出。未关联的 QR 定制封装仅在有对应绘图规则时按封装示意，并标明来源。缺模型的位号单列。切换单层自动隐藏器件，回到全部结构层后恢复选择。示意外形不得用于核定器件高度、间距或装配干涉。
+
+电源流程分成 16 步。规格、方案、磁件、寄生和实装参数冻结后，按同一组输入复算高低线冷启动、稳态、器件应力、环路与双向阶跃。另做容差、故障恢复、联合模型差异、EMI 风险、板级和磁件内部热场、装配与同版样机验证。按位号将损耗交给热模型。对接近限值的结果加密网格或改变采样精度，记录边界数据和剩余不确定度。
+
+新流程先读工作流目录中的《验证与回填.md》。求解前导出并填写验证计划，用 power-plan 冻结范围。完成后核对范围变更、计划与验证包。首轮失败和诊断、候选、实际采用版本各自留证。用同一工况和窗口的独立样机验证校准，未测量时导出待测表。不得代填实测或以项目已有豁免替代新板复验。
+
+读取 project_context 时同时核对 research、current_delivery、same_revision 和各自图板摘要。研发验证放入该工程的「研发验证」子目录，用 research-report 登记。研发报告及明细和当前交付分开。发现 research_issue 时先核对原件。
 
 反激初级优先布置本地输入陶瓷电容、变压器初级、主开关和分流回程。第 04 章沿实际焊盘标明去回路、最窄铜宽、回流过孔和提取端口，用同一方法比较改板前后的寄生。母线回接式 RCD 从 Kc=2 试算，第 03 章并列端点计算值和实装阻容。立式电阻作为节省占地的候选，记录封装占地、装配高度、重复脉冲能力和热降额。第 05、08 章用实装支路复核开关尖峰及单颗电阻负荷。
 
@@ -39,15 +49,31 @@
 ## 生成与检查
 
 ~~~powershell
-.\hwflow.exe power-workflow --format input --output report.json
+.\hwflow.exe power-workflow --revision <本机版本ID> --format input --output report.json
+.\hwflow.exe power-workflow --revision <本机版本ID> --format qualification --output 计划草稿.json
+.\hwflow.exe power-workflow --revision <本机版本ID> --format model --output 模型输入.json
+.\hwflow.exe power-model --input 计划草稿.json --source 证据源 --draft 模型输入.json --output qualification.json
+.\hwflow.exe power-model --input qualification.json --source 证据源
+.\hwflow.exe power-plan --input qualification.json --freeze scope.json
+.\hwflow.exe power-plan --input qualification.json --against scope.json
+.\hwflow.exe power-qualify --input qualification.json --expect-plan scope.json --seal-source 证据源
+.\hwflow.exe power-qualify --input qualification.json --expect-plan scope.json --output 资格核查.json
+.\hwflow.exe power-qualify --input qualification.json --expect-plan scope.json --matrix 工况与裕量.csv --actions 待闭环清单.csv
+.\hwflow.exe power-qualify --input qualification.json --bench-template 空白待测.csv
 .\hwflow.exe power-workflow --format schema --output schema.json
 .\hwflow.exe power-report --input report.json --output "项目名（板次）工程验证报告.html"
 .\hwflow.exe power-report --input report.json --require-complete
+.\hwflow.exe power-package --input report.json --output 研究复核包.zip
+.\hwflow.exe power-package --verify 研究复核包.zip
 ~~~
+
+复核包以报告输入为入口，内含证据与原始判据。校验时从原件重建正文，校验成功不代表实物合格。保留外部 ZIP 摘要，限制报告内嵌数据与跨机器发出的资料范围。便携版附带的数值示例和同版项目原件分开保存。读取同名项目时以板卡与模型摘要为准。
 
 填写板次、PCB SHA-256 和项目工况。sections 的 rows 按工作流中各章的 columns 顺序填写。证据登记为相对数据 JSON 的路径及文件 SHA-256。checks 按指标、工况和层级建唯一记录，数值可填单值或范围。正式判据由平台按原始精度计算裕量。正式限值待定、实测缺失、项目豁免、设计对照与仅记录分别呈现。豁免保留原始超限。
 
-plots 可填两个端点的频率、增益和展开相位，两个端点的启动通道，或四组阶跃的负载与电压时序。采样单位和字段见 JSON Schema。曲线复算值可在 checks 的 plot_metric 引用，例如 fra.low.fc_Hz、fra.high.pm_deg、step.high_up.min_V 或 electrical.low.peak_V。对应核查共用同一数值及来源。已有合格图样也可通过 figures 的规定图位引用 PNG。两张热图对照素材填写相同的板边、原点、方向及毫米坐标说明。joint 只引用本版采用的一份完整 HTML、同次输入、运行编号、板卡摘要及原生扫频证据和页面锚点。
+plots 可填两个端点的频率、增益和展开相位，两个端点的启动通道，或四组阶跃的负载与电压时序。采样单位和字段见 JSON Schema。曲线复算值可在 checks 的 plot_metric 引用，例如 fra.low.fc_Hz、fra.high.pm_deg、step.high_up.min_V 或 electrical.low.peak_V。对应核查共用同一数值及来源。第 03、04、08 章填 figure_inputs，平台绘制三行功能路径、全板与回路放大、同坐标 PCB 与热图。第 05、07 章由数值曲线生成固定分面。图位以 92 W QR r08 带左侧目录的当前交付为基准。普通截图与缩板对照放在附录 B 的工程证据中。两张热图对照素材填写相同的板边、原点、方向及毫米坐标说明。joint 只引用本版采用的一份完整 HTML、同次输入、运行编号、板卡摘要及原生扫频证据和页面锚点。
+
+新导出的计算软件联合报告按 r08 在评审结论后显示板级实扫、半幅六列表和内嵌波特图。可用 `hwflow.exe power-joint-fra` 生成该小节，最终 HTML 与原运行、输入和板次绑定。
 
 正式报告固定十章及两个附录。数据缺失时原位列出待办，生成评审稿。带 --require-complete 检查时，退出码 0 表示报告完整，3 表示仍有缺口或未关闭超限，2 表示数据、摘要或格式错误。样机签发使用平台的同版实测与放行流程。使用 develop 原生运行时，可在本版产品配置中设置 report_input 为工程内的数据 JSON 相对路径，平台会同版冻结、核对并归档。
 
@@ -55,4 +81,4 @@ plots 可填两个端点的频率、增益和展开相位，两个端点的启�
 
 左侧目录按正文顺序列出十章和两个附录。桌面滚动时高亮当前章节，窄屏可从左上角展开。打印时正文占满版心。由报告数据生成的当前交付可用 `refresh-report-layout --revision <版本ID>` 按新版式重排，平台会从原证据复现两版报告并核对工程判定。
 
-便携包内的 workflow/开关电源工程报告格式规范-v1.1.html 可离线阅读。独立 HTML 规范、空白模板、数据和完整 Schema 也可随时从 EXE 导出。换机后在软件库登记本机 KiCad、仿真器和开关电源设计软件。读取规范、渲染和校验报告直接使用随包的 hwflow.exe。
+便携包内的 workflow/开关电源工程报告格式规范-v1.2.html 可离线阅读。独立 HTML 规范、空白模板、数据和完整 Schema 也可随时从 EXE 导出。换机后在软件库登记本机 KiCad、仿真器和开关电源设计软件。读取规范、渲染和校验报告直接使用随包的 hwflow.exe。

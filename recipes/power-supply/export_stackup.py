@@ -128,13 +128,18 @@ def extract(path):
             path_ids[vector] = len(paths)
             paths.append(vector)
         row["shape"] = path_ids[vector]
+    from stackup_components import assembly
+    parts = assembly(path,board,k,origin,layers)
     if path.read_bytes() != raw:
         raise ValueError("导出期间 PCB 已变化。")
     unfilled = sum(not zone.GetIsRuleArea() and not zone.IsFilled() for zone in board.Zones())
-    return dict(schema="hwflow.pcb-stackup.v1", board_sha256=sha256(raw).hexdigest(),
+    model = dict(schema="hwflow.pcb-stackup.v1", board_sha256=sha256(raw).hexdigest(),
                 kicad=k.GetBuildVersion(), nominal_mm=k.ToMM(board.GetDesignSettings().GetBoardThickness()),
                 size_mm=[k.ToMM(box.GetWidth()), k.ToMM(box.GetHeight())], outline=list(rings(outline)),
                 layers=layers, paths=paths, unfilled_zones=unfilled)
+    if parts["pieces"] or parts["unresolved"]:
+        model["assembly"] = dict(parts, board_sha256=model["board_sha256"])
+    return model
 
 
 if __name__ == "__main__":

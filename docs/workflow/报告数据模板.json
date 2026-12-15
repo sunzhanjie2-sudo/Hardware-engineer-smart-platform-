@@ -1,0 +1,115 @@
+{
+  "schema": "hwflow.power-report.v1",
+  "template_version": "1.2",
+  "project": "",
+  "revision": "",
+  "date": "",
+  "board_sha256": "",
+  "input": "",
+  "outputs": "",
+  "sections": {
+    "decision": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "requirements": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "design": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "layout": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "electrical": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "fra": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "step": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "heat": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "iteration": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "fabrication": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "joint": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    },
+    "sources": {
+      "summary": "",
+      "conditions": "",
+      "rows": [],
+      "figures": {},
+      "evidence": [],
+      "missing": ""
+    }
+  },
+  "plots": {},
+  "checks": [],
+  "evidence": {},
+  "joint": null,
+  "figure_inputs": {},
+  "workflow_version": "3.0",
+  "qualification": null
+}

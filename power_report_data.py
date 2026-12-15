@@ -38,6 +38,8 @@ def schema(guide):
         row = {**array({"type": ["string", "number"]}), "minItems": len(part["columns"]), "maxItems": len(part["columns"])}
         content[key] = obj({"summary": text, "conditions": text, "rows": array(row), "missing": text,
                             "not_applicable": text, "evidence": array(name), "figures": obj({k: fig for k in part["figures"]})})
+        if key=="heat":
+            content[key]["properties"]["hotspot_section"]=obj({"image":name,"caption":name,"method":name,"component":options(("transformer","inductor"))},["image","caption","method"])
     waive = obj({"board_sha256": digest, "revision": name, "authority": name, "date": name, "reason": name,
                  "check_id": name, "case":name, "level":options(contract["statistics"]), "evidence_sha256": digest},
                 ["board_sha256","revision","authority","date","reason","check_id","case","level","evidence_sha256"])
@@ -55,6 +57,12 @@ def schema(guide):
               "evidence":{"type":"object","propertyNames":name,"additionalProperties":record},
               "joint":{"anyOf":[joint,{"type":"null"}]}}
     required = list(fields)
+    if guide.get("qualification"):
+        fields["workflow_version"]={"const":guide["version"]}
+        fields["qualification"]={"anyOf":[obj({"plan":name,"package":name},("plan","package")),{"type":"null"}]}
+    if contract.get("figure_profile"):
+        fields["figure_inputs"] = {**obj(dict.fromkeys(("design","layout","heat"),name)),
+            "description":"第 03、04、08 章的平台绘图输入，各值为已登记的同版 JSON 证据键。各字段与例子见固定图式说明。"}
     fields["pcb_stackup"] = {**name, "description":"第 04 章离线 PCB 层叠模型的 evidence 键，几何导出格式须为 hwflow.pcb-stackup.v1，板卡摘要须与本版一致。"}
     samples = {**array(number), "minItems":2}
     pair = {**samples,"maxItems":2}
@@ -65,9 +73,16 @@ def schema(guide):
         "fra":cases(("low","high"),{"frequency_Hz":samples,"gain_dB":samples,"phase_deg":samples,
                                    "injection":name,"verification":name}),
         "electrical":cases(("low","high"),{"time_ms":samples,"bus_V":samples,"output_V":samples,"vcc_V":samples,
-                                          "gate_V":samples,"zoom_ms":pair,"first_drive_ms":number,"takeover_ms":number,"point":name}),
+                                          "gate_V":samples,"zoom_ms":pair,"first_drive_ms":number,"takeover_ms":number,
+                                          "pwm_duty":samples,"command_V":{"type":"number","exclusiveMinimum":0},"point":name},
+                                          ("gate_V","takeover_ms","pwm_duty","command_V")),
         "step":cases(("low_up","low_down","high_up","high_down"),{"time_ms":samples,"load":samples,"voltage_V":samples,
                      "load_unit":name,"point":name,"edge_us":{"type":"number","exclusiveMinimum":0},"repetition":name,"band_V":pair},("band_V",))})
+    # Choose exactly one event. A DC post-regulator starts with a live control rail.
+    for startup in fields["plots"]["properties"]["electrical"]["properties"].values():
+        startup["oneOf"] = [
+            {"required":["takeover_ms","gate_V"],"not":{"anyOf":[{"required":["command_V"]},{"required":["pwm_duty"]}]}},
+            {"required":["command_V","pwm_duty"],"not":{"anyOf":[{"required":["takeover_ms"]},{"required":["gate_V"]}]}}]
     return {"$schema":"http://json-schema.org/draft-07/schema#", "title":"开关电源工程报告数据 V"+contract["version"],
             "description":"evidence 使用相对本 JSON 的路径与文件 SHA-256。各章 rows 的列次序见工作流 report_sections。每个图位引用 evidence 编号。图 8-1a、b 的 coordinates 填同一组板边、原点、方向及刻度。核查 value 支持单值、[最小值,最大值] 或与 expected 比较的离散值。联合 HTML 内的实扫证据以 fra_anchor 指向对应原件章节。",
             **obj(fields,required)}
@@ -79,7 +94,8 @@ def blank(guide, context=None):
             "project":context.get("project_name",""), "revision":context.get("revision_code",""), "date":"",
             "board_sha256":context.get("board_sha256") or "", "input":"", "outputs":"",
             "sections":{p["id"]:{"summary":"","conditions":"","rows":[],"figures":{},"evidence":[],"missing":""}
-                        for p in guide["report_sections"]}, "plots":{}, "checks":[], "evidence":{}, "joint":None}
+                        for p in guide["report_sections"]}, "plots":{}, "checks":[], "evidence":{}, "joint":None,
+            **({"figure_inputs":{}} if guide["report_format"].get("figure_profile") else {})}
 
 
 def validate_shape(guide, data):

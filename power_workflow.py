@@ -15,11 +15,14 @@ from product_engine import RECIPE, read
 GUIDE = RECIPE.parent / "power-supply" / "workflow.json"
 SNAPSHOT = "workflow/power-supply.json"
 TEMPLATE = "workflow/电源工程报告模板.html"
-SPEC = "workflow/开关电源工程报告格式规范-v1.1.html"
+SPEC = "workflow/开关电源工程报告格式规范-v1.2.html"
 CSS = "workflow/report.css"
 BRIEF = "workflow/AI设计流程.md"
 DATA = "workflow/报告数据模板.json"
 SCHEMA = "workflow/报告数据格式.json"
+QUAL = "workflow/资格核查模板.json"
+MODEL = "workflow/模型输入模板.json"
+METHOD = "workflow/验证与回填.md"
 
 
 def enabled(profile):
@@ -33,12 +36,23 @@ def as_markdown(guide):
         lines.extend(["", f"## {index}. {step['title']}", "", "输入包括" + "、".join(step["inputs"]) + "。", ""])
         lines.extend("- " + action for action in step["actions"])
         lines.extend(["", "交付" + "、".join(step["evidence"]) + "。", step["decision"]])
+        if step["id"] == "cad" and (pcb_review := guide.get("pcb_review")):
+            lines.extend(["", f"[电源 PCB 设计要点]({pcb_review['guide']}) · "
+                          f"[结构化检查项与资料来源]({pcb_review['checklist']}) · "
+                          f"[可填写的 Excel 清单]({pcb_review['workbook']})"])
+            if safety := pcb_review.get("safety"):
+                lines.append(f"[安规审查与绝缘路径记录]({safety})")
     if iteration := guide.get('iteration'):
         lines.extend(['','## '+iteration['title'],'',iteration['trigger']])
         for stage in iteration['steps']:
             lines.extend(['','### '+stage['title'],''])
             lines.extend('- '+action for action in stage['actions'])
         lines.extend(['','本轮记录包含'+'、'.join(iteration['record_columns'])+'。',iteration['decision']])
+    if guide.get("qualification"):
+        lines.extend(["","## 同版验证与样机回填","",
+          "按[模型输入模板](模型输入模板.json)登记 PCB、原理图、物料、计算器参数、寄生与场解原件。power-model 核实摘要后输出绑定计划，求解前再复查。",
+          "按[验证与回填](验证与回填.md)填写[资格核查模板](资格核查模板.json)。新建报告保留 workflow_version 与 qualification，计划与验证 ZIP 都须列入报告证据。旧版可复现，不能替代新板的验证矩阵。",
+          "读取登记样机要求，填入同版预测值。导出待测 CSV，原件和报告分别核对。外部数据预览不签发。见文末工具入口。"])
     lines.extend(["", "## 报告结构", ""])
     for part in guide["report_sections"]:
         lines.append("- " + (part.get("number","")+" "+part["title"]).strip() + "｜" + " · ".join(part["columns"]))
@@ -48,6 +62,10 @@ def as_markdown(guide):
         lines.extend(["","## 正式报告模板 V"+contract["version"], *("- "+item for item in contract["rules"]),
                       "", "新项目先导出报告数据模板和 JSON Schema。sections 中 rows 的每行按上表字段次序填写。证据用相对 JSON 的文件与 SHA-256 引用。可从 plots 的低线和高线原始数组生成标准曲线。",
                       "已接入产品配置时把 report_input 填为相对项目根目录的数据 JSON。平台运行时会冻结数据、附件与模板。"])
+        if contract.get("figure_profile"):
+            lines.extend(["","## r08 固定图式",""])
+            lines.extend("- 图 "+k+"　"+v["composition"] for k,v in contract["figure_profile"]["slots"].items())
+            lines.extend(["","### 提供图式数据","",*("- "+s for s in contract["figure_input_instructions"])])
     lines.extend(["", "## 工具入口", ""])
     lines.extend("- " + item["task"] + "　`" + item["command"] + "`" + ("　" + item["tool"] if "tool" in item else "")
                  for item in guide["interfaces"])
@@ -117,15 +135,24 @@ def freeze(folder):
     guide=read(target)
     documents={TEMPLATE:report_template(guide), BRIEF:as_markdown(guide), DATA:format_guide(guide,"input"),
                SCHEMA:format_guide(guide,"schema")}
+    if guide.get("qualification"):
+        documents[QUAL]=format_guide(guide,"qualification")
+        documents[MODEL]=format_guide(guide,"model")
+        documents[METHOD]=(GUIDE.parent/"验证与回填.md").read_text("utf-8")
     for name,content in documents.items():
         (folder/name).write_text(content,encoding="utf-8")
     (folder/SPEC).write_bytes(specification(guide).read_bytes())
     (folder/CSS).write_bytes((GUIDE.parent/"report.css").read_bytes())
-    from pcb_stackup import VIEW
+    from pcb_stackup import VIEW, ASSEMBLY_VIEW
     from power_report import NAVIGATION
-    for script in (VIEW,NAVIGATION):
-        (folder/"workflow"/script).write_bytes((GUIDE.parent/script).read_bytes())
-    return {name: sha256(folder / name) for name in (SNAPSHOT,*documents,SPEC,CSS,"workflow/"+VIEW,"workflow/"+NAVIGATION)}
+    resources=[VIEW,ASSEMBLY_VIEW,NAVIGATION,*guide.get("pcb_review", {}).values()]
+    if profile:=guide["report_format"].get("figure_profile"):
+        resources.append(profile["reference"])
+    for relative in resources:
+        destination = folder / "workflow" / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((GUIDE.parent / relative).read_bytes())
+    return {name: sha256(folder / name) for name in (SNAPSHOT,*documents,SPEC,CSS,*("workflow/"+r for r in resources))}
 
 
 def specification(guide):
@@ -191,6 +218,17 @@ def revision_guide(flow, revision):
         if "review" in context:
             context["archived_review"] = context["review"]
         context["review"] = current(info["root"], info["project"], verify=True)
+    from power_research import latest
+    try:
+        research=latest(Path(info["root"]),info["project"])
+    except (OSError,KeyError,ValueError,TypeError) as exc:
+        research=None
+        context["research_issue"]="在研记录需重新核对。"+str(exc)
+    if research:
+        context["research"]=research
+        context["research"]["same_revision"]=research["revision_id"]==revision and board==research["board_sha256"]
+    if entry:
+        context["current_delivery"]={k:entry[k] for k in ("revision","revision_id","report","status","board_sha256")}
     return {**read(GUIDE), "project_context":context}
 
 
@@ -218,10 +256,18 @@ def apply_dispositions(checks, decision_file, project, board, revision, evidence
 
 
 def format_guide(guide, fmt):
+    if fmt=="model":
+        from power_model import template
+        return json.dumps(template(guide.get("project_context")),ensure_ascii=False,indent=2,allow_nan=False)+"\n"
+    if fmt=="qualification":
+        from power_qualification import new_plan
+        return json.dumps(new_plan(guide.get("project_context")),ensure_ascii=False,indent=2,allow_nan=False)+"\n"
     if fmt=="specification":return specification(guide).read_text(encoding="utf-8")
     if fmt in ("input","schema"):
         from power_report import blank,schema
         data=blank(guide,guide.get("project_context")) if fmt=="input" else schema(guide)
+        if fmt=="input" and guide.get("qualification"):
+            data.update(workflow_version=guide["version"],qualification=None)
         return json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n"
     if fmt == "html":
         return report_template(guide)
@@ -235,7 +281,8 @@ def save_text(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + "." + uuid4().hex + ".tmp")
     try:
-        temp.write_text(text, encoding="utf-8")
+        # CSV writers have already emitted delimiters including CRLF on Windows.
+        temp.write_text(text, encoding="utf-8", newline="" if path.suffix.lower()==".csv" else None)
         temp.replace(path)
     finally:
         temp.unlink(missing_ok=True)

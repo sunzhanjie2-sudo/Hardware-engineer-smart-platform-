@@ -1,0 +1,40 @@
+{
+  "schema": "hwflow.power-qualification.v1",
+  "project": "",
+  "revision": "",
+  "board_sha256": "",
+  "model_id": "",
+  "package": {
+    "path": "验证证据.zip",
+    "sha256": ""
+  },
+  "coverage": [
+    "requirements",
+    "design",
+    "layout",
+    "model",
+    "startup",
+    "steady",
+    "step",
+    "loop",
+    "tolerance",
+    "fault",
+    "joint",
+    "thermal",
+    "emi",
+    "manufacturing",
+    "bench",
+    "calibration"
+  ],
+  "exclusions": [],
+  "cases": [],
+  "rules": [],
+  "actions": [],
+  "bench": [],
+  "experiments": [],
+  "alternatives": [],
+  "objectives": [],
+  "regression": [],
+  "bench_file": "",
+  "requirements": []
+}

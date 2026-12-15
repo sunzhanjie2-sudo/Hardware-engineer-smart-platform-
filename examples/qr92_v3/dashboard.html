@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>92 W QR 反激电源 · 验证明细</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#142c32;--green:#00665c;--ice:#edf5f1;--gray:#536b72;--line:#d4e1df;--sun:#b4491e;--warm:#fbefe4;--blue:#3e669c;--bg:#f5f7f5;--red:#963e2e;--fg:#fff;--font:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;max-width:100%}a,.link{color:var(--green);text-underline-offset:3px}button,select{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,.scroller:focus-visible{outline:3px solid #d48726;outline-offset:3px}strong,b{font-weight:650}p,h1,h2,h3,figure{margin:0}p+p{margin-top:.7em}h1{font-size:clamp(28px,3.6vw,43px);font-weight:680;line-height:1.28;letter-spacing:-.03em}h2{font-size:clamp(24px,2.3vw,30px);line-height:1.35;letter-spacing:-.02em}h3{font-size:18px;line-height:1.5}code,.mono{font: .92em/1.6 Consolas,"Microsoft YaHei UI",monospace;overflow-wrap:anywhere}small,.sub,figcaption{font-size:13px;color:var(--gray)}.sub{margin-top:.45em}.layout{max-width:1540px;display:grid;grid-template-columns:230px minmax(0,1fr);margin:0 auto}
+aside{position:sticky;top:0;padding:30px 18px 20px 22px;height:100vh;overflow-y:auto;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#eef3ef;z-index:5}.brand{color:var(--green);display:flex;align-items:center;gap:11px;font-size:15px;font-weight:700}.brand svg{height:35px;width:35px}.id{font-size:12px;font-weight:500;letter-spacing:.03em;color:var(--gray)}
+nav{display:grid;gap:5px;margin:36px 0 20px}nav a{display:flex;align-items:center;gap:14px;color:var(--gray);text-decoration:none;border-radius:4px;padding:11px 12px;font-size:14px;white-space:nowrap}nav a span{font:13px Consolas,monospace;opacity:.87}nav a:hover{background:#dfebe6;color:var(--ink)}nav a.on{background:#0b514d;color:white;font-weight:650}.sidebottom{padding:18px 4px;border-top:1px solid var(--line);margin-top:auto}.sidebottom code{display:block;color:var(--green)}
+main{min-width:0;padding:30px clamp(21px,3.4vw,54px) 56px}.topline{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;color:var(--gray);font-size:14px}.flag{display:inline-flex;gap:7px;align-items:center;white-space:nowrap;color:#963f1e;background:#f8e9dc;padding:4px 11px;font-size:13px;font-weight:600;border-radius:3px}.flag::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+section{display:none;min-width:0;scroll-margin-top:70px}section.current{display:block}.intro{margin:10px 0 24px;max-width:80ch;color:var(--gray);line-height:1.8}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:white;border-radius:8px;margin:20px 0}.metric{padding:18px 19px 17px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric div{font-size:13px;color:var(--gray)}.metric b{display:block;font-size:clamp(24px,2.2vw,34px);line-height:1.4;margin:4px 0 5px;font-family:"Segoe UI",var(--font);letter-spacing:-.02em;color:var(--green)}.metric b.warm,.warm{color:var(--sun)}.metric b i{font-size:15px;font-style:normal;font-weight:500;margin-left:4px;color:var(--gray)}
+.panel{margin:18px 0;background:var(--fg);border:1px solid var(--line);border-radius:8px;padding:22px 24px;min-width:0;break-inside:avoid}.panel>h3,.heading{margin-bottom:12px}.heading{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .panel{margin:0 0 4px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.strip{border-left:3px solid var(--green);background:var(--ice);padding:14px 16px;margin:14px 0}.strip.warn{border-color:var(--sun);background:var(--warm)}.strip p{margin-top:4px}.kicker{font-size:13px;font-weight:650;letter-spacing:.09em;color:var(--green);margin-bottom:8px}.find{display:grid;grid-template-columns:28px 1fr auto;gap:12px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.find:first-child{border:0}.find p{margin-top:5px;color:var(--gray)}.find .num{font:italic 19px Georgia,serif;color:var(--green)}.find a{font-size:14px}.grid .tile{padding:14px;background:#fff;border:1px solid var(--line);border-radius:6px;display:block;text-decoration:none;color:var(--ink)}.tile .sub{display:block}.badge{display:inline-block;padding:2px 7px;background:#eaf0f1;font-weight:550;color:var(--gray);font-size:12px;line-height:1.65;white-space:nowrap;border-radius:3px}.badge.ok{background:#e3f1e9;color:var(--green)}.badge.warn{background:var(--warm);color:#963b17}.badge.fail{background:#f8e5e1;color:var(--red)}.tile:hover{border-color:var(--green)}.tile strong{display:block;margin-top:5px}
+.scroller{max-width:100%;overflow:auto;overscroll-behavior-inline:contain;margin:8px 0}.scroller.tall{max-height:68vh}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:left;background:white}th,td{border-bottom:1px solid #e1e9e7;padding:9px 12px;vertical-align:top}th{position:sticky;top:0;color:#324e53;white-space:nowrap;background:#eaf1ef;font-size:13px;font-weight:650;z-index:1}tr:hover td{background:#f7faf8}td.num,th.num{text-align:right;white-space:nowrap;font-family:"Segoe UI",var(--font)}td.prose{min-width:230px}td.key{min-width:135px}td.key a{overflow-wrap:anywhere}.lineitem td:first-child{border-left:2px solid var(--sun)}.pos{color:var(--green)}.neg{color:var(--sun);font-weight:600}
+.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:12px 0}.controls label,.select{display:grid;gap:4px;font-size:13px;color:var(--gray)}.controls label:last-child{flex:1;min-width:145px}select,input,button{border:1px solid #b8cbc7;border-radius:5px;background:white;padding:8px 12px;font-size:14px;color:var(--ink);height:41px}button:hover{border-color:var(--green);color:var(--green)}button.main{background:var(--green);color:#fff;border-color:transparent}button:disabled{opacity:.38;cursor:default}.pages{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.pages button{margin-left:6px}.chart{position:relative;width:100%;min-width:0;overflow:hidden}.chart svg{display:block;width:100%;overflow:hidden}.legends{display:flex;gap:15px;flex-wrap:wrap;color:var(--gray);font-size:13px;margin:5px 0}.legends span:before{content:"";display:inline-block;width:20px;height:3px;background:var(--swatch);margin:0 6px 3px 0}.chart .tip{display:none;position:absolute;pointer-events:none;top:10px;background:#122e33ed;color:white;border-radius:5px;padding:7px 12px;font-size:12px;max-width:85%}.chart text{font:12px 'Segoe UI',var(--font);fill:#526971}.chart .annotation{font-size:12px;font-weight:650;fill:#9d4a20}.chart .surface{cursor:crosshair;touch-action:pan-y}figcaption{padding-top:8px}.muted{color:var(--gray)}summary{cursor:pointer;color:var(--green);font-size:15px;font-weight:600}details{padding:11px 0;border-top:1px solid var(--line)}details p{margin-top:8px}.break{overflow-wrap:anywhere}.idx{font-size:13px;color:var(--green);margin-bottom:5px}.notebox{padding:7px 0 0 15px;line-height:1.9}footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--gray);font-size:13px}
+@media(max-width:1150px){.layout{grid-template-columns:200px minmax(0,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.metric{padding:14px}.two{grid-template-columns:1fr}.panel{padding:18px}aside{padding:22px 13px}.intro{margin-bottom:15px}}
+@media(max-width:920px){.layout{display:block}aside{height:auto;padding:8px 12px;display:block;overflow:hidden;border-right:0;border-bottom:1px solid var(--line)}nav{margin:0;display:flex;overflow:auto;scrollbar-width:thin;gap:4px}nav a{padding:9px 11px;gap:6px}.brand,.sidebottom{display:none}.topline{font-size:12px;margin-bottom:18px;padding-bottom:12px}main{padding:18px 20px 25px}}
+@media(max-width:660px){body{font-size:14px}.metrics,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.grid{gap:8px}.grid .tile{padding:12px}.metric:nth-child(2n){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metric{padding:12px}.metric b{font-size:23px}.panel{padding:15px 13px;margin:14px 0}.panel h3{font-size:16px}.find{grid-template-columns:20px 1fr;gap:5px 10px}.find a{grid-column:2}.topline span:first-child{max-width:55%}.flag{font-size:12px}main{padding:15px 12px 20px}.controls{gap:9px}.controls label{max-width:100%;flex:1;min-width:128px}.controls select,.controls input{width:100%;min-width:0}select,input{font-size:16px;padding:6px 9px}.select{width:100%}th,td{padding:8px 9px}.sub,small{font-size:12px}.scroller.tall{max-height:60vh}.metrics .metric b i{font-size:13px}}
+@media print{aside,.pages,.controls,.tip,.select{display:none!important}.layout,section,section.current{display:block}.scroller,.scroller.tall{overflow:visible;max-height:none}section:not(.current){display:none}body,.panel{background:white}main{padding:0}.panel{break-inside:auto}th,td{font-size:9pt;padding:5px;white-space:normal!important}td.prose,td.key{min-width:0}th{position:static}}
+.fieldGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}.pairtitle,.scaleWrap{display:flex;align-items:center;justify-content:space-between;gap:14px}.pairtitle{margin:7px 0;font-size:14px}.pairtitle b{font-size:18px}.heatplot{position:relative;line-height:0;background:#eef3f2;border:1px solid var(--line);overflow:hidden;border-radius:4px}.heatplot canvas{width:100%;height:auto;cursor:crosshair}.hotpin,.userpin{pointer-events:none;position:absolute;transform:translate(-50%,-50%);border-radius:50%}.hotpin{width:14px;height:14px;border:2px solid white;box-shadow:0 0 0 1.5px #263839}.userpin{width:5px;height:5px;background:#162834;border:1px solid white}.scaleWrap{font-size:13px;color:var(--gray);padding:15px 0 20px;margin-right:7px}.fieldScale{flex:1}.fieldScale>div:first-child{height:9px;border-radius:4px}.fieldScale>div:last-child{position:relative}.fieldScale span{position:absolute;font-size:12px;transform:translateX(-50%)}.sensor{background:var(--ice);padding:9px 14px;margin:9px 0;color:#164d49;font-size:14px;font-weight:500}
+@media(max-width:735px){.fieldGrid{grid-template-columns:1fr;gap:6px}.pairtitle{font-size:13px}.pairtitle b{font-size:16px}.sensor{font-size:13px;padding:8px 11px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="brand">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#0b514d"/><path d="M5 25h4V13h6v12h4m4 0h3V13h6v12h3M19 9v22m3-22v22" stroke="white" stroke-width="1.65" stroke-linecap="round" fill="none"/></svg>
+<div>电源工程验证<div class="id">QR 92 W　/　r10</div></div></div>
+<nav aria-label="验证明细导航"></nav>
+<div class="sidebottom"><small>当前冻结模型</small><code id="shortid"></code><small>独立离线页面　·　V3.0</small></div>
+</aside>
+<main>
+<div class="topline"><span>硬件工程师智能平台　/　92 W QR 反激电源</span><span class="flag" id="status">工程评审 · 未签发</span></div>
+<noscript>此明细页需要 JavaScript 才能筛选和绘图。工程报告、工况与裕量 CSV 及样机采集表均可独立查阅。</noscript>
+<div id="views"></div>
+<footer>验证数据与页面一同保存。切换工况只读取归档结果，不触发仿真、仪器操作或签发。</footer>
+</main>
+</div>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const D=JSON.parse(document.querySelector('#payload').textContent),A=D.audit,S=D.signals,C=D.curves;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const n=(v,p=2)=>Number.isFinite(v)?v.toFixed(p):'—', num=v=>Number.isFinite(v)?Number(v.toPrecision(6)).toString():'—';
+const span=(v,p=2)=>Array.isArray(v)?v.map(x=>n(x,p)).join(' – '):n(v,p);
+const val=v=>Array.isArray(v)?v.map(num).join(' – '):num(v);
+const sum=(arr,key)=>arr.reduce((a,x)=>a+x[key],0);
+const unit=(v,u)=>n(v)+' '+u;
+const byId=list=>Object.fromEntries(list.map(x=>[x.id,x]));
+const cases=byId(D.cases),rules=byId(D.rules),env=byId(D.envelopes);
+const domain=Object.fromEntries(A.domains.map(x=>[x.domain,x.title]));
+const policy={limit:'正式判据',compare:'设计对照',observe:'仅记录',pending:'限值待定'};
+const roles={baseline:'基准',boundary:'边界',sample:'分层抽样',fault:'故障',diagnostic:'诊断',candidate:'候选'};
+const menu=[['review','工程结论'],['start','启动与供电'],['loop','环路与动态'],['corners','容差与组合'],['fault','故障与恢复'],['heat','温升与工艺'],['joint','联合模型对照'],['emi','频谱与制造'],['bench','样机与校准'],['ledger','工况台账'],['basis','模型与依据']];
+const group=Object.fromEntries(D.programs.map(x=>[x.group,x.cases]));
+const green='#00665c',orange='#be5728',blue='#476fa6',violet='#846093';
+const labelState=s=>['符合','带内','已核对','趋势一致','符合 5%'].includes(s)?'ok':['超限','超出 5%','趋势不一致'].includes(s)?'fail':['待闭环','带外','限值待定','待实测','不确定度跨界'].includes(s)?'warn':'';
+const badge=(s,kind=labelState(s))=>'<span class="badge '+kind+'">'+esc(s)+'</span>';
+const panel=(h,html,sub='')=>'<div class="panel"><h3>'+h+'</h3>'+html+(sub?'<p class="sub">'+sub+'</p>':'')+'</div>';
+const pick=(id,title,items,initial)=>'<label class="select">'+title+'<select id="'+id+'">'+items.map(([k,v])=>'<option value="'+esc(k)+'" '+(k===initial?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+const intro=(h,p)=>'<h2>'+h+'</h2><p class="intro">'+p+'</p>';
+const note=(str,warn=false)=>'<div class="strip'+(warn?' warn':'')+'">'+str+'</div>';
+const props=rows=>'<div class="metrics">'+rows.map(([k,x,u,d,w])=>'<div class="metric"><div>'+k+'</div><b class="'+(w?'warm':'')+'">'+x+'<i>'+u+'</i></b><small>'+d+'</small></div>').join('')+'</div>';
+const linkCase=k=>'<a href="#ledger?case='+encodeURIComponent(k)+'" class="mono">'+esc(k)+'</a>';
+const td=(items,cols)=>items.map((c,i)=>'<td class="'+(cols?.[i]||'')+'">'+(c??'—')+'</td>').join('');
+const table=(heads,rows,cols=[],full=false)=>'<div class="scroller'+(full?' tall':'')+'" tabindex="0" role="region" aria-label="'+esc(heads.join('、'))+'"><table><thead><tr>'+heads.map((v,i)=>'<th scope="col" class="'+(cols[i]||'')+'">'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+td(row,cols)+'</tr>').join('')+'</tbody></table></div>';
+const numeric=(k,before=1)=>Array(before).fill('').concat(Array(k).fill('num'));
+const sign=x=>Number.isFinite(x)?'<span class="'+(x<0?'neg':'pos')+'">'+n(x,3)+'</span>':'—';
+const margins=q=>q.min!=null&&num(q.min)===num(q.max)?'= '+num(q.min):[(q.min==null?'':(q.include_min===false?'> ':'≥ ')+num(q.min)),(q.max==null?'':(q.include_max===false?'< ':'≤ ')+num(q.max))].filter(Boolean).join('，')||'—';
+const dropout=k=>S[k]?.uvlo_edges?.filter(x=>!x.active).length;
+const profile=(k)=>D.cases.find(x=>x.id===k)?.delta||{};
+const trace=(id,name,txt)=>'<figure aria-label="'+esc(name)+'"><div id="'+id+'" class="chart"></div><figcaption>'+txt+'</figcaption></figure>';
+const colorLegend=lines=>'<div class="legends">'+lines.map(l=>'<span style="--swatch:'+l.color+'">'+esc(l.label)+'</span>').join('')+'</div>';
+const detail=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>';
+let pages={},redraw={},init={};
+function page(id,html){$(id).innerHTML=html;}
+function metric(k){return env[k]||{};}
+function signal(k){return S[k]||{};}
+function linearTicks(lo,hi,c=4){return Array.from({length:c+1},(_,i)=>lo+(hi-lo)*i/c)}
+function chart(id,o){
+ const el=$(id);if(!el||!el.clientWidth)return;
+ const lines=o.lines.filter(l=>l.path?.length),wide=el.clientWidth;
+ if(!lines.length){el.textContent='尚无该窗口的有效记录。';return}
+ const h=o.height||(wide<500?222:258),left=wide<500?41:52,bot=h-34,right=wide-15,top=25,tw=right-left,th=bot-top;
+ const [x0,x1]=o.x,[y0,y1]=o.y;const x=t=>left+tw*(t-x0)/(x1-x0),y=v=>bot-th*(v-y0)/(y1-y0);
+ const clip='cut'+id;
+ let svg='<svg viewBox="0 0 '+wide+' '+h+'" role="img" aria-label="'+esc(o.title)+'"><defs><clipPath id="'+clip+'"><rect x="'+left+'" y="'+top+'" width="'+tw+'" height="'+th+'"/></clipPath></defs>';
+ const rect=(a,b,c,d,fill)=>'<rect x="'+a+'" y="'+b+'" width="'+c+'" height="'+d+'" fill="'+fill+'"/>';
+ const txt=(a,b,s,align='start',cls='')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+align+'" class="'+cls+'">'+esc(s)+'</text>';
+ const line=(a,b,c,d,color,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ svg+=txt(left,13,o.yl)+txt(right,h-3,o.xl,'end');
+ if(o.band)svg+=rect(left,y(o.band[1]),tw,y(o.band[0])-y(o.band[1]),'#e0f1e9');
+ if(o.vband)svg+=rect(x(o.vband[0]),top,x(o.vband[1])-x(o.vband[0]),th,'#e0f1e9');
+ for(const tick of o.yt||linearTicks(y0,y1))svg+=line(left,y(tick),right,y(tick),'#d7e4e1')+txt(left-8,y(tick)+4,num(tick),'end');
+ const xs=wide<510?(o.xt||linearTicks(x0,x1,4)).filter((v,i,l)=>i%2===0||i===l.length-1):(o.xt||linearTicks(x0,x1,6));
+ for(const t of xs)svg+=line(x(t),top,x(t),bot,'#e9eeec')+txt(x(t),bot+17,num(t),'middle');
+ svg+='<g clip-path="url(#'+clip+')">';
+ for(const m of o.yref||[])svg+=line(left,y(m),right,y(m),'#ca7b56','5 4');
+ for(const m of o.xref||[])svg+=line(x(m),top,x(m),bot,'#ca7b56','4 4');
+ for(const s of lines){
+  const points=s.path.filter(p=>p.every(Number.isFinite));
+  if(!s.dots)svg+='<path stroke="'+s.color+'" stroke-width="'+(s.w||1.9)+'" fill="none" stroke-linejoin="round" d="'+points.map(([a,b],i)=>(i?'L':'M')+n(x(a),2)+' '+n(y(b),2)).join('')+'"/>';
+  if(s.mark||s.dots)for(const [a,b] of points)svg+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="3.6" stroke="white" stroke-width="1.1" fill="'+s.color+'"/>';
+ }
+ svg+='</g>';
+ if(o.tag){let [a,b,p]=o.tag;svg+=txt(Math.min(right-3,Math.max(left+96,x(a))),Math.max(14,y(b)-7),p,'end','annotation')}
+ svg+='<line class="cursor" x1="0" x2="0" y1="'+top+'" y2="'+bot+'" stroke="#466768" visibility="hidden"/><rect class="surface" x="'+left+'" y="'+top+'" width="'+tw+'" height="'+th+'" fill="transparent"/></svg>';
+ el.innerHTML=colorLegend(lines)+svg+'<div class="tip"></div>';
+ const mouse=el.querySelector('.surface'),tip=el.querySelector('.tip'),cursor=el.querySelector('.cursor');
+ mouse.onpointermove=mouse.onpointerdown=e=>{
+  const r=mouse.getBoundingClientRect(),s=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),v=x0+s*(x1-x0);
+  cursor.setAttribute('visibility','visible');cursor.setAttribute('x1',x(v));cursor.setAttribute('x2',x(v));
+  tip.innerHTML=lines.map(l=>{const p=l.path.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a);return esc(l.label)+'　'+n(p[1],o.dp??2)+' '+esc(o.yl)+' · '+num(p[0])+' '+esc(o.xl)}).join('<br>');
+  tip.style.display='block';tip.style.left=Math.max(2,Math.min(wide-tip.offsetWidth-3,x(v)+9))+'px';
+ };mouse.onpointerleave=()=>{tip.style.display='none';cursor.setAttribute('visibility','hidden')};
+}
+
+const mesh=D.local.sort((a,b)=>a.rounds.length-b.rounds.length);
+const baseHot=D.process['as-built-spec'];
+const localHot=(m,k='adverse',name='all_windings')=>m.cases[k].cases.Vinmin_h5.measurements[name].rise_K;
+const peakHot=Math.max(baseHot.worst_K,...mesh.map(m=>localHot(m)));
+const proposalHot=Math.max(D.process['impregnation-020'].worst_K,...mesh.map(m=>localHot(m,'p020')));
+const baselineFra=['fra252-full','fra442-full-refined'];
+const freq=k=>signal(k).fc;
+const riskCases=D.checks.filter(x=>x.policy==='limit'&&!['candidate','diagnostic'].includes(x.role)&&x.state==='超限');
+function action(n,title,desc,id){return '<div class="find"><span class="num">'+n+'</span><div><h3>'+title+'</h3><p>'+desc+'</p></div><a href="#'+id+'">查看依据 ↗</a></div>'}
+function traceAt(key,col,scale=1,offset=0,end=Infinity){
+ return (C[key]||[]).map(r=>[(r[0]-offset)*scale,r[col]]).filter(p=>p[0]>=0&&p[0]<=end)
+}
+function peakData(key){return signal(key).output_V?.[1]}
+const bootOptions=[['base','原板',orange],['R68','68 nF · 22 Ω',blue],['C100','100 nF · 10 Ω',green],['C100-heavy','100 nF · 10 Ω · 核心 5 mA',violet]];
+function bootRows(v){
+ return table(['同窗工况','方案','J2 峰值 / V','末窗最低 VCC / V','相对 10.3 V / V','欠压关断'],bootOptions.map(([key,label])=>{
+  const k='Hys-'+key+'-'+v,seq=signal(k).VCC_last5_V||[];
+  return [linkCase(k),label,n(peakData(k),3),n(seq[0],3),sign(seq[0]-10.3),dropout(k)??'—']
+ }),numeric(4,2));
+}
+function sameSupply(id,v,vcc){
+ const curves=bootOptions.slice(0,vcc?4:3).map(([key,label,color])=>{
+   const k='Hys-'+key+'-'+v;
+   return {label,color,path:vcc?traceAt(k,2,1000,signal(k).first_gate_s,342):(C['zoom-'+k]||[]).filter(p=>p[0]<46)};
+ });
+ chart(id,vcc?{title:'起振后的控制器供电',lines:curves,x:[0,340],xt:[0,50,100,150,200,250,300,340],y:[0,16],yt:[0,4,8,12,16],
+  xl:'ms',yl:'VCC / V',yref:[10.3],tag:[330,10.3,'10.3 V'],height:248,dp:3}:
+  {title:'同条件下三种启动方案',lines:curves,x:[0,40],y:[0,80],yt:[0,20,40,60,80],xt:[0,5,10,15,20,25,30,35,40],xl:'ms',yl:'J2 / V',yref:[60],height:231});
+}
+function ratedPair(v){
+ const candidates=[['cold'+v,'原板',orange],['R68-'+v+'-rated','68 nF · 22 Ω',blue],['C100-R10-'+v+'-rated','100 nF · 10 Ω',green]];
+ const lines=candidates.map(([k,label,color])=>({label,color,path:(C['zoom-'+k]||[]).filter(p=>p[0]<=60.5)}));
+ chart('ratedWave',{title:'三版额定电阻负载冷启动',lines,x:[0,60],y:[0,75],yt:[0,15,30,45,60,75],xt:[0,10,20,30,40,50,60],xl:'ms',yl:'J2 / V',yref:[60],height:226,dp:3});
+ $('ratedRows').innerHTML=table(['方案','启动 J2 / V','启动 Q1 / V','穿越 / Hz','相位裕量 / °','双向阶跃 / V'],candidates.map(([key,label],i)=>{
+   const p=i===0?'':i===1?'R68-':'C100-R10-',stem=p+v+(i?'-':'');
+   const f=i?stem+'fra':('fra'+v+'-full'+(v==='442'?'-refined':''));
+   const up=signal(stem+'up').output_V,down=signal(stem+'down').output_V;
+   const r=up&&down?[Math.min(up[0],down[0]),Math.max(up[1],down[1])]:null;
+   return [label+'<br>'+linkCase(key),n(peakData(key),3),n(signal(key).VDS_window_V,2),n(signal(f).fc,1),n(signal(f).pm,2),r?span(r,3):'—'];
+ }),numeric(5));
+}
+function compareStart(id,wide=false){
+ const arr=['Idle-restart','Ramp-68'].map((k,i)=>({label:i?'正斜率前馈试算':'r10 空载基线',color:i?green:orange,path:C['zoom-'+k]}));
+ chart(id,{title:'高线无外接负载输出，首个驱动后 40 ms',lines:arr.map(s=>({...s,path:s.path.filter(p=>p[0]<46)})),x:[0,40],y:[0,80],yt:[0,20,40,60,80],xt:[0,5,10,15,20,25,30,35,40],xl:'ms',yl:'J2 / V',yref:[60],height:wide?230:250});
+}
+init.review=()=>{
+ const refs=metric('SENS-FC'),b=D.accuracy;
+ const total=A.observed+'/'+A.planned;
+ const maxV=peakData('Idle-restart'),ls='Long-C100-442',lh='Long-uvlo-442';
+ const message=C[ls]&&C[lh]?'同为 442 V、4.4 s，原板 '+n(maxV)+' V、关断 '+dropout('Idle-restart')+' 次。第二轮电路 '+n(peakData(ls))+' V、关断 '+dropout(ls)+' 次。仅改控制器模型 '+n(peakData(lh))+' V、关断 '+dropout(lh)+' 次。两种改动均未实装。':'首次空载观察峰值 '+n(peakData('Idle-long'))+' V，延长后为 '+n(maxV)+' V。另有两条同窗复验在途。';
+ page('review','<div class="kicker">工程评审　 /　 252–442 V DC　 →　 60 V</div><h1>92 W 准谐振反激电源</h1>'+
+ '<p class="intro">r10 · 119 × 75 mm 裸板，分体散热，7 匝辅助绕组自供电。标称满载环路和双向阶跃已复算。当前优先处理空载反复启停、T1 热裕量和联合模型偏差。</p>'+
+ props([['验证记录',total,'组','含候选与诊断'],['高线空载峰值',n(maxV),'V','4.4 s 内 '+dropout('Idle-restart')+' 次欠压关断',true],
+ ['T1 绕组热点',n(peakHot,3),'K','工程温升线 40 K',true],['待采集实测',D.bench.missing.length,'条','拟合与留出样机分离',true]])+
+ '<div class="panel"><div class="heading"><h3>起振后的 40 ms，输出如何变化</h3><a href="#start">核对完整启动窗 ↗</a></div>'+
+  trace('early','早期启动对照','442 V 空载。C10 取 80 µF，开启和关断阈值为 14.0 V 与 10.3 V。曲线对齐首次驱动。上方 4.4 s 的高线峰值来自另一次原参数长窗观察。')+bootRows(442)+
+  '<p class="sub">本表各记录均到 1.275 s。供电电压取最后 5 ms，负余量表示该窗已低于 10.3 V。模型补偿与驱动电流需校准，两个前馈方案均未装板。</p></div>'+
+ panel('先处理这三件事',action('01','辨明空载重启条件',message+'需同时核对控制器实际欠压行为、辅助绕组供电及最小负载。','start')+
+ action('02','验证线包浸渍和接触条件','原细网格 '+n(baseHot.worst_K,3)+' K，附加局部加密最高 '+n(peakHot,3)+' K。工艺候选 k = 0.20 W/(m·K) 在相同不利边界下为 '+n(proposalHot,3)+' K，尚待试片和样机。','heat')+
+ action('03','对齐通用模型和板级测点','联合对照 '+b.failed+' 条未达标、'+b.pending+' 条待补。逐步替换钳位、磁件与输入支路，追溯差异。','joint'))+
+ (riskCases.length?note('<b>正式核查中需处理的指标</b><p>'+riskCases.map(x=>linkCase(x.case)+'　'+esc(x.label)+' '+val(x.value)+' '+esc(x.unit)).join('<br>')+'</p>',true):'')+
+ '<div class="heading"><h3>16 个领域的证据状态</h3><a href="#ledger">查阅 '+D.checks.length+' 条指标 ↗</a></div><div class="grid">'+A.domains.map(d=>'<a class="tile" href="#ledger?domain='+d.domain+'">'+badge(d.state)+'<strong>'+d.title+'</strong><span class="sub">有据 '+d.observed+' · 待闭环 '+d.open+'</span></a>').join('')+'</div>'+
+ '<p class="sub">领域统计剔除候选和诊断。验证记录数包含二者，与指标条数、样机实测条数及通过率分别统计。待闭环项可能来自同一工况。</p>'+
+ panel('各领域的下一步',table(['领域','问题','下一步'],D.actions.map(x=>[domain[x.domain],esc(x.issue),esc(x.next)]),['','prose','prose']))+
+ note('不同工况下，环路穿越频率已观测到 '+n(refs.low,0)+' 至 '+n(refs.high,0)+' Hz。900–1100 Hz 对应登记的额定满载条件。±5% 是阶跃设计对照，启动峰值与产品动态限值尚待确认。'));
+ redraw.review=()=>sameSupply('early',442,false);
+};
+const caseOptions=ids=>ids.filter(k=>C[k]).map(k=>[k,k+' · '+(profile(k).vin||'')+' V']);
+init.start=()=>{
+ const keys=['Idle-restart',...group.follow,'Idle-uvlo','Ramp-68','R68-442-idle','R68-252-idle','R68-uv-442','R68-uv-252','F08-recovery',...(group.supply||[]),...(group.matched||[])];
+ const kinds={'Idle-restart':'原板 · 高线空载 4.4 s','Long-C100-442':'第二轮电路 · 高线空载 4.4 s','Long-uvlo-442':'控制器诊断 · 高线空载 4.4 s','Idle-uvlo':'控制器诊断 · UVLO 时关断 COMP 源','Ramp-68':'候选 · 68 nF 首窗','R68-442-idle':'候选 · 高线空载延长','R68-252-idle':'候选 · 低线空载延长','R68-uv-442':'候选 · 高线阈值组合','R68-uv-252':'候选 · 低线阈值组合','F08-recovery':'R23 断供及恢复 · 830 ms'};
+ const arr=['cold252','cold442','cold442-Rplus5',...group.boot.filter(k=>!k.startsWith('R68')), ...group.idle,...group.restart,...group.ramp,...group.regress.filter(k=>k.includes('idle')||k.includes('rated')),...group.recheck.filter(k=>k.endsWith('-rated'))];
+ const f=k=>{const v=signal(k);return [linkCase(k),n(v.window_s?.[1],3),n(v.first_gate_s,4),n(peakData(k)),span(v.output_last5_V),span(v.VCC_last5_V),dropout(k)??'—',n(v.VDS_window_V)]};
+ const startupTable=ids=>table(['工况','终点 / s','起振 / s','J2 峰值 / V','末 5 ms / V','末窗 VCC / V','欠压关断','Q1 峰值 / V'],ids.map(f),numeric(7),true);
+ page('start',intro('启动与辅助供电','起振以栅源电压首次超过 3 V 标记，控制器启停另读 ACTIVE。辅助电流接管需同时核对充电平衡和栅极驱动。')+
+ '<div class="panel"><div class="heading"><h3>抑制启动过冲后，辅助供电能维持多久</h3>'+pick('biasVin','同一输入',[['442','442 V 高线'],['252','252 V 低线']],'442')+'</div>'+
+ trace('biasWave','同工况供电对照','横轴按首次驱动对齐。3.7 V 迟滞，虚线为关断电压。下方表格使用整条记录，最后 5 ms 的读数不能替代全窗关断次数。')+'<div id="biasRows"></div>'+
+ '<h3 id="ratedTitle"></h3>'+trace('ratedWave','额定电阻负载冷启动','三版启动均为标称 C10、13.5 / 9.5 V 阈值。横轴按各自首次驱动对齐。J2 与 Q1 取全启动窗峰值。')+
+ '<div id="ratedRows"></div><p class="sub">后三列来自各自独立的满载主扫和两条动态记录。两次改动是功能模型候选，尚未布板。第 03 页可选取相同编号的波形。</p></div>'+
+ '<div class="panel"><div class="heading"><h3>供电轨和输出端同步变化</h3>'+pick('bootKey','工况',keys.filter(k=>C[k]).map(k=>[k,kinds[k]||k]),'Idle-restart')+'</div><div id="bootText"></div>'+
+ trace('vcc','VCC 电压','横虚线为当前网表的 UVLO 开启和关断值。竖线为实际 ACTIVE 翻转。')+trace('idle','J2 外部端口电压','抽取点保留时间顺序及局部峰谷，精确极值取原始记录。')+'<div id="events"></div></div>'+
+ panel('对齐起振时刻的输出',trace('ramp','正斜率对照','首个驱动后 40 ms。正斜率支路只作功能试算，稳态靠二极管隔离，尚未验证实装寄生、容差及器件应力。')+
+ note('把 C15 从 120 nF 改成 15 nF，空载峰值仍达 '+n(peakData('AW-15'))+' V。改用有向前馈后，68 nF 试算在 1.32 s 窗口内的最高值为 '+n(peakData('Ramp-68'))+' V。能否采用要看延长窗口、阈值边界及负载回归。'))+
+ panel('基线、启动边界和候选回归',startupTable(arr),'启动过冲允许值待定。未保存 ACTIVE 的工况不填写欠压次数。读数为零次仅说明该观察窗内未出现。')+
+  panel('原参数 4.4 s 同窗对照',trace('compareVcc','三组供电轨','母线均在 20 ms 内上升至 442 V，C10 = 100 µF，阈值 13.5 / 9.5 V。各记录同步起算。')+
+   startupTable(['Idle-restart',...group.follow]),
+   'Long-C100 只替换前馈和辅助串阻。Long-uvlo 保持电路和启动参数，仅令 COMP 源在欠压期间关断。两种更改独立试算。')+
+  panel('空载重启对控制器模型很敏感',startupTable(['Idle-restart','Idle-uvlo']),
+ '两种模型均约在 '+n(S['Idle-restart'].uvlo_edges[1].time_s,4)+' s 首次欠压。第二次开启分别在 '+n(S['Idle-restart'].uvlo_edges[2].time_s,4)+' s 和 '+n(S['Idle-uvlo'].uvlo_edges[2].time_s,4)+' s。后者只在欠压期间禁用 COMP 电流源。两者窗口不同，不能把重启次数直接外推到实物。')+
+ panel('同一迟滞下复验空载供电',startupTable(group.matched)+
+ table(['工况','核心电流 / mA','末窗 R23 / mA RMS','R23 / mW','D9 / mW','末窗开关次数'],group.matched.concat(group.recheck.filter(k=>k.endsWith('-rated'))).map(k=>{const v=signal(k);return [linkCase(k),n((profile(k).icrun??.0035)*1000,1),n(v.R23_rms_A*1000,3),n(v.R23_loss_W*1000,3),n(v.D9_loss_W*1000,3),v.switches_last??'—']}),numeric(5)),
+ 'Hys 空载组取 C10 = 80 µF，开启 14.0 V、关断 10.3 V，迟滞 3.7 V。base 用原板。R68 取 68 nF、22 Ω，C100 取 100 nF、10 Ω。heavy 把核心支路从 3.5 mA 设为 5 mA，另计栅极与 COMP 负担，只作模型压力对照。末两行为额定冷启动，末窗均为 5 ms。')+
+ panel('按支路电流核对接管时刻',table(['工况','启动串 / kΩ','首次驱动 / s','原估算 / s','支路核对 / s','起振后 / ms','电流残差 / µA'],Object.entries(D.charge).map(([k,x])=>[linkCase(k),n(x.Rstart_ohm/1000),n(x.first_gate_s,6),n(x.original_328k_s,6),n(x.verified_s,6),x.verified_s==null?'—':n(1000*(x.verified_s-x.first_gate_s),3),num(x.max_KCL_error_A*1e6)]),numeric(6)),
+ '保留统一按 328 kΩ 估算的结果。另在同网表重放，直接积分 R19、R23、控制器、D9 和电容支路。连续 5 ms 净充电不为负，VCC 高于关断阈值且至少 5 次置位。最后一列为各窗口中最大平均电流不平衡量。接管时刻取首个合格窗终点，长期自供另查。')+
+ panel('超出手册迟滞范围的额外压力试算',startupTable(['R68-uv-252','R68-uv-442',...(group.supply||[])]),
+ 'C10 为 80 µF，开启和关断分别取 12.5 V 与 10.3 V。基准试算 R68-uv 为 68 nF 加原 22 Ω。C、R 后分别标注 nF 和 Ω。迟滞仅 2.2 V，低于 L6565 的 3.65 V 下限，不得作为实际最差器件条件。')+
+ panel('保留未采用的试算',detail('补偿积分电容及直接前馈 · 展开 '+(group.soft.length+group.anticipate.length)+' 组',startupTable(group.soft.concat(group.anticipate))))+
+ note('有向前馈候选使用 68 或 100 nF、100 kΩ、4.7 kΩ 及功能二极管。R23 另取 22 或 10 Ω。控制器 UVLO 对照另列为诊断，不替代 r10 的功能模型或同版样机。',true));
+ function draw(){
+  const k=$('bootKey').value,v=S[k],p=profile(k),e=v.uvlo_edges||[],last=v.window_s[1],on=p.uvon??13.5,off=p.uvoff??9.5;
+  const ip=$('biasVin').value;
+  sameSupply('biasWave',ip,true);
+   $('ratedTitle').textContent=ip+' V 额定负载 · 改动后复查启动、环路和阶跃';
+   ratedPair(ip);
+  chart('compareVcc',{title:'同窗控制器供电',lines:[['Idle-restart','原板',orange],['Long-C100-442','第二轮电路',green],['Long-uvlo-442','控制器诊断',blue]].map(([id,label,color])=>({label,color,path:traceAt(id,2)})),x:[0,4.4],xt:[0,1.1,2.2,3.3,4.4],y:[0,16],xl:'s',yl:'VCC / V',yref:[9.5,13.5],dp:3});
+  $('biasRows').innerHTML=bootRows(ip);
+  const xt=linearTicks(0,last,4).map(x=>Number(x.toFixed(4))),xr=e.map(m=>m.time_s);
+  $('bootText').innerHTML='<p>'+linkCase(k)+'　'+esc(p.description)+'。末 5 ms 的 VCC 为 '+span(v.VCC_last5_V,3)+' V。</p>';
+  for(const [target,ch,tag,max,color,yr] of [['vcc',2,'VCC / V',16,blue,[on,off]],['idle',1,'J2 / V',80,green,[60]]])
+   chart(target,{title:tag,lines:[{label:tag+'　'+k,color,path:C[k].map(r=>[r[0],r[ch]])}],x:[0,last],xt,y:[0,max],xl:'s',yl:tag,xref:xr,yref:yr,height:207});
+  $('events').innerHTML=e.length?table(['事件','时间 / s','VCC / V'],e.map(a=>[badge(a.active?'开启':'关断',a.active?'ok':'warn'),n(a.time_s,6),n(a.VCC_V,4)]),numeric(2)):'<p class="sub">未记录到启停翻转。</p>';
+  compareStart('ramp');
+ }
+ redraw.start=draw;$('bootKey').onchange=$('biasVin').onchange=draw;
+};
+init.loop=()=>{
+ const ids=[...group.nominal.filter(k=>k.startsWith('fra')),...group.loop,...group.robust,...group.regress.concat(group.recheck).filter(k=>/fra|half/.test(k))];
+ const bas=baselineFra.map(x=>signal(x));
+ const steps=['252up','252down','442up','442down',...group.regress.concat(group.recheck).filter(k=>/up|down/.test(k))];
+ const rows=ids.map(k=>{const v=signal(k),q=profile(k),z=v.fc==null?'缺数':v.fc>=900&&v.fc<=1100?'带内':'带外';
+   return [linkCase(k),esc(q.description||'标称满载，主扫或半幅'),n(v.fc,1),n(v.pm,2),v.crossings?.length??'—',n(v.gm_db),badge(z)]});
+ page('loop',intro('环路与双向动态','板级串联注入点为 V60_PRE 与 R13 上端。额定满载目标为 900–1100 Hz，相位裕量大于 45°。用两档激励核对扰动幅度敏感性。')+
+ props([['低线穿越频率',n(bas[0].fc,1),'Hz','252 V 满载'],['低线相位裕量',n(bas[0].pm),'°','主扫'],['高线穿越频率',n(bas[1].fc,1),'Hz','442 V 满载'],['高线相位裕量',n(bas[1].pm),'°','主扫']])+
+ '<div class="panel"><div class="heading"><h3>开环增益 · 同频段对照</h3>'+pick('loopKey','加一条对照曲线',caseOptions(ids.filter(k=>!baselineFra.includes(k))),'MixHi-252')+'</div>'+
+ trace('gain','环路幅频','绿色底纹为标称目标。只画实际扫描点，连线用于阅读。频率轴为线性，交越数和相位裕量以全扫数据为准。')+trace('phase','环路相频','同一组实扫点的展开相位。相位裕量在增益交越点读取，虚线为 −180°。')+'<p id="loopInfo" class="sub"></p></div>'+
+ panel('穿越与裕量 · '+ids.length+' 组',table(['工况','说明','穿越 / Hz','相位裕量 / °','交点数','增益裕量 / dB','目标对照'],rows,['key','prose','num','num','num','num',''],true),
+ '部分扫频窗口没有相位交越，增益裕量留空。控制器行为模型、固定有效 CTR、器件温度及 ESR 变化用于诊断，轻载的非线性或跳周期须单独复查。')+
+ '<div class="panel"><div class="heading"><h3>单次切载后的 60 ms</h3>'+pick('stepKey','输入和方向',steps.filter(k=>C[k]).map(k=>[k,k+' · '+(k.endsWith('up')?'加载':'卸载')]),'442up')+'</div>'+
+ trace('stepWave','命令后的 J2 电压','为便于辨认小幅变化，纵轴按所选数据缩放。10% ↔ 90% 电导负载，每条记录仅切换一次，1 µs 边沿，曲线上的纹波不代表重复切载。')+
+ table(['工况','J2 范围 / V','Q1 峰值 / V','对照 57–63 V'],steps.map(k=>{let v=signal(k);return [linkCase(k),span(v.output_V,3),n(v.VDS_window_V),v.output_V?badge(v.output_V[0]>=57&&v.output_V[1]<=63?'带内':'带外'):'—']}),numeric(3))+
+ '<p class="sub">上下限和恢复时间属于正式产品规范的待定项。候选和原板独立记录。</p></div>');
+ function draw(){
+  const k=$('loopKey').value,keys=baselineFra.concat([k]),colors=[green,blue,orange];
+  const end=k.startsWith('Wide')?14000:Math.max(3500,Math.ceil(C[k].at(-1)[0]/500)*500);
+  const lines=keys.map((z,i)=>({color:colors[i],label:i===0?'252 V 主扫':i===1?'442 V 主扫':z,path:C[z].map(r=>[r[0],r[1]]),mark:true}));
+  const a=lines.flatMap(l=>l.path.map(r=>r[1])),lo=Math.min(-12,Math.floor(Math.min(...a)/4)*4),hi=Math.max(12,Math.ceil(Math.max(...a)/4)*4);
+  const common={x:[0,end],xt:linearTicks(0,end,end===3500||end===14000?7:6),xl:'Hz',vband:[900,1100]};
+  const step=hi-lo>40?10:5,level=Array.from({length:Math.floor(hi/step)-Math.ceil(lo/step)+1},(_,i)=>(Math.ceil(lo/step)+i)*step);
+  chart('gain',{...common,title:'开环增益',lines,y:[lo,hi],yt:level,yl:'dB',yref:[0]});
+  const phases=lines.map((s,i)=>({...s,path:C[keys[i]].map(r=>[r[0],r[2]])})),p=phases.flatMap(l=>l.path.map(r=>r[1]));
+  const bottom=Math.min(-200,Math.floor(Math.min(...p)/20)*20),top=Math.max(-60,Math.ceil(Math.max(...p)/20)*20);
+  chart('phase',{...common,title:'展开相位',lines:phases,y:[bottom,top],yl:'°',yref:[-180],height:222});
+  $('loopInfo').innerHTML=linkCase(k)+'　'+n(S[k].fc,1)+' Hz　·　'+n(S[k].pm)+'°　·　'+esc(profile(k).description||'半幅复扫');
+  const s=$('stepKey').value,v=S[s],r=v.output_V;
+  chart('stepWave',{title:'切载',lines:[{color:green,label:s+' · J2',path:traceAt(s,1,1000,v.command_s,60.0001)}],x:[0,60],y:[Math.floor(r[0]*4)/4-.25,Math.ceil(r[1]*4)/4+.25],xl:'ms',yl:'V',yref:[60],dp:3})
+ }
+ redraw.loop=draw;$('loopKey').onchange=$('stepKey').onchange=draw;
+};
+
+init.corners=()=>{
+ const rows=['WCCA-VDS','WCCA-D3','WCCA-CS','WCCA-C22','WCCA-GATE','SCREEN-PP','LHS-VDS','LHS-D3','BOOT-VDS'].map(metric).filter(x=>x.n);
+ const sample=group.lhs.filter(k=>k.endsWith('252'));
+ const pairs=[['Rlo','Rhi','R1、R2 ±5%'],['Clo','Chi','C3 ±5%'],['CuLo','CuHi','分段寄生 ±25%'],['Fast','Slow','ZCD 150 / 250 ns'],['LowCS','HighCS','采样电阻 ±1%'],['Room','Hot','器件 25 / 100 ℃'],['CountLo','CountHi','C22 ±5%'],['CtrLo','CtrHi','有效 CTR 0.8 / 2.0'],['Corner1','Corner2','组合 A / B']];
+ const pairRows=pairs.map(([a,b,title])=>[title,...[252,442].flatMap(v=>[a,b].map(k=>{let id=k+'-'+v;return '<a href="#ledger?case='+id+'">'+n(signal(id).VDS_window_V)+'</a>'}))]);
+ page('corners',intro('容差、组合与分层抽样','单项扰动和设定组合共 36 次，另用种子 920310 构造 16 个九维样本，分别在 252 V 和 442 V 重放。所有比较均从同一回填模型出发。')+
+ panel('应力包络',table(['规则','指标','有效数','最小值','最大值','最低裕量','单位','最不利工况'],rows.map(x=>[x.id,x.label,x.n+'/'+x.planned,n(x.low,3),n(x.high,3),sign(x.margin),x.unit,linkCase(x.worst)]),['','prose','num','num','num','num','','key']),
+ '满载 42 ms 热态初值窗口含偏置过渡。启动组合与稳态分栏，不能将稳态包络视为全启动最坏值。')+
+ panel('单变量及两组联合边界 · Q1 漏源峰值 / V',table(['扰动','252 V · A','252 V · B','442 V · A','442 V · B'],pairRows,numeric(4))+
+ '<p class="sub">A、B 按首列列出的两种取值顺序排列。组合 A 和 B 同时改变放电电阻、钳位电容、采样电阻、板级寄生、旁路电容和检测延时。点击读数可查实际输入。</p>')+
+ panel('相同样本在高低线下的响应',trace('scatter','成对分层样本','横轴为配对样本号。上下两点具有同一组九维扰动。')+
+ detail('样本坐标与范围',table(['样本','RCD R 倍率','C3 / nF','C22 倍率','寄生倍率','RCS / Ω','Cout 倍率','ESR 倍率','延时 / ns','CTR 倍率'],
+ sample.map(k=>{const x=profile(k);return [linkCase(k),n(x.rtol,3),n(x.crcd*1e9,3),n(x.c22,3),n(x.pcb,3),n(x.rcs,4),n(x.cout,3),n(x.esr,3),n(x.zdelay*1e9,1),n(x.ctr,3)]}),numeric(9))))+
+ note('抽样用于寻找敏感因素。未获得批次分布、温度相关性和极限相关性，当前结果不支持合格率或最坏情况全覆盖声明。',true));
+ redraw.corners=()=>chart('scatter',{title:'配对样本',lines:[252,442].map((v,i)=>({label:v+' V · Q1',color:i?orange:green,dots:true,path:group.lhs.filter(k=>k.endsWith(String(v))&&S[k]).map(k=>[Number(k.split('-')[1]),S[k].VDS_window_V])})),x:[0,17],xt:[1,4,7,10,13,16],y:[420,820],yref:[807.5],xl:'样本号',yl:'V',tag:[16.6,807.5,'807.5 V']});
+};
+init.fault=()=>{
+ const ff=[...group.faults,...group.hold];
+ const br='F12-442',b=signal(br),vin=C['brownout-source'],band=b.back_in_5pct_ms==null?null:b.command_s*1000+b.back_in_5pct_ms;
+ const edges=vin?[vin[1][0],vin[3][0],vin[5][0],vin[7][0]]:[];
+ const hdr=['场景','条件','结束 / ms','Q1 / V','J2 最低–最高 / V','末 5 ms / V','锁存峰值 / V','恢复后脉冲数'];
+ const rows=ff.map(k=>{const x=signal(k);return [linkCase(k),esc(profile(k).description),n(x.window_s?.[1]*1000,1),n(x.VDS_window_V),span(x.output_V),span(x.output_last5_V),n(x.fault_peak,3),x.switches_post_restore??'—']});
+ const k='F08-recovery',rec=signal(k),re=rec.uvlo_edges?.find(e=>e.active),oc=signal('F04-F05-442');
+ page('fault',intro('虚拟故障与恢复','12 类场景在仿真网表中注入。F04 短路和 F05 解除属于同一条连续记录。F08 另外延长观察窗，保留原始窗口的结果。')+
+ note('<b>恢复需要给足观察时间</b><p>R23 于 20 ms 断供，160 ms 恢复。原观察终点 480 ms 时，输出仍接近零。'+(re?'延长后，在 '+n(1000*re.time_s,2)+' ms 再次开启，距恢复供电 '+n((re.time_s-rec.restore_s)*1000,2)+' ms。':'延长窗待查。')+'末 5 ms 为 '+span(rec.output_last5_V,3)+' V。</p>')+
+ panel('R23 断供与重启',trace('recover','低线断供','虚线为断供、恢复及控制器重新开启时刻。VCC 与 J2 共用伏特刻度。')+
+ '<p class="sub">控制器开启、恢复栅极脉冲、输出回到目标带是不同事件。尚未规定允许恢复时限。</p>')+
+ (vin?panel('两次掉电后，输出何时重新稳定',trace('outageVin','输入电压指令','输入曲线直接读取网表的分段线性电源。竖虚线为两次掉电及两次恢复的起点。')+
+  trace('outageJ2','输出和控制器供电','阴影为 57–63 V 诊断带。两次掉电间保留电容与控制器状态。')+
+  table(['工况','第二次恢复起点','恢复后 J2 峰值','持续回到诊断带','末 5 ms 的 J2'],[[linkCase(br),n(b.restore_s*1000,1)+' ms',n(b.post_restore_V[1],3)+' V',band==null?'窗口内未保持':n(band,2)+' ms',span(b.output_last5_V,3)+' V']])+
+  note((band==null?'未在本窗内稳定。':'从第二次恢复起点算至记录内最后一次回带，历时 '+n(band-b.restore_s*1000,2)+' ms。')+'读数来自原始时点。产品故障容许时间和峰值尚待确定。')):'')+
+ panel('故障矩阵 F01–F12',table(hdr,rows,['key','prose',...numeric(6,0)],true),
+ 'Q1 取事件起点后的最大值。无单独事件的工况以记录开始为准。锁存节点为功能模型观察值，空白表示无对应事件或数据。')+
+ note('<b>短路支路模型的适用范围</b><p>0.3 Ω 并联持续 6 ms，模型支路瞬态 '+n(oc.fault_branch_A?.[1],1)+' A，其中含输出电容放电。解除后 J2 峰值 '+n(oc.post_restore_V?.[1])+' V。实际极值依赖外部阻抗和保护动作，尚未验证故障能量、脉冲承受能力或实物保护。</p>',true));
+ redraw.fault=()=>{
+   if(vin){
+    const axis={x:[0,b.window_s[1]*1000],xt:[0,200,400,600,800,1000,1120],xref:edges,xl:'ms'};
+    chart('outageVin',{...axis,title:'高线输入',lines:[{label:'VIN 指令',color:orange,path:vin}],y:[0,500],yt:[0,250,442],yl:'V',height:152});
+    chart('outageJ2',{...axis,title:'掉电后的供电轨',lines:[{label:'J2',color:green,path:traceAt(br,1,1000)},{label:'U1 VCC',color:blue,path:traceAt(br,2,1000)}],y:[-5,75],yt:[0,15,30,45,60,75],band:[57,63],yl:'V'});
+   }
+   chart('recover',{title:'断供恢复',lines:[{label:'J2',color:green,path:traceAt(k,1,1000)},{label:'U1 VCC',color:blue,path:traceAt(k,2,1000)}],x:[0,830],xt:[0,160,320,480,640,800],xref:[20,160,...(re?[1000*re.time_s]:[])],y:[0,80],xl:'ms',yl:'V'});
+  };
+};
+
+const thermalStops=[[12,[41,56,100]],[18,[45,103,144]],[24,[37,156,158]],[29,[111,191,155]],
+ [32,[210,220,151]],[35,[249,202,105]],[37,[242,143,76]],[39,[211,74,45]],[40,[153,32,51]],[41,[88,13,46]]];
+function heatPair(names,points){
+ if(!D.sections)return '';
+ const colorbar=thermalStops.map(([v,c])=>'rgb('+c.join(',')+') '+((v-12)/29*100)+'%').join(',');
+ const scale='<div class="fieldScale"><div style="background:linear-gradient(90deg,'+colorbar+')"></div><div>'+
+    [12,18,24,30,35,40].map(k=>'<span style="left:'+((k-12)/29*100)+'%">'+k+'</span>').join('')+'</div></div>';
+ const cell=(i,title)=>'<div class="halfPlot"><div class="pairtitle"><strong>'+title+'</strong><b id="maximum'+i+'"></b></div>'+
+   '<div class="heatplot"><canvas tabindex="0" aria-label="'+title+'温升剖面，可用方向键移动同一测点" width="288" height="162" id="field'+i+'"></canvas>'+
+   '<span class="hotpin" id="hot'+i+'"></span><span class="userpin" id="coord'+i+'"></span></div></div>';
+ return '<div class="panel"><h3>同一剖面 · 线包与气隙温升</h3><div class="controls">'+
+   pick('sectionProbe','剖面通过',points.map(([k,v])=>[k,k==='all_windings'?'线包最热处':v]),'all_windings')+
+   pick('sectionCase','母线与散热',Object.entries(names),'Vinmin_h5')+'</div>'+
+   '<div class="fieldGrid">'+cell(0,'原工艺 · k = 0.16')+cell(1,'候选 · k = 0.20')+'</div>'+
+   '<div class="scaleWrap">温升 / K'+scale+'</div>'+
+   '<div class="sensor" id="heatRead"></div><p class="sub" id="sectionCoords"></p>'+
+   '<p class="sub">两图使用同一色标。移动、轻触或用方向键可同点比较。白圈仅标出位于切面上的三维最高测点，标题值为该测区三维最大温升。淡色背景表示切面以外或未建模的空域。</p>'+
+   '<p class="sub">剖面固定通过原工艺 252 V、h = 5 的相应最高节点。单元内线性插值用于读图，采样间距随视野变化，数值四舍五入至 0.01 K。判定按三维全精度结果。k 为层间等效导热系数，单位 W/(m·K)。h 为换热系数，单位 W/(m²·K)。</p></div>';
+}
+function thermalView(last){
+ const d=D.sections;
+ if(!d)return;
+ const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const palette=Array.from({length:4101},(_,i)=>{
+  const v=Math.min(41,Math.max(12,i/100)),j=Math.max(1,thermalStops.findIndex(([value])=>value>=v));
+  const [a,left]=thermalStops[j-1],[b,right]=thermalStops[j];
+  return left.map((t,k)=>t+(right[k]-t)*(v-a)/(b-a));
+ });
+ function refresh(){
+  const id=$('sectionProbe').value,kind=$('sectionCase').value,p=d.planes[id];
+  const [a,b,c,z]=p.rect_mm,w=p.width,h=p.height,phi=p.phi_deg*Math.PI/180,body=unpack(p.body);
+  const anchor=d.anchors[id].xyz_mm,bases=['adverse','p020'];
+  const pixel=(x,y)=>[Math.max(0,Math.min(w-1,Math.floor((x-a)*w/(b-a)))),Math.max(0,Math.min(h-1,Math.floor((z-y)*h/(z-c))))];
+  const home=pixel(Math.hypot(anchor[0],anchor[1]),anchor[2]);let [cursorX,cursorY]=home;
+  const pos=(el,x,y)=>{el.style.left=x*100+'%';el.style.top=y*100+'%'};
+  const values=bases.map((mode,i)=>{
+   const field=unpack(p.rise_centiK[d.observations.indexOf(mode+'-'+kind)]),buf=new DataView(field.buffer);
+   const f=$('field'+i);
+   f.width=w;f.height=h;
+   const ctx=f.getContext('2d'),bitmap=ctx.createImageData(w,h),out=bitmap.data;
+   const val=new Uint16Array(w*h);
+   for(let q=0;q<w*h;q++){
+    if(!body[q])continue;
+    const j=q*4;
+    val[q]=buf.getUint16(q*2,true);
+    const rgb=palette[Math.min(4100,val[q])],edge=(q%w&&body[q-1]!==body[q])||(q>=w&&body[q-w]!==body[q]);
+    const mix=edge?0.69:1;
+    out[j]=rgb[0]*mix;out[j+1]=rgb[1]*mix;out[j+2]=rgb[2]*mix;out[j+3]=255;
+   }
+   ctx.putImageData(bitmap,0,0);
+   const m=last.cases[mode].cases[kind].measurements[id],dot=$('hot'+i),[x,y,t]=m.xyz_mm;
+   dot.hidden=Math.abs(x*Math.sin(phi)-y*Math.cos(phi))>.001;
+   pos(dot,(Math.hypot(x,y)-a)/(b-a),(z-t)/(z-c));
+   $('maximum'+i).innerHTML='<span class="'+(m.rise_K>40?'neg':'')+'">'+n(m.rise_K,3)+' K</span>';
+   return val;
+  });
+  function locate(x,y){
+   cursorX=Math.max(0,Math.min(w-1,x));cursorY=Math.max(0,Math.min(h-1,y));
+   const fx=(cursorX+.5)/w,fy=(cursorY+.5)/h,q=cursorY*w+cursorX;
+   for(let j=0;j<2;j++)pos($('coord'+j),fx,fy);
+   $('heatRead').textContent='r '+n(a+fx*(b-a),2)+' mm　z '+n(z-fy*(z-c),2)+' mm　'+(body[q]?
+     d.materials[body[q]]+'　原工艺 '+n(values[0][q]/100)+' K　候选 '+n(values[1][q]/100)+' K　变化 '+n((values[1][q]-values[0][q])/100)+' K':'未取值');
+  }
+  for(let i=0;i<2;i++){
+   const f=$('field'+i);
+   f.onpointermove=f.onpointerdown=e=>{
+    const box=f.getBoundingClientRect();
+    locate(Math.floor((e.clientX-box.left)*w/box.width),Math.floor((e.clientY-box.top)*h/box.height));
+   };
+   f.onkeydown=e=>{
+    const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];
+    if(delta){e.preventDefault();locate(cursorX+delta[0],cursorY+delta[1])}
+   };
+  }
+  // A true 3D maximum may lie on a material boundary. Start at its nearest sampled solid cell.
+  const material=id==='all_windings'?6:id==='inner'?3:2;
+  let best=Infinity,nearest=home;
+  for(let q=0;q<w*h;q++)if(body[q]===material){
+   const col=q%w,row=Math.floor(q/w);
+   const dx=a+(col+.5)*(b-a)/w-Math.hypot(anchor[0],anchor[1]),dy=z-(row+.5)*(z-c)/h-anchor[2];
+   if(dx*dx+dy*dy<best){nearest=[col,row];best=dx*dx+dy*dy}
+  }
+  locate(...nearest);
+  $('sectionCoords').textContent='剖面方位 '+n(p.phi_deg,2)+'°。从左到右 r = '+a+' 至 '+b+' mm，从下到上 z = '+c+' 至 '+z+' mm。'+
+    (id==='all_windings'?'原工艺低线弱散热最高节点属于第 4 层主输出绕组，邻近几何编号 P_D.T1。':id==='inner'?'最内层为第 1 层原边 P_A。':'气隙测区取铁氧体一侧的边缘节点。上、下最大值允许处于不同方位。');
+ }
+ $('sectionProbe').onchange=$('sectionCase').onchange=refresh;
+ refresh();
+}
+
+init.heat=()=>{
+ const last=mesh.at(-1),signs=[['inner','最内层原边'],['all_windings','全部绕组'],['gap_lower','气隙下沿'],['gap_upper','气隙上沿']];
+ const doc=D.thermal.adverse,opNames={'Vinmin_h5':'252 V · h=5','Vinmin_h8':'252 V · h=8','Vinmax_h5':'442 V · h=5','Vinmax_h8':'442 V · h=8'};
+ const heatKeys=Object.keys(opNames),pro=D.process['impregnation-020'],cfg=D.process;
+ const processName={'as-built-spec':'原工艺下限','impregnation-018':'层间 0.18','impregnation-020':'层间 0.20','impregnation-025':'层间 0.25','contact-0750':'顶部 750','combined-020':'0.20 与 750'};
+ const trials=Object.entries(cfg).map(([k,r])=>{const e=D.choices.find(x=>x.id===(k==='as-built-spec'?'baseline':k));return [processName[k],n(r.material.interlayer,2),n(r.material.top_H,0),n(r.worst_K,3),n(r.mesh_change_K,3),sign(r.screening_margin_K),e?.eligible?badge(e.nondominated?'非支配':'被支配','ok'):badge('筛出','warn')]});
+ const rows=mesh.map(m=>[m.rounds.length+' 次二分扫描',m.cases.adverse.active_nodes,n(localHot(m),4),n(localHot(m,'p020'),4),sign(40-localHot(m)),n(m.cases.adverse.cases.Vinmin_h5.energy_error*100,8)]);
+ const hotspot=last?.cases.adverse.cases.Vinmin_h5.measurements.all_windings;
+ page('heat',intro('PCB、线包及气隙温升','环境 40 ℃，裸板加分体散热件。Elmer 计算板级温度场，顶部散热件与 PCB 接触区的温度作为 T1 三维导热子模型边界。原磁损场分布保留，逐绕组铜损按回填后的电流复核。')+
+ props([['原细网格',n(baseHot.worst_K,3),'K','原工艺不利组合'],['局部加密最高',n(peakHot,3),'K','温升线 40 K',peakHot>40],['工艺试算',n(proposalHot,3),'K','k = 0.20 W/(m·K)'],['候选余量',n(40-proposalHot,3),'K','只计仿真数值']])+
+ note('<strong>热点定位</strong><p>252 V 满载，h = 5 W/(m²·K)，不利组合。最高加密级别的热点邻近 '+esc(hotspot?.turn_id)+'，模型坐标为 ('+(hotspot?.xyz_mm||[]).map(x=>n(x,2)).join(', ')+') mm。数值略超 40 K，材料、损耗和接触边界的不确定度尚未量化，暂不能放行。</p>',true)+
+ heatPair(opNames,signs)+
+ panel('加密会改变是否越线的判断',trace('meshPlot','局部热网格变化','横轴为局部最长边相容二分的扫描次数，0 对应原细网格。每次保留父单元体热源和原接触边界。')+
+ table(['局部加密','有效节点','原下限 / K','候选 0.20 / K','原裕量 / K','热平衡误差 / %'],rows,numeric(5))+
+ '<p class="sub">局部网格只检查下端线包的离散敏感性。每一列取 252 V、h=5 的同工况读数，不能外推为总体误差上界。</p>')+
+ panel('热点分区 · 不利组合温升 / K',table(['工况',...signs.map(x=>x[1]),'Q1','D3','D7'],heatKeys.map(k=>[opNames[k],...signs.map(([id])=>n(Math.max(doc.cases[k].measurements[id].rise_K,...mesh.map(m=>m.cases.adverse.cases[k].measurements[id].rise_K)),3)),...['Q1','D3','D7'].map(p=>n(D.power[k][p],3))]),numeric(7)),
+ '绕组和气隙取原细网格与各局部加密结果的包络。Q1、D3 和 D7 取原板同输入及换热条件下的板级结果。h 的单位为 W/(m²·K)。')+
+ panel('工艺候选 · 相同粗、细网格下筛查',table(['工艺','层间 k','顶部 H','细网格 / K','网格差 / K','扣减后 / K','筛查'],trials,['',...numeric(5,0),'']),
+ 'k 的单位为 W/(m·K)，接触换热系数 H 的单位为 W/(m²·K)。同时比较热点、k 和 H 的需求，后两者仅表征工艺要求。先检查 40 K，再扣粗细网格差筛选。未计入制造成本，非支配不代表批准。')+
+ note('优先验证层间 k = 0.20 W/(m·K) 的可实现性。在原接触条件下复算，保留原工艺作为对照。需同批试片、内部测温、实装接触和电气性能复核，未更改 r10 制造要求。'));
+ thermalView(last);
+ redraw.heat=()=>chart('meshPlot',{title:'局部网格温升',x:[0,Math.max(44,...mesh.map(m=>m.rounds.length))],xt:[0,9,18,28,36,44],y:[38.25,40.25],yt:[38.5,39,39.5,40],xl:'次',yl:'K',yref:[40],dp:4,
+ lines:[{label:'原工艺下限 k=0.16',color:orange,mark:true,path:[[0,baseHot.worst_K],...mesh.map(m=>[m.rounds.length,localHot(m)])]},
+ {label:'工艺候选 k=0.20',color:green,mark:true,path:[[0,pro.worst_K],...mesh.map(m=>[m.rounds.length,localHot(m,'p020')])]}]});
+};
+
+init.joint=()=>{
+ const a=D.accuracy,qd=a.cases.flatMap(c=>c.quantities.map(r=>({...r,v:c.voltage}))),tr=a.cases.flatMap(c=>c.trends.map(r=>({...r,v:c.voltage})));
+ const seq=[['export','原始导出'],['rcd','换入实装 RCD'],['matrix','再换三端口矩阵'],['feed','再换输入支路与 C22']];
+ let data=[];
+ for(const v of [252,442]){
+  let before;
+  for(const [k,caption] of seq){
+   const id=v+'-'+k,r=D.bridge[id]||{};
+   data.push([v+' V','<a href="#ledger?case=Bridge-'+id+'">'+caption+'</a>',n(r.audit_vds_pk),before==null?'—':n(r.audit_vds_pk-before),n(r.out1_winding_peak,4),n(r.out1_winding_rms,4),n(r.out2_winding_peak,4),n(r.out1_before,4)]);
+   before=r.audit_vds_pk
+  }
+ }
+ const pending={};
+ for(const v of qd.filter(r=>r.status==='待补证据')){const reason=v.reason||'原表未列原因';pending[reason]=(pending[reason]||0)+1}
+ const fails=qd.filter(r=>r.status==='超出 5%').length,tf=tr.filter(r=>r.status==='趋势不一致').length;
+ const at=k=>D.bridge['442-'+k]?.audit_vds_pk;
+ const edgeVin=Object.keys(D.edge||{}),edgePanel=edgeVin.length?
+  '<div class="panel"><div class="heading"><h3>同网表不压缩采样 · 支路电流与边沿贡献</h3><div class="controls">'+pick('edgeVin','通用网表',edgeVin.map(k=>[k,k+' V']),'442')+pick('edgeSpan','Q1 时窗',[['edge','导通沿 · 50 ns'],['wide','换流全过程 · 1.6 µs']],'edge')+'</div></div>'+
+  trace('edgePri','Q1 导通沿电流路径','横轴零点取 Q1 沟道峰值附近的栅源半幅交点。开关支路取漏极流向源极为正，Coss 放电时为负。选择 1.6 µs 时窗可对照整段，阴影标记 ±250 ns。')+
+  trace('edgeSec','主副边换流','横轴零点取主路副边峰值附近的栅源半幅交点。两张图取各自极值附近的一次换流，不能按相同绝对时刻比较。')+
+  '<div id="edgeResults"></div><p class="sub">沿用通用网表的稳态测量窗。将全部栅源半幅交点两侧的时间段合并，积分电流平方。C_O1C 与 C_O2B 先扣全窗均值。仅改变波形保存压缩，不更改电路、积分容差或激励。峰值与原始判定全部保留。</p></div>':'';
+ page('joint',intro('通用计算、导出网表与实装回填','三种结果有不同的模型边界。保留开关电源设计软件的原始判据，再通过 8 次网表重放观察哪些改动影响电压和电流。')+
+ props([['原生检查',qd.length+tr.length,'条','数值与趋势合计'],['达到原要求',a.passed,'条','按软件原判据'],['未达一致性',a.failed,'条',fails+' 条数值及 '+tf+' 条趋势',true],['待对照',a.pending,'条','不计入已失败',true]])+
+ panel('逐项替换 · 其余条件保持不变',table(['母线','累计更改','Q1 峰值 / V','较上步 / V','主绕组峰值 / A','主绕组 RMS / A','辅助峰值 / A','主路 / V'],data,['','key',...numeric(6,0)]),
+ '分别从各自的原生导出文件开始。钳位、磁件、输入网络逐项叠加，分步变化受替换次序影响。通用控制器仍独立供电，不能充当板级自供电实证。')+
+ note('以 442 V 为例，RCD 改动使 Q1 峰值变化 '+n(at('rcd')-at('export'))+' V。其余两步合计变化 '+n(at('feed')-at('rcd'))+' V。副边绕组峰值和有效值对尖峰的敏感程度不同，需与解析模型逐项统一测点、带宽和时间窗。')+
+  edgePanel+'<div class="panel"><div class="heading"><h3>原生数值对照</h3>'+pick('jointFilter','查看范围',[['超出 5%','超出 5%'],['待补证据','待补证据'],['符合 5%','符合 5%'],['','全部数值项']],'超出 5%')+'</div><div id="errors"></div>'+
+ '<p class="sub">差值为仿真值减设计值。设计值接近零时，同时阅读带单位的差值。原始百分比和重复测点按软件输出保留。</p></div>'+
+ panel('趋势相关性',table(['母线','项目','周期数','最低相关系数','结论'],tr.map(r=>[r.v+' V',esc(r.metric),r.cycles,n(r.minimum_correlation,5),badge(r.status)]),['','prose','num','num','']),'原生最低相关系数要求为 '+num(a.min_trend_correlation)+'。不同测点可能共享同一项物理偏差。')+
+ panel('待对照原因',table(['记录的原因','条数'],Object.entries(pending).map(([k,v])=>[esc(k),v]),['prose','num']),'未取得解析目标或测量口径不同时，先补模型定义，再按同一时间范围对照。'));
+ function filter(){const f=$('jointFilter').value,q=qd.filter(r=>!f||f===r.status);$('errors').innerHTML=table(['母线','项目','设计','仿真','差值','单位','偏差 / %','原判据','说明'],q.map(r=>[r.v+' V',esc(r.metric),num(r.design),num(r.simulation),num(r.delta_absolute),esc(r.unit||'1'),n(r.delta_percent),badge(r.status),esc(r.reason)]),['','prose','num','num','num','','num','','key'],true)}
+ $('jointFilter').onchange=filter;filter();
+ if(edgeVin.length){
+  const display=()=>{
+   const v=$('edgeVin').value,item=D.edge[v],m=item.measurement;
+   for(const [code,id,names] of [['Q1','edgePri',['Q1 沟道','原边绕组','Coss','钳位二极管结电容']],['LS1','edgeSec',['主路副边','C_O1C','辅助绕组']]]){
+    const samples=C['edge-'+v+'-'+code];
+    const lines=names.map((label,i)=>({label,color:[green,orange,blue,violet][i],path:samples.map(r=>[r[0],r[1+i]])}));
+    const y=lines.flatMap(l=>l.path.map(a=>a[1]));
+    const focus=code==='Q1'&&$('edgeSpan').value==='edge';
+    const scale=Math.max(...y.map(q=>Math.abs(q)))>10?5:2;
+    const lo=code==='Q1'?Math.floor(Math.min(...y)/scale)*scale:-1,hi=code==='Q1'?Math.ceil(Math.max(...y)/scale)*scale:Math.ceil(Math.max(...y));
+    const yt=code==='Q1'?linearTicks(lo,hi,Math.round((hi-lo)/scale)):[-1,0,2,4,6].filter(t=>t<=hi);
+    const span=focus?{x:[-10,40],xt:[-10,0,10,20,30,40]}:{x:[-400,1200],xt:[-400,-200,0,200,400,600,800,1000,1200],vband:[-250,250]};
+    chart(id,{title:names.join('、'),lines,...span,xl:'ns',yl:'A',xref:[0],yref:[0],y:[lo,hi],yt,dp:4});
+   }
+   const w=m.C_O2B.windows['250'];
+   const entry=qd.find(x=>x.v===Number(v)&&x.metric==='C_O2B 纹波 AC RMS');
+   const c=m.Q1.at_peak;
+   $('edgeResults').innerHTML=note('<b>'+v+' V · '+item.samples.toLocaleString('zh-CN')+' 个样点</b><p>沟道正峰 '+n(c.Q1,3)+' A 时，原边为 '+n(c.LP,3)+' A，Coss 为 '+n(c.Coss,3)+' A，钳位二极管结电容为 '+n(c.sn_C,3)+' A。按漏极节点电流和核对，全窗最大残差 '+n(item.drain_residual_A*1e6,3)+' µA。此处为通用开关模型，不能把沟道尖峰直接当成励磁电流。</p>')+
+    table(['支路','最大正值 / A','RMS / A','相对边沿 / ns','±100 ns','±250 ns','±500 ns'],
+     ['LP','Q1','LS1','LS2','C_O1C','C_O2B'].map(key=>{
+      const r=m[key];return [esc(key),n(r.max_A,5),n(r.rms_A,6),(r.nearest_edge==='rise'?'开通 ':'关断 ')+n(r.offset_ns,2),...[100,250,500].map(ns=>n(r.windows[ns].square_frac*100,2)+'%')]
+     }),numeric(6))+
+    '<p>±250 ns 占全窗 '+n(w.time_frac*100,2)+'%，集中了 C_O2B 交流电流平方积分的 '+n(w.square_frac*100,2)+'%。原联合报告中其设计值为 '+n(entry.design*1000,4)+' mA，仿真值为 '+n(entry.simulation*1000,4)+' mA，绝对差 '+n(Math.abs(entry.delta_absolute)*1000,4)+' mA。这里的无压缩复测值为 '+n(m.C_O2B.rms_A*1000,4)+' mA。</p>';
+  };
+  redraw.joint=display;$('edgeVin').onchange=$('edgeSpan').onchange=display;
+ }
+};
+init.emi=()=>{
+ const rows=[];
+ for(const v of [252,442])for(const s of S['full'+v].spectra)for(let i=0;i<s.bands.length;i++){
+  const b=s.bands[i],q=s.check_100MHz[i];
+  rows.push([v+' V',esc(s.channel),b.band_Hz.map(x=>num(x/1e6)).join(' – '),num(b.max_Hz/1e6),num(b.line_rms),num(q.line_rms),esc(s.unit)])}
+ const pcb=D.model.pcb_SI;
+ page('emi',intro('频谱风险与制造复核','对稳态开关信号的频带峰值做定位。需要确定目标产品、端口、线缆、工况及标准后，才能制定正式传导、辐射和抗扰验证。')+
+ props([['初级局部回路',n((pcb.PCB_P_L+pcb.PCB_SRC_L)*1e9),'nH','按模型两段相加'],['主输出支路',n(pcb.PCB_MAIN_L*1e9),'nH','PCB 分段模型'],['铜边最小间隔',n(metric('ISO').low,1),'mm','项目几何线 8 mm'],['板框投影',num(metric('area').low),'mm²','119 × 75 mm']])+
+ panel('输入电流与开关节点 · 频带内最大单谱线',table(['输入','信号','频段 / MHz','最大分量 / MHz','谱线 RMS','100 MHz 复查','单位'],rows,['','',...numeric(4,0),''],true),
+ '各通道独立读数。100 MHz 列只检查重采样敏感性，原始时步、记录窗与非均匀时序均会影响高频读数。')+
+ note('此处没有 LISN 接收机电压、规定带宽或检波器读数，也没有辐射场测量。不能据此给出 EMC 合规判断。',true)+
+ panel('图板与装配',table(['项目','核对量','判定'],D.checks.filter(x=>x.case==='CAD'||x.case==='DFM').map(x=>[esc(x.label),val(x.value)+' '+esc(x.unit),badge(x.state)]))+
+ '<p class="sub">图板记录对应同一 SHA-256。几何规则只检查已配置的间距。爬电距离、空气间隙、器件绝缘和浮置金属须按成品应用单独确认。</p>')+
+ panel('制造前待复核','<ul class="notebox"><li>核对 J1 引脚与孔径公差、端子工具空间和板厂工艺能力。</li><li>复核分体散热接触、绝缘材料及外露金属的装配边界。</li><li>确认变压器工艺、实物气隙、磁性非线性和热态偏磁。</li><li>指定适用产品标准、绝缘等级、海拔和污染条件，提交成品验证。</li></ul>'));
+};
+init.bench=()=>{
+ const bm=byId(D.bench.rows),parts={fit:'拟合',hold:'留出',check:'核对'};
+ page('bench',intro('同版样机与独立验证','待测表不写入仿真预测。采集后按板卡摘要、模型、样机号、实测原件和测量不确定度匹配。校准结果保留原始偏差，不能自动修改判据。')+
+ note('当前待测 '+D.bench.missing.length+' 条。台账中的电压、电流、温升和环路值均属于计算或仿真。硬件结果以匹配的原始测量记录及正式签发为准。',true)+
+ panel('校准分组',table(['分组','拟合条数','独立留出条数','探索偏差线','当前状态'],D.bench.calibration.map(x=>[esc(x.group),x.fit_n,x.hold_n,num(x.limit)+' '+esc(x.unit),badge(x.state)])),
+ '5% 降额线误差与 2 K 热残差为探索值。拟合和留出组不得共用样机或测量原件。只有留出组可用于评估修正的泛化能力。')+
+ panel('先收集什么','<ol class="notebox"><li>先确认空载要求、辅助供电关断/重启行为及启动输出允许值。</li><li>核对实际光耦工作点、输出电容和环路增益，再确定组合边界。</li><li>记录同批浸渍试片、内层线包及气隙两侧的温升，辨认热模型偏差。</li><li>按已批准的样机计划补齐应力、动态、热、绝缘和 EMC 证据。表格不能替代试验规程。</li></ol>')+
+ panel('逐项预测与待采集测点',table(['编号','工况与参考端','时间窗','预测','单位','判据','用途','状态'],D.visit.map(x=>{const v=bm[x.id];return [esc(x.id),esc(x.condition)+'<br><small>'+esc(x.point)+'</small>',esc(x.window),num(v.prediction),esc(v.unit),margins(x),parts[v.split],badge(v.state)]}),['key','prose','prose','num','','key','',''],true),
+ '不确定度跨越判据边界时单列待判。限值尚未冻结的项目保持待定。空白的测量格不视为零。'));
+};
+
+init.ledger=()=>{
+ const any=(name,d)=>[['',name],...Object.entries(d)];
+ const states=Object.fromEntries(['超限','带外','缺数','限值待定','符合','带内','记录'].map(k=>[k,k]));
+ page('ledger',intro('工况台账','按领域、用途或结论筛选。候选只用于评估可行性，诊断模型不参加正式放行判断。范围值取最不利端点计算裕量。')+
+ '<div class="panel"><div class="controls">'+pick('area','验证领域',any('全部领域',domain))+pick('role','工况类型',any('全部类型',roles))+pick('use','判据用途',any('全部用途',policy))+pick('result','指标状态',any('全部状态',states))+
+ '<label>搜索编号、指标或说明<input type="search" id="search" placeholder="例如 VDS、内层"></label></div><div class="pages"><strong id="recordCount" aria-live="polite"></strong><div><button id="clear">清除筛选</button><button id="back">上一页</button><button id="next" class="main">下一页</button></div></div>'+
+ '<div id="caseInfo"></div><div id="records"></div><div class="sub">裕量与指标同单位。差异表和台账均显示有限位数，判断按归档数值全精度计算。比较带内不计入正式合格。PARTS 中 ±10⁻⁹ 为各行所列单位下的绝对数值容差，物料制造公差另在边界试算中定义。</div></div><div id="issues"></div>');
+ let current=0,selected='',size=30;
+ function draw(){
+  const area=$('area').value,role=$('role').value,use=$('use').value,state=$('result').value,s=$('search').value.trim().toLowerCase();
+  const rows=D.checks.filter(r=>(!selected||r.case===selected)&&(!area||r.domain===area)&&(!role||r.role===role)&&(!use||r.policy===use)&&(!state||r.state===state)&&
+      (!s||[r.case,r.id,r.label,r.metric,cases[r.case].title,rules[r.id].source].some(q=>q.toLowerCase().includes(s))));
+  const max=Math.max(1,Math.ceil(rows.length/size));current=Math.max(0,Math.min(current,max-1));
+  $('recordCount').textContent=new Set(rows.map(x=>x.case)).size+' 组 · '+rows.length+' 条　/　第 '+(current+1)+' 页，共 '+max+' 页';
+  $('back').disabled=current===0;$('next').disabled=current+1===max;
+  const c=cases[selected];
+  $('caseInfo').innerHTML=c?note('<b>'+esc(c.id)+'　'+esc(c.title)+'</b>　'+badge(roles[c.role])+
+   '<p class="break">'+Object.entries(c.delta).filter(([k])=>k!=='description').map(([k,v])=>'<code>'+esc(k)+' = '+esc(v)+'</code>').join('　')+'</p><small>证据包内记录　'+esc(c.record||'本组尚未取得记录')+'</small>'):'';
+  const subset=rows.slice(current*size,(current+1)*size);
+  $('records').innerHTML=rows.length?table(['工况','指标与依据','用途','量值','单位','限值','裕量','状态'],subset.map(r=>[
+   linkCase(r.case)+'<br><small>'+domain[r.domain]+' · '+roles[r.role]+'</small>',esc(r.label)+'<br><small>'+esc(rules[r.id].source)+' · '+esc(r.id)+'</small>',badge(policy[r.policy]),val(r.value),esc(r.unit),margins(rules[r.id]),r.margin==null?'—':'<span class="'+(r.margin<0?'neg':'')+'">'+num(r.margin)+'</span>',badge(r.state)]),
+   ['key','prose','','num','','key','num','']):note('没有匹配的指标。实测和拟合分组见<a href="#bench">样机与校准</a>，领域待办见下方。');
+  const issues=D.open.filter(x=>!area||x.domain===area);
+  $('issues').innerHTML=panel('该领域待闭环 · '+issues.length,issues.length?table(['领域','原因及行动'],issues.map(r=>[domain[r.domain],esc(r.issue)]),['key','prose'],true):'已取得该领域所需核查记录。','待闭环按所选领域汇总，不随单条指标搜索变化。');
+ }
+ function reset(){current=0;selected='';for(const k of ['area','role','use','result','search'])$(k).value=''}
+ $('clear').onclick=()=>{reset();history.replaceState(null,'','#ledger');draw()};
+ for(const k of ['area','role','use','result','search'])$(k).oninput=()=>{current=0;selected='';history.replaceState(null,'','#ledger');draw()};
+ $('back').onclick=()=>{current--;draw()};$('next').onclick=()=>{current++;draw()};
+ redraw.ledger=(s)=>{
+  reset();const p=new URLSearchParams(s);
+  const id=p.get('case');if(Object.hasOwn(cases,id)){selected=id;$('search').value=id}
+  if(Object.hasOwn(domain,p.get('domain')))$('area').value=p.get('domain');
+  draw();
+ };
+};
+init.basis=()=>{
+ const m=D.model,p=m.pcb_SI;
+ const sources=[
+  ['https://www.st.com/resource/en/datasheet/l6565.pdf','ST L6565','起动、欠压、3.65–4.3 V 迟滞及预启动电流的器件条件'],
+  ['https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZA1E101XP','Panasonic EEHZA1E101XP','C10 容量容差和漏电流'],
+  ['https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFS2A221','Panasonic EEUFS2A221','主路输出电容标称值与容差'],
+  ['https://www.vishay.com/docs/83430/vo617a.pdf','Vishay VO617A','光耦分档的测试条件']
+ ];
+ page('basis',intro('模型与判据来源','把项目、图板、端口、网表、参数差异、求解摘要和派生数据绑定在同一验证包内。摘要用于一致性检查，不能代替实物证明或授权签名。')+
+ panel('冻结标识',table(['对象','SHA-256'],[['PCB',A.board_sha256],['模型',A.model_id],['计划',A.plan_sha256],['验证证据包',A.package_sha256]].map(([k,x])=>[k,'<code class="break">'+esc(x)+'</code>']),['','prose'])+
+ '<p>'+esc(m.scope)+'</p>')+
+ (D.history?panel('复验范围变更',note(esc(D.history.note))+detail('展开 '+D.history.changes.cases.added.length+' 个新工况',D.history.changes.cases.added.map(k=>linkCase(k)).join(' · '))+'<p class="sub">扩展范围 SHA-256　<code class="break">'+esc(D.history.after)+'</code>。范围仅锁定试验定义，判定计划另含结果索引和处置记录。</p>'):'')+
+ panel('磁件与 PCB 回填',table(['端口顺序','原边 P / µH','主路 OUT1 / µH','辅助 OUT2 / µH'],m.L_H.map((r,i)=>[m.ports[i],...r.map(x=>n(x*1e6,5))]),numeric(3))+
+ '<p class="sub">三端口电感矩阵按 P、OUT1、OUT2 排列，短路等效量 '+n(m.Lshort_H*1e6,5)+' µH。漏感裕量因子 '+n(m.margin_factor)+' 已纳入统一模型，不能再重复串联同一漏感。</p>'+
+ detail('耦合矩阵及寄生输入',table(['K',...m.ports],m.K.map((r,i)=>[m.ports[i],...r.map(x=>n(x,6))]),numeric(3))+table(['网表名','SI 值'],Object.entries(p).map(([k,v])=>[esc(k),num(v)]),numeric(1))))+
+ panel('平台登记的原始要求',table(['登记号','说明','工况','测点','上下限','单位'],D.sources.map(x=>[esc(x.code),esc(x.title),esc(x.condition),esc(x.point),margins({min:x.minimum,max:x.maximum}),esc(x.unit)]),['key','key','prose','key','key','']),
+ '四项图板要求的历史测点文案含早期板号，原样展示。实际核查以 r10 摘要和同版 KiCad 记录为准，正式修订之前保留差异。')+
+ panel('器件资料与假设边界',table(['原厂资料','用途'],sources.map(([url,name,msg])=>['<a href="'+url+'" rel="noopener noreferrer" target="_blank">'+esc(name)+'</a>',esc(msg)]),['key','prose'])+
+ '<p>光耦分档测试电流为 5 mA，本版实装模型的 252 / 442 V 满载 LED 平均电流约为 '+n(S.full252.Iled_avg_mA)+' / '+n(S.full442.Iled_avg_mA)+' mA。固定有效 CTR 是灵敏度假设，实际增量传输比需实测。</p>'+
+ '<p class="sub">ESR、分段寄生、ZCD 延时、热接触与浸渍参数采用探索范围。能效不设通过线。材料和绝缘仍按成品要求复核。</p>'));
+};
+$('shortid').textContent=A.model_id.slice(0,14);
+if(D.preview)$('status').textContent='迭代预览 · 求解未齐';
+document.querySelector('nav').innerHTML=menu.map(([id,name],i)=>'<a href="#'+id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+name+'</a>').join('');
+$('views').innerHTML=menu.map(([id,name])=>'<section id="'+id+'" aria-label="'+name+'"></section>').join('');
+let active='',tick;
+function route(){
+ const [key,syntax]=location.hash.slice(1).split('?'),id=menu.some(m=>m[0]===key)?key:'review';
+ active=id;
+ for(const [s] of menu)$(s).classList.toggle('current',s===id);
+ for(const a of document.querySelectorAll('nav a')){
+  const is=a.hash==='#'+id;a.classList.toggle('on',is);
+  if(is){a.setAttribute('aria-current','page');if(innerWidth<=920)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+  else a.removeAttribute('aria-current')
+ }
+ if(!$(id).hasChildNodes())init[id]();
+ if(redraw[id])redraw[id](syntax);
+ document.title=menu.find(m=>m[0]===id)[1]+' · 92 W QR 反激电源验证明细';
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{clearTimeout(tick);tick=setTimeout(()=>{if(redraw[active]&&active!=='ledger')redraw[active]()},80)});
+route();
+</script>
+</body>
+</html>

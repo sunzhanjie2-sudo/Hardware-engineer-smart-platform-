@@ -1,0 +1,38 @@
+<svg id="fieldScene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" role="img" aria-label="反激电源的变压器剖视和开关回路">
+  <defs>
+    <linearGradient id="capTop" x1=".04" y1="0" x2=".88" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a5a7ac"/><stop offset=".15" stop-color="#788192"/><stop offset=".38" stop-color="#535e71"/><stop offset=".72" stop-color="#323d51"/><stop offset="1" stop-color="#182536"/>
+    </linearGradient>
+    <linearGradient id="bobbin"><stop stop-color="#16212d"/><stop offset=".29" stop-color="#64636a"/><stop offset=".56" stop-color="#272735"/><stop offset=".88" stop-color="#41474f"/><stop offset="1" stop-color="#0c1723"/></linearGradient>
+    <linearGradient id="copperWire" gradientUnits="userSpaceOnUse" x1="-131" x2="105">
+      <stop stop-color="#44251d"/><stop offset=".12" stop-color="#da7341"/><stop offset=".23" stop-color="#994c2d"/><stop offset=".38" stop-color="#ffe4a6"/><stop offset=".47" stop-color="#efac66"/><stop offset=".62" stop-color="#9d4e29"/><stop offset=".8" stop-color="#ef9958"/><stop offset="1" stop-color="#562e28"/>
+    </linearGradient>
+    <linearGradient id="copperWireGlint"><stop stop-color="#944c36"/><stop offset=".32" stop-color="#fff4d3"/><stop offset=".62" stop-color="#cf713d"/><stop offset="1" stop-color="#ffb174"/></linearGradient>
+    <linearGradient id="silverWire" gradientUnits="userSpaceOnUse" x1="-100" x2="140">
+      <stop stop-color="#113747"/><stop offset=".21" stop-color="#327587"/><stop offset=".39" stop-color="#c8f3ee"/><stop offset=".53" stop-color="#6ca9ac"/><stop offset=".65" stop-color="#315569"/><stop offset=".83" stop-color="#77d8d0"/><stop offset="1" stop-color="#204654"/>
+    </linearGradient>
+    <linearGradient id="silverWireGlint"><stop stop-color="#326372"/><stop offset=".33" stop-color="#e4ffff"/><stop offset=".68" stop-color="#498594"/><stop offset="1" stop-color="#91ede2"/></linearGradient>
+    <linearGradient id="auxWire"><stop stop-color="#3e3656"/><stop offset=".36" stop-color="#cbc5ea"/><stop offset=".65" stop-color="#695779"/><stop offset="1" stop-color="#aa91b8"/></linearGradient>
+    <linearGradient id="auxWireGlint"><stop stop-color="#8b75a0"/><stop offset=".28" stop-color="#e4dce9"/><stop offset="1" stop-color="#937fae"/></linearGradient>
+    <radialGradient id="nimbus"><stop stop-color="#c2e0ff" stop-opacity=".15"/><stop offset=".46" stop-color="#56689d" stop-opacity=".11"/><stop offset="1" stop-color="#6d76b4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ember"><stop stop-color="#ffac6c" stop-opacity=".49"/><stop offset=".35" stop-color="#dd783f" stop-opacity=".17"/><stop offset="1" stop-color="#dd783f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ocean"><stop stop-color="#85fff4" stop-opacity=".45"/><stop offset=".4" stop-color="#23c9d2" stop-opacity=".14"/><stop offset="1" stop-color="#23c9d2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="plinth"><stop stop-color="#222b44" stop-opacity=".8"/><stop offset=".68" stop-color="#233149" stop-opacity=".26"/><stop offset="1" stop-color="#142735" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gridFalloff"><stop stop-color="white"/><stop offset=".64" stop-color="#9b9b9b"/><stop offset="1"/></radialGradient>
+    <mask id="gridMask" maskUnits="userSpaceOnUse" x="-290" y="28" width="580" height="138"><ellipse cx="0" cy="101" rx="283" ry="68" fill="url(#gridFalloff)"/></mask>
+    <linearGradient id="orbitPaint"><stop stop-color="#e6a076"/><stop offset=".38" stop-color="#8e85bb"/><stop offset=".74" stop-color="#4c879c"/><stop offset="1" stop-color="#8ddaca"/></linearGradient>
+  </defs>
+  <g fill="#c2c8de" aria-hidden="true"><!--STARS--></g>
+  <g id="studio" transform="translate(457 200)">
+    <ellipse rx="253" ry="185" fill="url(#nimbus)"/>
+    <g id="floorGrid" mask="url(#gridMask)" stroke="#81a1c5" stroke-width=".7" opacity=".31" fill="none"><!--FLOOR--></g>
+    <g id="stageFloor" fill="none" transform="translate(0 99) rotate(-7)">
+      <ellipse rx="236" ry="71" fill="url(#plinth)"/>
+      <g stroke="url(#orbitPaint)"><ellipse rx="197" ry="53" opacity=".40"/><ellipse rx="208" ry="59" stroke-dasharray="2 8" opacity=".42"/><ellipse rx="175" ry="45" opacity=".16"/><path d="M-163 35 A212 61 0 0 0 23 61 M110 -52 A212 61 0 0 1 192 -26" stroke-width="2" opacity=".68"/></g>
+    </g>
+    <g id="rearFields" fill="none" stroke="url(#orbitPaint)" stroke-width=".9"></g>
+    <g id="coilBody"><!--TRANSFORMER--></g>
+    <g id="frontFields" fill="none" stroke="url(#orbitPaint)"></g>
+  </g>
+  <g id="circuit"></g>
+</svg>

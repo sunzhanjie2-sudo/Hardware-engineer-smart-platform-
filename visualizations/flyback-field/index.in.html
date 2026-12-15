@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090c15"><title>反激能量场 · FLUX LAB</title><style>/*__CSS__*/</style></head>
+<body>
+<header class="masthead"><a class="brand" href="#field" aria-label="磁通实验室首页"><svg viewBox="0 0 34 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 13-8 14 8-13 8z"/><path d="m3 13 13-8 14 8M3 23l14 8 13-8"/></g></svg><b>FLUX<span>LAB</span></b></a><span class="mast-sep"></span><span class="brand-zh">磁通实验室</span>
+<nav><a href="#field">能量现场</a><a href="#scope">同步示波</a></nav>
+<div class="mast-actions"><button class="quiet" id="infoBtn" title="工程数据与模型说明"><i data-icon="book"></i><span>数据来源</span></button><button class="setup" id="settingsBtn"><i data-icon="tune"></i>工况设置</button><button class="iconbutton fullscreen" id="fullBtn" title="全屏展示" aria-label="全屏展示"><i data-icon="full"></i></button></div></header>
+<main>
+<section class="theater" id="field" aria-labelledby="heroTitle">
+  <div class="hero-grid"></div><div class="hero-haze"></div>
+  <div class="stage-inner">
+    <div class="introcopy"><div class="eyebrow"><span class="signal-mark"></span><span id="projectLabel">92 W · QR FLYBACK</span><span class="revision" id="revision">R09</span></div>
+    <h1 id="heroTitle">反激能量场</h1><p class="latin-title">F L Y B A C K &nbsp; / &nbsp; F I E L D</p>
+    <div class="phase-story"><div class="phase-kicker"><span class="phase-dot"></span><span id="phaseEn">MAGNETIZE</span></div><h2 id="phaseName">原边储能</h2><p id="phaseDesc">Q1 导通，原边电流爬升。输出电容向负载供电。</p></div>
+    <div class="telemetry"><div><small>输入端口 <em>Vᵢₙ</em></small><strong id="metricVin">252 <b>V</b></strong></div><div><small>开关频率 <em>fₛ</em></small><strong id="metricFreq">39.34 <b>kHz</b></strong></div></div>
+    </div>
+    <div class="stage"><div class="scene-id"><span class="cross">＋</span> <span id="sceneLabel">T1 · PQ32/30</span></div><div id="sceneMount"><!--SCENE--></div>
+    <div class="energy-read"><span class="energy-spark">∿</span><span>绕组磁场能量</span><strong id="fieldEnergy">—</strong><small>mJ</small></div></div>
+  </div>
+  <div class="stage-controls"><div class="mode-tools"><button id="energyBtn" class="energy-btn" aria-pressed="false"><i data-icon="energy"></i>ENERGY MODE</button><div class="thin-divider"></div><button id="flowBtn" class="layer-btn" aria-pressed="true"><i data-icon="flow"></i>能流</button><button id="fluxBtn" class="layer-btn" aria-pressed="true"><i data-icon="magnet"></i>磁场</button><button id="waveBtn" class="layer-btn" aria-pressed="true"><i data-icon="wave"></i>波形</button></div><span class="mode-tag" id="regime">QR / BCM</span></div>
+</section>
+<section class="transport" aria-label="播放与开关时序"><div class="player-keys"><button class="play" id="playBtn" aria-label="暂停"><i data-icon="pause"></i></button><button class="step" id="stepBtn" title="单步前进 1/64 周期" aria-label="单步"><i data-icon="step"></i></button><label class="speed"><span class="sr">播放速度</span><select id="speed" title="播放速度"><option value=".125">⅛× 慢动作</option><option value=".25">¼× 慢动作</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+<div class="track-wrap"><div class="track-title"><span>开关周期</span><strong id="clockValue">— µs</strong></div><div class="phase-track" id="track"><div class="track-segs" id="trackSegs"></div><div class="track-pin" id="trackPin"></div><input id="scrubber" type="range" min="0" max="10000" value="2300" aria-label="周期内时间"></div></div>
+<div class="phase-jumps" aria-label="定位阶段"><button id="gotoOn"><i></i>开通</button><button id="gotoOff"><i></i>关断</button><button id="gotoIdle"><i></i><span>谷底等待</span></button></div></section>
+<section id="scope" class="scope" aria-labelledby="scopeTitle"><div class="scope-head"><div><div class="section-label"><span></span> SYNCHRONOUS SCOPE</div><h2 id="scopeTitle">同步示波器</h2></div>
+<div class="scope-command"><span class="cycle-mode">时间窗</span><button class="segment selected" data-cycles="1" aria-pressed="true">单周期</button><button class="segment" data-cycles="3" aria-pressed="false">连续周期</button></div></div>
+<div class="scope-card"><div class="scope-legend"><span><i class="swatch on"></i>原边导通</span><span><i class="swatch off"></i>关断传能</span><span id="idleLegend"><i class="swatch idle"></i>谷底等待</span><span class="tip"><i data-icon="cursor"></i>指向波形读数 · 点击定位</span></div>
+<div id="scopeMount"></div><div class="scope-axis"><span>时间 / µs</span><span id="timeSpan">—</span></div></div></section>
+<footer><span class="footer-brand">FLUX LAB</span><span id="footerSource">工程联合计算 · 绕组耦合周期解</span><button id="svgBtn"><i data-icon="download"></i>导出工况 SVG</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="dialog-shell"><div class="panel-top"><div><div class="section-label">FLUX LAB</div><h2 id="panelTitle">工况设置</h2></div><button class="iconbutton" id="closePanel" aria-label="关闭"><i data-icon="close"></i></button></div><div id="panelBody"></div></div></dialog>
+<div role="status" aria-live="polite" id="toast"></div>
+<script id="film-data" type="application/json">__DATA__</script><script>/*__SCRIPT__*/</script>
+</body></html>

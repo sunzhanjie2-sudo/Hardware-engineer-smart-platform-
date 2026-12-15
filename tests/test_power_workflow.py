@@ -6,6 +6,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
@@ -43,6 +44,53 @@ class PowerWorkflowTests(unittest.TestCase):
         ordered=workflow.order_report([("validation","验证","首件记录")],guide)
         self.assertEqual([s for s in ordered if s[0]=="fabrication"],[("fabrication","制造、样机验证与放行","首件记录")])
         self.assertEqual(sections,["decision","requirements","design","layout","electrical","fra","step","heat","iteration","fabrication","joint","sources"])
+
+    def test_pcb_review_files_and_workbook_follow_the_same_catalog(self):
+        guide = read(workflow.GUIDE)
+        resources = guide["pcb_review"]
+        destination = self.root / "run"
+        manifest = workflow.freeze(destination)
+        for relative in resources.values():
+            name = "workflow/" + relative
+            self.assertEqual(manifest[name], sha256(workflow.GUIDE.parent / relative))
+            self.assertEqual(sha256(destination / name), manifest[name])
+            self.assertIn(f"]({relative})", (destination / workflow.BRIEF).read_text("utf-8"))
+
+        catalog = read(workflow.GUIDE.parent / resources["checklist"])
+        sources = {item["id"]: item["url"] for item in catalog["sources"]}
+        checks = catalog["checks"]
+        self.assertEqual(len(sources), len(catalog["sources"]))
+        self.assertEqual(len({row["id"] for row in checks}), len(checks))
+        self.assertEqual({key for row in checks for key in row["sources"]}, set(sources))
+        ns = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+        with ZipFile(destination / "workflow" / resources["workbook"]) as archive:
+            strings = ["".join(item.itertext()) for item in
+                       ElementTree.fromstring(archive.read("xl/sharedStrings.xml"))]
+            sheet = ElementTree.fromstring(archive.read("xl/worksheets/sheet1.xml"))
+            for index, row in enumerate(checks, 10):
+                for column, expected in (("B", row["id"]), ("E", row["item"]), ("F", "未检查"),
+                                         ("L", row["method"]), ("M", row["evidence"]),
+                                         ("N", "、".join(row["sources"])), ("O", row["domain"]), ("P", row["stage"])):
+                    cell = sheet.find(f".//x:c[@r='{column}{index}']", ns)
+                    value = cell.findtext("x:v", namespaces=ns)
+                    if cell.get("t") == "s":
+                        value = strings[int(value)]
+                    elif cell.get("t") == "inlineStr":
+                        value = "".join(cell.find("x:is", ns).itertext())
+                    self.assertEqual(value, expected)
+            links = ElementTree.fromstring(archive.read("xl/worksheets/_rels/sheet3.xml.rels"))
+            self.assertEqual({link.attrib["Target"] for link in links}, set(sources.values()))
+            paths = ElementTree.fromstring(archive.read("xl/worksheets/sheet4.xml"))
+            validations = [v.findtext("x:formula1", namespaces=ns) for v in paths.findall(".//x:dataValidation", ns)]
+            self.assertIn('"' + ",".join(catalog["insulation_register"]["mechanisms"]) + '"', validations)
+            for identifier in ("E04", "A05", "A06", "A08"):
+                index = next(i for i, check in enumerate(checks, 10) if check["id"] == identifier)
+                formula = sheet.findtext(f".//x:c[@r='G{index}']/x:f", namespaces=ns)
+                self.assertIn("InsulationPaths", formula)
+
+        # Frozen runs from before the safety appendix still expose their original resources.
+        old_guide = dict(guide, pcb_review={k: v for k, v in resources.items() if k != "safety"})
+        self.assertNotIn(resources["safety"], workflow.as_markdown(old_guide))
 
     def test_revision_inherits_method_without_project_decisions(self):
         self.assertFalse(workflow.revision_guide(self.flow,self.rev)["project_context"]["workflow_enabled"])

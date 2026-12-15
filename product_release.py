@@ -319,6 +319,9 @@ def release(r):
                     files.add(r.rel(target))
     files.add(r.output("validation/registered-records.json",r.data["evidence"]))
     ready=v["production_ready"] and (not approved or bool(audit and audit["complete"]))
+    if guide.get("qualification"):
+        from power_workflow import QUAL
+        ready=bool(ready and QUAL in workflow_files and audit and audit.get("qualification",{}).get("complete"))
     manifest={"schema":"hwflow.package.v1","type":"engineering-review","run":r.data["id"],"revision":r.data["revision"],
               "board_sha256":v["board_sha256"],"production_ready":ready,"digital_parent":r.data.get("digital_parent"),
               "files":{name:sha256(inside(r.folder,name)) for name in sorted(files)}}
@@ -353,6 +356,16 @@ def production(flow,revision,run_id,approver):
     review=folder/"工程评审包.zip"
     manifest=verify_zip(review)
     if not manifest["production_ready"]:raise ValueError("当前归档的工程报告或生产放行证据仍有待补项。")
+    info=flow.revision(revision)
+    from power_research import latest,guard_delivery
+    study=latest(Path(info['root']),info['project'])
+    if study and revision>=study['revision_id']:
+        from power_report import verify_html
+        from power_workflow import GUIDE
+        with zipfile.ZipFile(review) as z:
+            if not manifest.get('report'):raise ValueError('归档缺少同版工程报告。')
+            audit=verify_html(z.read(manifest['report']).decode('utf-8-sig'),read(GUIDE),gate['board_sha256'],info['code'])
+            guard_delivery(Path(info['root']),info['project'],revision,audit)
     decision={"type":"production-release","run":run_id,"approved_by":approver,"issued":timestamp(),
               "board_sha256":gate["board_sha256"],"review_sha256":sha256(review),"review_files":len(manifest["files"])}
     root=folder/"生产发布"

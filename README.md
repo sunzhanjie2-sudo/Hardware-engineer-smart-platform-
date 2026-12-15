@@ -2,7 +2,14 @@
 
 面向 Windows 的本地硬件研发工作台。把 KiCad、LTspice、Elmer、Blender、开关电源设计软件和测试工具放进同一个项目入口，按板次管理工程文件、工况、仿真、实测和交付。工程师用桌面界面，AI 用同一套流程和本地命令行。
 
-[Windows x64 便携版](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/Hardware-Engineer-Smart-Platform-Windows-x64.zip) · [V1.1 空白报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/power-report-template-v1.1.html) · [发行文件与校验值](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/tag/v1.1.0) · [工作台操作手册](WORKBENCH.md)
+[下载 Windows x64 便携版](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.2.0/Hardware-Engineer-Smart-Platform-Windows-x64.zip) · [下载 AI 工作流包](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.2.0/power-workflow-v3.0.zip) · [空白报告 V1.2](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.2.0/power-report-template-v1.2.html) · [发行说明与 SHA-256](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/tag/v1.2.0)
+
+## v1.2.0 重点更新
+
+- **电源设计流程 V3.0**。从需求与失效后果到同版样机校准，共 16 步。求解前绑定原件并冻结验证范围，变更后对比影响项。研发验证和当前交付可分别查询。[阅读完整流程](docs/workflow/AI设计流程.md) · [验证与回填](recipes/power-supply/验证与回填.md)
+- **报告模板 V1.2**。沿用 r08 图式、十章与两个附录。可在 PCB 层叠里查看器件和模型来源，区分真实模型、封装示意与缺失模型。数字电源就绪启动与母线冷启动分别判读。[空白报告源文件](docs/power-report-template-v1.2.html)
+- **PCB 审查**。88 项检查含 34 项安规专题。按板次与拓扑选用，保留判据、证据和复验结果。[设计要点](recipes/power-supply/pcb-review/references/power-pcb-layout.md) · [安规记录](recipes/power-supply/pcb-review/references/power-pcb-safety.md) · [Excel 审查清单](recipes/power-supply/pcb-review/assets/电源PCB设计审查清单-v1.1.xlsx)
+- **92 W QR 研发复验**。便携包内打开 `示例/92W-QR/验证明细.html`，可离线浏览 r10 的 222 个工况、裕量、超限与待实测项。该示例是数值评审，不能作为生产签发依据。[复验方法和边界](examples/qr92_v3/README.md)
 
 ![硬件工程师智能平台界面](界面预览.png)
 
@@ -15,14 +22,23 @@
 
 浏览模板可直接使用浏览器。持有本版报告数据的工程师也可用包内命令行重建 HTML。重新计算、编辑图板、仿真或导出制造文件时，按环节安装并登记本机工具。科学 Python 环境可通过 `HWFLOW_SCIENCE_PYTHON` 指定。各软件的交接字段和操作入口见[工作台操作手册](WORKBENCH.md)。
 
-## 两套反激示例
+## 把流程交给其他 AI
+
+能运行命令的 AI 可在平台目录阅读 [AGENTS.md](AGENTS.md)，运行 `.\hwflow.exe projects`，再用实际板次 ID 读取 `.\hwflow.exe power-workflow --revision <ID>`。换机后重新定位项目、板次和外部工具。
+
+只能读文件的 AI 可下载上方工作流包，从 `AGENTS.md` 和 `workflow/AI设计流程.md` 进入。按任务提供同版工程原件，使用[模型输入](docs/workflow/模型输入模板.json)、[验证计划](docs/workflow/资格核查模板.json)、[报告模板数据](docs/workflow/报告数据模板.json)及[数据格式](docs/workflow/报告数据格式.json)。将报告输入与真实证据带回平台生成和校验 HTML。工作流包不含软件或项目数据库。
+
+## 反激示例与交互演示
+
+[反激能量场](visualizations/flyback-field/) 提供浏览器离线回放。下载目录中的 `反激能量场.html`，在本地切换 30 W r02 与 92 W r09 的计算工况。演示、r10 研发复验和下方 r08 图板分别绑定各自版本。
+
 
 | 项目 | 工况与主要结果 | 交付 |
 | --- | --- | --- |
 | 30 W CCM 反激 r02 | 20–30 V DC → 30 V / 30 W，12 V 辅助绕组给 MP6005 供电，480 Ω 假负载在 12 V 下消耗 0.30 W。TL431 快车道。设计软件开关模型的两端点穿越为 1.891、2.188 kHz，最小相位裕度 64.37°。 | [项目与 KiCad 源文件](examples/flyback-30w-ccm-r02/) · [本版回路图与 RCD 核查](examples/flyback-30w-ccm-r02/design/primary-loop/) |
 | 92 W QR 反激 r08 | 252–442 V DC → 60 V / 92 W，L6565 准谐振。含实际 PCB 寄生的板级模型两端点穿越为 927、1,078 Hz，达到本版 900–1,100 Hz 设计窗，最小相位裕度 71.24°。 | [项目与 KiCad 源文件](examples/flyback-92w-qr-r08/) · [本版回路图与 RCD 核查](examples/flyback-92w-qr-r08/design/primary-loop/) |
 
-下载空白模板或打开手头的同版项目 HTML，即可离线阅读。V1.1 的桌面左栏可跳转十章与两个附录，手机点左上角“报告目录”展开。第 04 章可旋转 PCB 层叠、拉开各层或单看一层。第 06 章看环路，第 07 章看四组负载阶跃，第 08 章对照 PCB 与温度场，附录 A 展开本版联合报告。
+上表两套示例保留 v1.1.0 发布时的板次。对应报告 V1.1 的桌面左栏可跳转十章与两个附录，手机点左上角“报告目录”展开。第 04 章可旋转 PCB 层叠、拉开各层或单看一层。第 06 章看环路，第 07 章看四组负载阶跃，第 08 章对照 PCB 与温度场，附录 A 展开本版联合报告。
 
 两份报告均为工程评审稿。30 W r02 有 47 项待关闭，包括独立板级 FRA。92 W r08 有 39 项待关闭。各版的样机验证与放行条件见第 10 章。持有同版证据包可逐字节复现对应的工程报告 HTML。[复现步骤与校验方法](docs/report-reproduction.md)
 
@@ -48,7 +64,7 @@
 .\hwflow.exe power-workflow --format specification --output 规范.html
 ```
 
-用示例证据包中的 `report.json` 生成报告并核对版式、内容及证据。具体命令、退出码和历史数据处理见[报告复现说明](docs/report-reproduction.md)。固定格式见[工程报告正式规范](recipes/power-supply/开关电源工程报告格式规范-v1.1.html)。其他 AI 检索本目录的 [AGENTS.md](AGENTS.md) 即可沿用同一套流程。
+用示例证据包中的 `report.json` 生成报告并核对版式、内容及证据。具体命令、退出码和历史数据处理见[报告复现说明](docs/report-reproduction.md)。固定格式见[工程报告正式规范](recipes/power-supply/开关电源工程报告格式规范-v1.2.html)。其他 AI 检索本目录的 [AGENTS.md](AGENTS.md) 即可沿用同一套流程。
 
 ## 从源码运行
 
@@ -65,7 +81,8 @@ py -3.13 -m venv .venv
 | --- | --- |
 | `workbench.py`、`hwflow.py` | 桌面和命令行入口 |
 | `product_flow.py`、`product_engine.py` | 阶段执行、输入冻结与记录 |
-| `power_workflow.py`、`power_report*.py` | V2.0 设计流程及 V1.1 报告生成、校验 |
+| `power_workflow.py`、`power_report*.py` | V3.0 设计流程及 V1.2 报告生成、校验 |
+| `power_model.py`、`power_scope.py`、`power_qualification.py`、`power_bench.py` | 模型绑定、范围冻结、工况核查与样机对照 |
 | [recipes/](recipes/) | 电源流程模板与工程配方 |
 | [examples/](examples/) | 可编辑的反激项目及其他接口算例 |
 | [tests/](tests/) | 平台、图板接口、工程验收与报告格式回归 |

@@ -9,3 +9,7 @@
 *.png binary
 *.pdf binary
 examples/*/design/primary-loop/*.json -text
+# Workflow hashes and the offline report use the original bytes.
+recipes/power-supply/** -text
+examples/qr92_v3/计划/*.json -text
+*.xlsx binary

@@ -22,7 +22,13 @@ def from_run(guide, folder, run, native):
     else:
         data=blank(guide,{"project_name":info["project_name"],"revision_code":info["code"],"board_sha256":board})
         data["date"]=run["started"][:10]
-    from pcb_stackup import VIEW
+    # Only V3 native runs froze a qualification contract in their manifests.
+    # Replayed archives with legacy inputs can retain their original document digest.
+    from power_workflow import QUAL
+    if guide.get("qualification") and (not source or QUAL in run.get("workflow_files",{})):
+        data.setdefault("workflow_version",guide["version"])
+        data.setdefault("qualification",None)
+    from pcb_stackup import VIEW, ASSEMBLY_VIEW
     from power_report import NAVIGATION
     nav_hash=run.get("workflow_files",{}).get("workflow/"+NAVIGATION)
     if nav_hash:
@@ -34,6 +40,10 @@ def from_run(guide, folder, run, native):
     if expected_script and (not script.is_file() or sha256(script)!=expected_script):
         raise ValueError("冻结的 PCB 层叠显示程序摘要不符。")
     if not expected_script:script=None
+    key="workflow/"+ASSEMBLY_VIEW
+    expected_parts=run.get("workflow_files",{}).get(key)
+    if expected_parts and (not (folder/key).is_file() or sha256(folder/key)!=expected_parts):
+        raise ValueError("冻结的 PCB 器件预览程序摘要不符。")
     model=folder/"validation"/"pcb-stackup.json"
     if script and model.is_file() and not data.get("pcb_stackup"):
         data["pcb_stackup"]="平台原生/PCB层叠"

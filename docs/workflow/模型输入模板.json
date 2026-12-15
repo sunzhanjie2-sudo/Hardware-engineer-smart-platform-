@@ -1,0 +1,33 @@
+{
+  "schema": "hwflow.power-model.v1",
+  "revision": "",
+  "board_sha256": "",
+  "reference": {
+    "PCB": {
+      "path": "",
+      "sha256": ""
+    },
+    "SCH": {
+      "path": "",
+      "sha256": ""
+    },
+    "BOM": {
+      "path": "",
+      "sha256": ""
+    },
+    "联合输入": {
+      "path": "",
+      "sha256": ""
+    },
+    "PCB寄生模型": {
+      "path": "",
+      "sha256": ""
+    },
+    "端口矩阵": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "assumptions": [],
+  "model_id": ""
+}

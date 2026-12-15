@@ -1,7 +1,9 @@
 """Render registered top-copper and temperature views for power reports."""
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+from matplotlib import rc_context
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.figure import Figure
 from matplotlib.collections import LineCollection, PatchCollection
 from matplotlib.patches import Circle, Polygon, Rectangle
 from matplotlib.ticker import FuncFormatter
@@ -23,10 +25,11 @@ def draw_board_pair(copper, footprints, bounds, x, y, temperature, callouts, dra
     qpad = max(pads,key=lambda item:len(str(item['layers']['F.Cu'])))
     output = Path(output)
     output.mkdir(parents=True,exist_ok=True)
-    with plt.rc_context({'font.sans-serif':['Microsoft YaHei','DejaVu Sans'], 'font.size':10,
+    with rc_context({'font.sans-serif':['Microsoft YaHei','DejaVu Sans'], 'font.size':10,
                          'axes.spines.top':False, 'axes.spines.right':False, 'axes.unicode_minus':False}):
         for key in ('pcb','heat'):
-            fig = plt.figure(figsize=(8.4,5.65))
+            fig = Figure(figsize=(8.4,5.65))
+            FigureCanvasAgg(fig)
             ax = fig.add_axes([.085,.18,.89,.765])
             ax.set_aspect('equal')
             if key=='heat':
@@ -53,7 +56,7 @@ def draw_board_pair(copper, footprints, bounds, x, y, temperature, callouts, dra
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda value,_:f'{value-y0:g}'))
             ax.tick_params(labelsize=8)
             fig.savefig(output/(key+'.png'),dpi=170)
-            plt.close(fig)
+            fig.clear()
     return qpad['at']
 
 

@@ -26,7 +26,9 @@ py -3.13 -m venv .venv-build
 .\build-public.ps1 -Python .\.venv-build\Scripts\python.exe
 ```
 
-`build-public.ps1` 在 `.build/public-windows/distribution/` 生成 `Hardware-Engineer-Smart-Platform-Windows-x64.zip`。解压时保持目录结构。桌面 EXE 从 `_runtime` 读取 Qt、Python 与内置配方，`hwflow.exe` 是独立命令行程序。ZIP 同时提供 AI 说明、模板、Schema 和第三方许可。局部开发仍可使用原有的 `build.ps1`。
+`build-public.ps1` 在 `.build/public-windows/distribution/` 生成 `Hardware-Engineer-Smart-Platform-Windows-x64.zip`。解压时保持目录结构。桌面 EXE 从 `_runtime` 读取 Qt、Python 与内置配方，`hwflow.exe` 是独立命令行程序。ZIP 同时提供 AI 说明、模板、Schema 和第三方许可。
+
+如需附带与已核查的 r10 板次相符的数值示例，在构建命令中增加 `-QR92Reader <同版报告输入.json的路径>`。程序复核计划、图板、证据和文件摘要后，仅将验证明细、四张表和索引加入发行包。无原件时省略该选项，默认包保留阅读说明。
 
 发布时可用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 核对 Release 中的 `SHA256SUMS.txt`。应用首次运行后将本地项目与软件登记保存到 EXE 同目录的「平台数据」。项目及相关原件备份时应与数据库一起保存。
 

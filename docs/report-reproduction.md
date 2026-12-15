@@ -2,6 +2,22 @@
 
 本节供持有对应板次报告数据与证据 ZIP 的工程师复现离线 HTML。ZIP 中的 `report.json` 记录板次、PCB 摘要、工况、核查值、判据和图表引用。按原目录解压后，平台验证证据摘要，再按同一份正式模板排版。
 
+## v1.2.0 工作流与报告
+
+新工程按 [V3.0 工作流](workflow/AI设计流程.md) 与 [V1.2 格式规范](../recipes/power-supply/开关电源工程报告格式规范-v1.2.html) 准备同版原件。在便携版目录运行下列命令。输出请使用新的文件名。
+
+~~~powershell
+.\hwflow.exe power-workflow --format html --output 空白模板.html
+.\hwflow.exe power-report --input report.json --output 工程验证报告.html
+.\hwflow.exe power-report --input report.json --require-complete
+.\hwflow.exe power-package --input report.json --output 研究复核包.zip
+.\hwflow.exe power-package --verify 研究复核包.zip
+~~~
+
+报告输入和样机原始记录按各自的板次准备。`--require-complete` 返回 0 表示报告完整，3 表示存在缺口或未关闭项，2 表示输入、摘要或执行异常。离线复核成功表示能按随包资料复现报告。实物验证和签发另行核实。r10 的数值阅读示例只供查看，详见[数据与复算边界](../examples/qr92_v3/README.md)。
+
+## 历史示例
+
 v1.1.0 使用报告模板 V1.1。证据包保留兼容的 V1.0 输入结构及本版 PCB 层叠几何。复现这次发布时，请取同一版便携程序与证据包。单独查看版式可下载[空白报告 HTML](https://github.com/sunzhanjie2-sudo/Hardware-engineer-smart-platform-/releases/download/v1.1.0/power-report-template-v1.1.html)。
 
 ## 复现一份报告
@@ -10,7 +26,7 @@ v1.1.0 使用报告模板 V1.1。证据包保留兼容的 V1.0 输入结构及�
 
 ```powershell
 # 在便携程序解压目录执行
-Expand-Archive -LiteralPath 'C:\Downloads\flyback-30w-ccm-r02-evidence.zip' -DestinationPath '.\30w-evidence'
+Expand-Archive -LiteralPath '.\flyback-30w-ccm-r02-evidence.zip' -DestinationPath '.\30w-evidence'
 .\hwflow.exe power-report --input '.\30w-evidence\report.json' --output '.\30w-reproduced.html'
 .\hwflow.exe power-report --check-html '.\30w-reproduced.html'
 .\hwflow.exe power-report --check-html '.\30w-reproduced.html' --require-complete

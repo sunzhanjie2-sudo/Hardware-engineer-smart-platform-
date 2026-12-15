@@ -6,13 +6,16 @@
 
 ## 产品全流程
 
+92 W 准谐振反激和 30 W 定频反激的开关周期可以在浏览器里交互查看，能量路径、磁件和七路波形共用同一个时间游标。[打开反激能量场](visualizations/flyback-field/反激能量场.html) · [连接本机计算器](visualizations/flyback-field/README.md)
+
 在「项目工作台 → 进入流程 → 产品全流程」中选择板卡版本。上方显示运行记录，中间列出十二个执行阶段，报告给出每项指标的工况、仿真值、实测值以及放行条件。数据随每个板卡版次独立保存。
 
 - **已有工程**。选择同版 KiCad 工程。48 V 转 24 V、20 W BUCK 的 r04 基线可直接运行完整设计复核。其他项目使用通用配置，按需提供电源树、器件库、网表、热边界、机械及固件接口。
 - **新设计**。新建项目和板卡版本，在「产品全流程」底部选择「使用 48 V / 24 V、20 W BUCK 生成模板」。运行后可用「在工作台打开本版 PCB」或「在工作台打开 Blender 装配」进入嵌入式软件。编辑操作使用项目工作副本，工程包保留冻结时的版本。
 - **台架结果**。选择「导入实测 CSV」，填写样机、通道、测点、仪器带宽和实际采集窗口。ScopeHost 多通道对齐产生的空值可以位于窗口之外，窗内样点须连续有效。均值按时间加权，响应时间取已知触发时刻至指定阈值首个有效边沿。点「更新验收」可生成新工程包，同时保留旧包和数字计算结果。
 - **92 W QR 反激**。绑定 L6565 r06 的原生 KiCad 工程。该配方按 PCB 指纹核对原始清单，重提取六条铜路径，运行 252 V 和 442 V 冷启动、442 V 加载后的 60 ms 瞬态，以及高线弱散热 Elmer 工况。报告并列展示本次结果、同版归档和样机待测项。
-- **单项目 HTML**。电源设计流程 V2.0 在运行目录和工程包内生成「项目名（板次）工程验证报告.html」。在项目工作台点击「项目 HTML 报告」默认打开已发布的当前版，首次发布前打开最近归档的报告。历史归档按运行编号查询，复制一个 HTML 即可离线阅读表格和工程图片。
+- **单项目 HTML**。电源设计流程 V3.0 在运行目录和工程包内生成「项目名（板次）工程验证报告.html」。在项目工作台点击「项目 HTML 报告」默认打开已发布的当前版，首次发布前打开最近归档的报告。历史归档按运行编号查询，复制一个 HTML 即可离线阅读表格和工程图片。
+- **92 W QR r10 验证示例**。在项目总目录的「研发验证」列查看工程评审稿与验证明细。示例说明见 [复验方法和工况](examples/qr92_v3/README.md)。r06 自动配方和 r10 的三端口验证使用不同图板，不能混用。
 - **制造与评审**。工程包内有原理图 PDF、装配 STEP 与 GLB、顶底面装配图、Gerber、钻孔、坐标、采购 BOM 及 DNP 清单。已登记 Blender 时，平台在后台生成可直接打开的 .blend 场景，并核对场景网格和尺寸。样机首件、板厂参数、工程评审或外部鉴定缺项均在报告中列出。
 
 ### 项目位置与换版
@@ -23,9 +26,11 @@
 
 ### 便携版与 AI 电源设计流程
 
-将「Hardware-Engineer-Smart-Platform-Windows-x64.zip」完整解压到有写权限的 Windows x64 目录，运行「硬件工程师智能平台.exe」。平台在旁边建立自己的数据目录。软件库可导入新电脑上的电源设计软件及原生工程工具。运行仿真时科学 Python 可通过 HWFLOW_SCIENCE_PYTHON 指定，工程工具搜索根目录可通过 HWFLOW_CODE_ROOT 指定。
+将「Hardware-Engineer-Smart-Platform-Windows-x64.zip」解压到有写权限的 Windows x64 目录，运行「硬件工程师智能平台.exe」。平台在旁边建立自己的数据目录。软件库可导入新电脑上的电源设计软件及原生工程工具。运行仿真时科学 Python 可通过 HWFLOW_SCIENCE_PYTHON 指定，工程工具搜索根目录可通过 HWFLOW_CODE_ROOT 指定。
 
-电源设计流程 V2.0 使用工程报告模板 V1.1。左侧目录可跳转到十章或两个附录，并高亮正在阅读的章节。窄屏从左上角展开目录，打印时使用整页正文。桌面“AI 电源设计流程”可阅读正式规范、复制流程、导出数据模板并从本版 JSON 生成报告。在其他 AI 中打开随包的 AGENTS.md 和 workflow/AI设计流程.md 即可开始。完整输入字段见 workflow/报告数据格式.json。命令行从同一份内置定义导出文件。
+电源设计流程 V3.0 使用工程报告模板 V1.2。左侧目录可跳转到十章或两个附录，并高亮正在阅读的章节。窄屏从左上角展开目录，打印时使用整页正文。桌面“AI 电源设计流程”可阅读正式规范、复制流程、导出数据模板并从本版 JSON 生成报告。在其他 AI 中打开随包的 AGENTS.md 和 workflow/AI设计流程.md 即可开始。完整输入字段见 workflow/报告数据格式.json。命令行从同一份内置定义导出文件。
+
+电源工程的 16 步设计规则和 16 项证据领域见 [验证与回填](recipes/power-supply/验证与回填.md)。原生产品流程保留通用的十二个执行阶段。V3 在单项目报告上增加同版验证计划、证据包和样机校准核查。用 `power-plan` 冻结预定范围及检查变化，用 `power-qualify` 复验并导出空白采集表。命令 `research-report` 登记研发评审，不替换「当前版」。旧版报告仍按冻结时的规则复现。
 
 ~~~powershell
 .\hwflow.exe power-workflow --format markdown
@@ -34,7 +39,13 @@
 .\hwflow.exe power-workflow --format input --output report.json
 .\hwflow.exe power-report --input report.json --output 工程验证报告.html
 .\hwflow.exe power-report --input report.json --require-complete
+.\hwflow.exe power-package --input report.json --output 研究复核包.zip
+.\hwflow.exe power-package --verify 研究复核包.zip
 ~~~
+
+「导出离线复核包」和「校验复核包」可在另一台机器上重建报告。校验成功只说明包内原件和报告一致，附加 --require-complete 会在未闭环时返回 3。验证计划可经 power-qualify 的 --matrix 和 --actions 选项分别导出工况与待办。使用新文件名留存复查结果。
+
+92 W 板级案例的源代码入口为 [pipeline.py](examples/qr92_v3/pipeline.py)。在平台源码目录执行 `python -B -X utf8 examples/qr92_v3/pipeline.py status` 清点记录，使用 verify 复验已有研究。建新研究时通过 --out 指定独立目录。只分发示例读数时，构建脚本的可选参数 -QR92Reader 指向该研究的报告输入 JSON。普通构建不带本机研究数据。
 
 现有工程先用 projects 查询本机版本 ID，再用 power-workflow --revision <ID> 读当前规格及项目例外。各版冻结使用的工作流、模板、正式规范、Schema 和 AI 说明。普通开关电源项目可在建版时指定 --power-supply。项目数据 JSON 可通过产品配置的 report_input 交给原生归档流程。旧归档的报告和已登记的样机决定按原版次读取。
 
@@ -143,4 +154,4 @@ AI 也可以用 `new-project --name 名称 --folder 工程目录` 登记项目�
 
 ## 源码运行
 
-本机开发环境为 Windows、Python 3.13、PySide6 和 openpyxl。可运行 `python workbench.py` 启动，或用 `python hwflow.py capabilities` 访问命令行。运行 `python -m unittest discover -s tests -v` 检查文件交接、工程流程、板卡验收和界面入口。安装 PyInstaller 后，运行 `.\build.ps1` 可重新构建桌面和命令行两个 EXE。
+本机开发环境为 Windows、Python 3.13、PySide6 和 openpyxl。可运行 `python workbench.py` 启动，或用 `python hwflow.py capabilities` 访问命令行。运行 `python -m unittest discover -s tests -v` 检查文件交接、工程流程、板卡验收和界面入口。公开便携包使用 `build-public.ps1` 构建。详见[依赖与打包步骤](docs/build.md)。
